@@ -93,20 +93,18 @@ async function enviarEmail(env, destino, codigo) {
   return true;
 }
 
+// Regra desta etapa (decisão de 26/12/2026): sem validação de celular
+// nem WhatsApp por enquanto. A trava é a unicidade — CPF, e-mail e
+// celular não se repetem (schema) — e a confirmação para votar é só
+// pelo e-mail, com revalidação a cada 6 meses. Celular segue obrigatório
+// e único no cadastro, mas não bloqueia o voto nesta fase. Quando o
+// WhatsApp do projeto existir, a confirmação de celular volta a valer.
 function situacaoVoto(u) {
+  if (!u.email_verificado_em)
+    return [false, "Para votar, confirme seu e-mail com o código que a gente manda.", "nao_verificado"];
   const limite = Date.now() - REVALIDACAO_DIAS * 864e5;
-  const faltando = [], vencido = [];
-  for (const canal of ["email", "celular"]) {
-    const q = u[canal + "_verificado_em"];
-    if (!q) faltando.push(canal);
-    else if (Date.parse(q) < limite) vencido.push(canal);
-  }
-  if (faltando.length) {
-    const nomes = faltando.map(c => c === "email" ? "e-mail" : "celular").join(" e ");
-    return [false, `Para votar, confirme seu ${nomes} com o código que a gente manda.`, "nao_verificado"];
-  }
-  if (vencido.length) return [false,
-    "Faz mais de 6 meses da sua última confirmação. Confirme e-mail e celular de novo para voltar a votar.",
+  if (Date.parse(u.email_verificado_em) < limite) return [false,
+    "Faz mais de 6 meses da sua última confirmação. Confirme seu e-mail de novo para voltar a votar.",
     "revalidacao_vencida"];
   return [true, "", ""];
 }
@@ -143,10 +141,11 @@ async function criarCodigo(env, usuario, finalidade, canal, destino, respeitarEs
     await hashSeguro(env, "codigo", usuario.id, finalidade, codigo),
     iso(new Date(Date.now() + CODIGO_MIN * 60000)), iso(agora()));
   if (canal === "email") return enviarEmail(env, destino, codigo);
-  // Celular: fluxo invertido de WhatsApp ainda não existe (chip do projeto
-  // é passo da dona). Código fica criado, mas nada é enviado; a confirmação
-  // por enquanto é manual via /api/admin/confirmar-celular. Voto segue
-  // bloqueado sem celular verificado — a regra não é afrouxada.
+  // Celular: nesta etapa não há validação de celular nem WhatsApp.
+  // Código fica criado, mas nada é enviado; celular é obrigatório e
+  // único no cadastro, mas não bloqueia o voto. A estrutura
+  // (celular_verificado_em + /api/admin/confirmar-celular) fica pronta
+  // para quando o WhatsApp do projeto existir.
   return false;
 }
 
@@ -261,7 +260,7 @@ async function api(req, env, url) {
     try { emailEnviado = await criarCodigo(env, usuario, "verificar_email", "email", email, false); } catch {}
     try { await criarCodigo(env, usuario, "verificar_celular", "celular", celular, false); } catch {}
     const resp = { mensagem: "Conta criada. Mandamos um código para seu e-mail. " +
-        "A confirmação do celular por WhatsApp está sendo ligada; confirme os dois para poder votar.",
+        "Confirme seu e-mail com o código para poder votar. Seu celular fica cadastrado e não pode se repetir em outra conta.",
       token, usuario: dadosUsuario(usuario) };
     if (!emailEnviado) resp.aviso = "Não consegui mandar o código do e-mail agora. Peça de novo em instantes.";
     return responder(201, resp);
@@ -308,8 +307,8 @@ async function api(req, env, url) {
     await run(env, `UPDATE usuarios SET ${dados.canal}_verificado_em=? WHERE id=?`, iso(agora()), usuario.id);
     const u = await buscarUsuario(env, usuario.id);
     const [pode] = situacaoVoto(u);
-    return responder(200, { mensagem: pode ? "Tudo confirmado. Agora você pode votar."
-      : "Canal confirmado. Falta confirmar o outro para votar.", usuario: dadosUsuario(u) });
+    return responder(200, { mensagem: pode ? "E-mail confirmado. Agora você pode votar."
+      : "Canal confirmado.", usuario: dadosUsuario(u) });
   }
   if (metodo === "POST" && caminho === "/api/verificar/reenviar") {
     const usuario = await usuarioDaSessao(env, req);
@@ -318,15 +317,14 @@ async function api(req, env, url) {
       throw new ErroApi(400, "Diga se o código é do e-mail ou do celular.", "canal_invalido");
     const enviado = await criarCodigo(env, usuario, "verificar_" + dados.canal, dados.canal, usuario[dados.canal]);
     if (dados.canal === "celular" && !enviado)
-      return responder(200, { mensagem: "A confirmação do celular por WhatsApp ainda está sendo ligada. " +
-        "Assim que o número oficial do projeto estiver no ar, você confirma por lá.", enviado: false });
+      return responder(200, { mensagem: "Por enquanto a confirmação é só pelo e-mail. " +
+        "Seu celular já está cadastrado e não precisa de código nesta etapa.", enviado: false });
     return responder(200, { mensagem: `Código novo mandado para seu ${dados.canal === "email" ? "e-mail" : "celular"}.`, enviado });
   }
   if (metodo === "POST" && caminho === "/api/revalidar") {
     const usuario = await usuarioDaSessao(env, req);
-    for (const canal of ["email", "celular"])
-      await criarCodigo(env, usuario, "verificar_" + canal, canal, usuario[canal]);
-    return responder(200, { mensagem: "Mandamos código novo para seu e-mail e seu celular. Confirme os dois para voltar a votar." });
+    await criarCodigo(env, usuario, "verificar_email", "email", usuario.email);
+    return responder(200, { mensagem: "Mandamos código novo para seu e-mail. Confirme para voltar a votar." });
   }
   if (metodo === "POST" && caminho === "/api/trocar") {
     const usuario = await usuarioDaSessao(env, req);
@@ -351,8 +349,10 @@ async function api(req, env, url) {
     const u = await buscarUsuario(env, usuario.id);
     let enviado = false;
     try { enviado = await criarCodigo(env, u, "verificar_" + dados.canal, dados.canal, novo, false); } catch {}
-    const resp = { mensagem: `Trocado. Mandamos um código para o novo ${dados.canal === "email" ? "e-mail" : "celular"}. ` +
-      "Você volta a votar depois de confirmar.", usuario: dadosUsuario(u) };
+    const resp = { mensagem: dados.canal === "email"
+      ? "Trocado. Mandamos um código para o novo e-mail. Você volta a votar depois de confirmar."
+      : "Celular trocado e cadastrado. Por enquanto a confirmação para votar é só pelo e-mail.",
+      usuario: dadosUsuario(u) };
     if (!enviado) resp.aviso = "Não consegui mandar o código agora. Peça de novo em instantes.";
     return responder(200, resp);
   }
