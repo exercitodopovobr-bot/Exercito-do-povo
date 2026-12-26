@@ -716,7 +716,9 @@ let S;
 try { S = Object.assign({}, padrao, JSON.parse(localStorage.getItem("edp-demo") || "{}")); }
 catch(e){ S = Object.assign({}, padrao); }
 function salvar(){ try{ localStorage.setItem("edp-demo", JSON.stringify(S)); }catch(e){} }
-const verificado = () => S.celularOk && S.emailOk;
+/* Nesta etapa a confirmação para votar é só pelo e-mail (sem validação
+   de celular/WhatsApp). Celular é obrigatório e único, mas não trava. */
+const verificado = () => S.emailOk;
 
 /* ---------- ligação com o backend de lançamento ----------
    ONLINE = backend respondeu em /api/saude neste endereço.
@@ -749,7 +751,7 @@ function aplicarConta(u){
     motivo: u.motivo_nao_votar || "",
     revalidacaoVencida: /6 meses/.test(u.motivo_nao_votar || "")
   } : null;
-  if(conta){ S.celularOk = conta.celularOk && conta.podeVotar !== false && !conta.revalidacaoVencida;
+  if(conta){ S.celularOk = conta.celularOk;
              S.emailOk = conta.emailOk && !conta.revalidacaoVencida; salvar(); }
 }
 async function carregarConta(){
@@ -829,8 +831,8 @@ function rodapeLegal(){
   </nav>`;
 }
 function travaVoto(){
-  return `<div class="note warn">🔒 <b>Só vota quem tem conta verificada</b> — celular e e-mail confirmados.
-    Você pode ler tudo. Para votar, verifique sua conta.
+  return `<div class="note warn">🔒 <b>Só vota quem tem conta verificada</b> — por enquanto, a confirmação é pelo e-mail.
+    Você pode ler tudo. Para votar, confirme seu e-mail.
     <div style="margin-top:12px"><button class="btn gold" onclick="ir('verificar')">Verificar minha conta</button></div></div>`;
 }
 
@@ -850,8 +852,8 @@ TELAS.abertura = () => {
     <button class="btn block" onclick="entrar()">Entrar e olhar</button>
     <p class="small muted" style="text-align:center;margin-top:14px">
       ${ONLINE
-        ? "Só vota quem tem <b>celular e e-mail verificados</b>. Seu voto é secreto: identidade e voto ficam separados."
-        : "Nesta demonstração, nada é coletado e nenhum dado real é pedido. Só vota quem tem <b>celular e e-mail verificados</b>."}</p>
+        ? "Só vota quem tem o <b>e-mail confirmado</b>. 1 CPF = 1 e-mail = 1 celular, sem repetir. Seu voto é secreto: identidade e voto ficam separados."
+        : "Nesta demonstração, nada é coletado e nenhum dado real é pedido. Só vota quem tem o <b>e-mail confirmado</b>."}</p>
     ${rodapeLegal()}
     ${ONLINE ? "" : exemplo()}`;
 };
@@ -981,7 +983,7 @@ TELAS.votar = () => {
 };
 function abrirPauta(id){ pautaAberta = id; ir("votar", null, false); }
 async function votar(id, escolha){
-  if(!verificado()){ toast("Verifique celular e e-mail para votar"); return; }
+  if(!verificado()){ toast("Confirme seu e-mail para votar"); return; }
   if(ONLINE){
     try{
       const r = await api("/api/votar", "POST", {pauta_id: id, escolha});
@@ -1359,22 +1361,22 @@ TELAS.meuvoto = () => {
     <h1>Meu voto</h1>
     <div class="card">
       <h3>Sua conta</h3>
-      <div class="status-line"><span class="dot ${S.celularOk?"ok":"no"}"></span>
-        <span style="flex:1">Celular ${S.celularOk?"<b>verificado</b>":"<b>não verificado</b>"}</span></div>
+      <div class="status-line"><span class="dot ok"></span>
+        <span style="flex:1">Celular <b>cadastrado</b></span></div>
       <div class="status-line"><span class="dot ${S.emailOk?"ok":"no"}"></span>
         <span style="flex:1">E-mail ${S.emailOk?"<b>verificado</b>":"<b>não verificado</b>"}</span></div>
       ${verificado()
         ? `<div class="note good" style="margin-bottom:0">✓ Conta verificada — você pode votar.
              ${S.ultimaValidacao ? "Última validação: " + S.ultimaValidacao + "." : ""}
              A revalidação é pedida de tempos em tempos.</div>`
-        : `<div class="note warn" style="margin-bottom:0">🔒 Só vota quem tem
-             <b>celular e e-mail verificados</b>.</div>`}
+        : `<div class="note warn" style="margin-bottom:0">🔒 Só vota quem tem o
+             <b>e-mail confirmado</b>. Por enquanto, a confirmação é só pelo e-mail.</div>`}
       <div style="display:grid;gap:10px;margin-top:14px">
         <button class="btn ${verificado()?"ghost":""}" onclick="ir('verificar')">
           ${verificado() ? "Revalidar / trocar celular ou e-mail" : "Verificar minha conta"}</button>
       </div>
-      <p class="fonte">Regra do projeto: 1 CPF = 1 e-mail = 1 celular.
-        Trocou de número ou e-mail? Valida o novo antes de votar de novo.</p>
+      <p class="fonte">Regra do projeto: 1 CPF = 1 e-mail = 1 celular, sem repetir.
+        Trocou de e-mail? Confirma o novo antes de votar de novo.</p>
     </div>
     <h2>Seus votos e comprovantes</h2>
     ${votadas.length ? votadas.map(p => `
@@ -1403,23 +1405,12 @@ TELAS.verificar = () => {
   topSub.textContent = "Verificação da conta (demonstração)";
   view.innerHTML = `
     <h1>Verificar conta</h1>
-    <div class="note warn" style="margin-top:0"><b>Demonstração:</b> os códigos aparecem
-      aqui na tela, como se tivessem chegado no seu celular e e-mail.
+    <div class="note warn" style="margin-top:0"><b>Demonstração:</b> o código aparece
+      aqui na tela, como se tivesse chegado no seu e-mail.
       <b>Não digite CPF nem dado real</b> — nada é coletado nem guardado.</div>
-    <p class="muted">Regra: <b>1 CPF = 1 e-mail = 1 celular</b>.
-      Só vota quem tem os <b>dois verificados</b>. Trocou, valida o novo antes de votar.</p>
-
-    <div class="card">
-      <div class="spread"><h3>📱 Celular</h3>
-        <span class="tag ${S.celularOk?"ativo":"alerta"}">${S.celularOk?"VERIFICADO":"PENDENTE"}</span></div>
-      <label class="field" for="telDemo">Número (demonstração)</label>
-      <input type="tel" id="telDemo" value="(44) 90000-0000" autocomplete="off">
-      <div style="display:grid;gap:10px;margin-top:12px">
-        <button class="btn ghost" onclick="enviarCodigo('celular')">
-          ${S.celularOk ? "Trocar de número e validar" : "Enviar código para o celular"}</button>
-      </div>
-      <div id="boxCelular"></div>
-    </div>
+    <p class="muted">Regra: <b>1 CPF = 1 e-mail = 1 celular</b>, sem repetir.
+      Por enquanto, a confirmação para votar é <b>só pelo e-mail</b>.
+      O celular fica cadastrado, sem código nesta etapa.</p>
 
     <div class="card">
       <div class="spread"><h3>✉️ E-mail</h3>
@@ -1434,9 +1425,9 @@ TELAS.verificar = () => {
     </div>
 
     ${verificado()
-      ? `<div class="note good">✓ Celular e e-mail verificados. Você já pode votar.
+      ? `<div class="note good">✓ E-mail confirmado. Você já pode votar.
            <div style="margin-top:12px"><button class="btn" onclick="pilha=[];ir('votar')">Ir votar</button></div></div>`
-      : `<div class="note">Falta verificar: <b>${[!S.celularOk&&"celular",!S.emailOk&&"e-mail"].filter(Boolean).join(" e ")}</b>.
+      : `<div class="note">Falta confirmar seu <b>e-mail</b>.
            Enquanto isso, você pode ler tudo — só não vota.</div>`}`;
 };
 
@@ -1472,15 +1463,15 @@ function confirmarCodigo(canal){
 }
 
 /* ---------- conta real (backend no ar) ----------
-   Cadastro: 1 CPF = 1 e-mail = 1 celular. Acesso por código, sem senha.
-   Só vota com celular E e-mail verificados; trocou, valida antes de votar. */
+   Cadastro: 1 CPF = 1 e-mail = 1 celular, sem repetir. Acesso por código,
+   sem senha. Nesta etapa, só vota com o e-mail confirmado. */
 function telaContaReal(){
   topSub.textContent = "Sua conta verificada";
   if(!conta){
     view.innerHTML = `
       <h1>Criar conta / entrar</h1>
-      <p class="muted">Regra do projeto: <b>1 CPF = 1 e-mail = 1 celular</b>.
-        Só vota quem tem os <b>dois verificados</b>. Seu voto é secreto:
+      <p class="muted">Regra do projeto: <b>1 CPF = 1 e-mail = 1 celular</b>, sem repetir.
+        Por enquanto, a confirmação para votar é <b>só pelo e-mail</b>. Seu voto é secreto:
         identidade e voto ficam separados.</p>
       <div class="card">
         <h3>Primeira vez aqui</h3>
@@ -1491,7 +1482,7 @@ function telaContaReal(){
         <label class="field" for="cadCelular">Celular com DDD</label>
         <input type="tel" id="cadCelular" placeholder="(44) 99999-9999" autocomplete="tel">
         <div style="margin-top:16px">
-          <button class="btn block" onclick="cadastrarReal()">Criar conta e receber os códigos</button>
+          <button class="btn block" onclick="cadastrarReal()">Criar conta e receber o código</button>
         </div>
         <p class="fonte">Guardamos seu CPF só como código embaralhado (hash) —
           nem a gente lê seu CPF. Veja em Privacidade.</p>
@@ -1507,6 +1498,17 @@ function telaContaReal(){
       ${rodapeLegal()}`;
     return;
   }
+  const linhaCelular = () => `
+    <div class="card">
+      <div class="spread"><h3>📱 Celular</h3>
+        <span class="tag ativo">CADASTRADO</span></div>
+      <p class="muted small">${conta.celularMascarado || ""}</p>
+      <p class="muted small">Por enquanto, a confirmação para votar é só pelo e-mail.
+        Seu celular fica cadastrado e não pode se repetir em outra conta.</p>
+      <div id="box-celular">
+        <button class="btn ghost block" onclick="trocarCanal('celular')">Trocar de número</button>
+      </div>
+    </div>`;
   const linha = (canal, rotulo, ok, detalhe) => `
     <div class="card">
       <div class="spread"><h3>${rotulo}</h3>
@@ -1521,13 +1523,12 @@ function telaContaReal(){
   view.innerHTML = `
     <h1>Sua conta</h1>
     ${conta.podeVotar
-      ? `<div class="note good" style="margin-top:0">✓ Celular e e-mail verificados. Você já pode votar.
+      ? `<div class="note good" style="margin-top:0">✓ E-mail confirmado. Você já pode votar.
            <div style="margin-top:12px"><button class="btn" onclick="pilha=[];ir('votar')">Ir votar</button></div></div>`
-      : `<div class="note warn" style="margin-top:0">🔒 Para votar, falta verificar:
-           <b>${[!conta.celularOk && "celular", !conta.emailOk && "e-mail"].filter(Boolean).join(" e ")}</b>.
-           ${conta.revalidacaoVencida ? "Sua validação venceu (revalidação a cada 6 meses) — confirme os dois canais para voltar a votar." : ""}
+      : `<div class="note warn" style="margin-top:0">🔒 Para votar, falta confirmar seu <b>e-mail</b>.
+           ${conta.revalidacaoVencida ? "Sua confirmação venceu (revalidação a cada 6 meses) — confirme seu e-mail de novo para voltar a votar." : ""}
            Você pode ler tudo — só não vota ainda.</div>`}
-    ${linha("celular", "📱 Celular", conta.celularOk, conta.celularMascarado)}
+    ${linhaCelular()}
     ${linha("email", "✉️ E-mail", conta.emailOk, conta.email)}
     <div class="card">
       <h3>Sair desta conta</h3>
@@ -1553,7 +1554,7 @@ async function cadastrarReal(){
   try{
     const r = await api("/api/cadastro", "POST", {cpf, email, celular});
     guardarToken(r.token); aplicarConta(r.usuario);
-    toast("Conta criada. Agora confirme os códigos do celular e do e-mail.");
+    toast("Conta criada. Agora confirme o código do seu e-mail.");
     ir("verificar", null, false);
   }catch(e){ toast(e.message); }
 }
@@ -1598,12 +1599,13 @@ const confirmarCanal_email = id => confirmarCanal("email", id);
 function trocarCanal(canal){
   const rotulo = canal === "celular" ? "novo celular com DDD" : "novo e-mail";
   document.querySelector("#box-" + canal).innerHTML = `
-    <div class="note warn" style="margin-bottom:10px">Ao trocar, este canal fica
-      <b>pendente</b> e você só volta a votar depois de validar o novo.</div>
+    <div class="note warn" style="margin-bottom:10px">${canal === "email"
+      ? "Ao trocar, o novo e-mail fica <b>pendente</b> e você só volta a votar depois de confirmar."
+      : "O novo número fica cadastrado no lugar do antigo e não pode se repetir em outra conta."}</div>
     <label class="field" for="novo-${canal}">Digite o ${rotulo}</label>
     <input type="${canal === "celular" ? "tel" : "email"}" id="novo-${canal}" autocomplete="off">
     <div style="margin-top:12px">
-      <button class="btn block" onclick="confirmarTroca('${canal}')">Trocar e enviar código</button>
+      <button class="btn block" onclick="confirmarTroca('${canal}')">${canal === "email" ? "Trocar e enviar código" : "Trocar de número"}</button>
     </div>`;
 }
 async function confirmarTroca(canal){
@@ -1611,7 +1613,7 @@ async function confirmarTroca(canal){
   try{
     const r = await api("/api/trocar", "POST", {canal, novo_valor: valor});
     aplicarConta(r.usuario);
-    toast("Canal trocado. Valide o novo para voltar a votar.");
+    toast(canal === "email" ? "E-mail trocado. Confirme o novo para voltar a votar." : "Celular trocado e cadastrado ✓");
     ir("verificar", null, false);
   }catch(e){ toast(e.message); }
 }
@@ -1632,7 +1634,7 @@ TELAS.privacidade = () => {
       <p><b>O que a gente guarda:</b> seu e-mail, seu celular e um código
         embaralhado do seu CPF (hash). Nem a gente consegue ler seu CPF de volta.</p>
       <p><b>Para que serve:</b> garantir <b>1 pessoa = 1 conta = 1 voto</b>.
-        Só vota quem tem celular e e-mail verificados.</p>
+        Por enquanto, só vota quem tem o e-mail confirmado; CPF, e-mail e celular não se repetem.</p>
       <p><b>Seu voto é secreto:</b> a identidade prova que você pode votar;
         o voto fica guardado <b>sem ligação com você</b>. O comprovante prova
         que o voto entrou, sem mostrar quem votou.</p>
@@ -1652,13 +1654,14 @@ TELAS.termos = () => {
   view.innerHTML = `
     <h1>Termos de uso</h1>
     <div class="card texto-longo">
-      <p><b>Quem pode votar:</b> quem tem conta com <b>celular e e-mail
-        verificados</b>. Uma conta por pessoa: 1 CPF = 1 e-mail = 1 celular.</p>
+      <p><b>Quem pode votar:</b> quem tem conta com o <b>e-mail confirmado</b>
+        (por enquanto, a confirmação é só pelo e-mail). Uma conta por pessoa:
+        1 CPF = 1 e-mail = 1 celular, sem repetir.</p>
       <p><b>Um voto por pauta:</b> você pode mudar seu voto até o prazo da
         pauta fechar. Depois, o placar fecha junto com a votação oficial.</p>
       <p><b>Revalidação:</b> de tempos em tempos (a cada 6 meses) pedimos
-        para confirmar celular e e-mail de novo. Trocou de número ou e-mail?
-        Valida o novo antes de votar de novo.</p>
+        para confirmar o e-mail de novo. Trocou de e-mail?
+        Confirma o novo antes de votar de novo.</p>
       <p><b>O que o app é:</b> um espelho de dado oficial. Mostramos o número
         e a fonte; quem conclui é você. Receber dinheiro público não é crime,
         e o app nunca acusa ninguém.</p>
