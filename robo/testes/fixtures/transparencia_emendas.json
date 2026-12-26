@@ -1,0 +1,9 @@
+[{"_fixture": "FIXTURE DE TESTE — emenda inventada, NÃO é dado real",
+  "codigoEmenda": "FIXTURE-001", "ano": 2026, "tipoEmenda": "Individual",
+  "nomeAutor": "Parlamentar Fictício", "localidadeDoGasto": "Cidade Fictícia - PR",
+  "funcao": "Saúde", "valorEmpenhado": "1.000.000,00",
+  "valorLiquidado": "600.000,00", "valorPago": "500.000,00"},
+ {"codigoEmenda": "FIXTURE-002", "ano": 2026, "tipoEmenda": "Individual",
+  "nomeAutor": "Parlamentar Fictício", "localidadeDoGasto": "Outra Cidade - PR",
+  "funcao": "Educação", "valorEmpenhado": "200.000,00",
+  "valorLiquidado": "100.000,00", "valorPago": "50.000,00"}]

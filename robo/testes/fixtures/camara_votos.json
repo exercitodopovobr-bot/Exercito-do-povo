@@ -1,0 +1,9 @@
+{"_fixture": "FIXTURE DE TESTE — nomes inventados, NÃO são deputados reais",
+ "dados": [
+   {"tipoVoto": "Sim", "dataRegistroVoto": "2026-12-20T15:01",
+    "deputado_": {"id": 1, "nome": "Deputada Fictícia Um", "siglaPartido": "XX", "siglaUf": "PR"}},
+   {"tipoVoto": "Não", "dataRegistroVoto": "2026-12-20T15:02",
+    "deputado_": {"id": 2, "nome": "Deputado Fictício Dois", "siglaPartido": "YY", "siglaUf": "SP"}},
+   {"tipoVoto": "Sim", "dataRegistroVoto": "2026-12-20T15:03",
+    "deputado_": {"id": 3, "nome": "Deputada Fictícia Três", "siglaPartido": "XX", "siglaUf": "PR"}}],
+ "links": []}

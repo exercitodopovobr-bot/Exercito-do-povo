@@ -1,0 +1,27 @@
+# Exército do Povo — configuração do Worker (exemplo, SEM segredos)
+# Segredos nunca ficam aqui: são cadastrados no painel do Cloudflare
+# (Settings > Variables and Secrets) ou com `wrangler secret put`.
+name = "exercito-do-povo"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Arquivos do app (pasta app/ ao lado desta). Ajuste o caminho conforme
+# onde os arquivos ficarem no repositório.
+[assets]
+directory = "../app"
+binding = "ASSETS"
+
+# Banco D1 — troque database_id pelo ID que o Cloudflare mostrar ao
+# criar o banco "exercito-do-povo" (passo a passo em guia-de-instalacao.md)
+[[d1_databases]]
+binding = "DB"
+database_name = "exercito-do-povo"
+database_id = "COLE-AQUI-O-ID-DO-D1"
+
+# Variáveis públicas (não secretas)
+[vars]
+BREVO_REMETENTE = "exercitodopovobr@gmail.com"
+# Segredos a cadastrar no painel (não escrever valores aqui):
+#   EDP_SEGREDO      texto longo e aleatório (hash de CPF/códigos/sessões)
+#   BREVO_API_KEY    chave do Brevo para enviar código por e-mail
+#   ADMIN_SECRET     texto longo e aleatório (confirmação manual de celular)

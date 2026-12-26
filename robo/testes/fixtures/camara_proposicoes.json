@@ -1,0 +1,5 @@
+{"_fixture": "FIXTURE DE TESTE — dado inventado para testar o parser, NÃO é dado real",
+ "dados": [{"id": 999001, "siglaTipo": "PL", "numero": 1, "ano": 2026,
+            "ementa": "Ementa fictícia de teste", "dataApresentacao": "2026-12-20T10:00",
+            "uri": "https://exemplo.invalid/proposicoes/999001"}],
+ "links": []}

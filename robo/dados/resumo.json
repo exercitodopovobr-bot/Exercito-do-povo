@@ -1,0 +1,830 @@
+{
+  "geradoEm": "2026-12-24T09:26:35-03:00",
+  "regra": "Só dado oficial com fonte e data. Sinal para olhar, nunca acusação. Seção vazia = ainda não coletado, não é zero.",
+  "fontes": {
+    "camara": {
+      "titulo": "Câmara dos Deputados",
+      "fonteOficial": "Dados Abertos da Câmara — https://dadosabertos.camara.leg.br/api/v2",
+      "registrosNaBase": 0,
+      "ultimaColeta": {
+        "terminadoEm": "2026-12-24T09:25:45-03:00",
+        "status": "erro",
+        "qtdRegistros": 0,
+        "erro": "nenhum dado da Câmara foi coletado. proposições: sem conexão com a fonte: Tunnel connection failed: 403 Forbidden | votações: sem conexão com a fonte: Tunnel connection failed: 403 Forbidden | deputados: sem conexão com a fonte: Tunnel connection failed: 403 Forbidden",
+        "avisos": []
+      }
+    },
+    "senado": {
+      "titulo": "Senado Federal",
+      "fonteOficial": "Dados Abertos do Senado — https://legis.senado.leg.br/dadosabertos",
+      "registrosNaBase": 0,
+      "ultimaColeta": {
+        "terminadoEm": "2026-12-24T09:25:46-03:00",
+        "status": "erro",
+        "qtdRegistros": 0,
+        "erro": "nenhum dado do Senado foi coletado. matérias: sem conexão com a fonte: Tunnel connection failed: 403 Forbidden | votações: sem conexão com a fonte: Tunnel connection failed: 403 Forbidden | senadores: sem conexão com a fonte: Tunnel connection failed: 403 Forbidden",
+        "avisos": []
+      }
+    },
+    "transparencia": {
+      "titulo": "Portal da Transparência (CGU)",
+      "fonteOficial": "API do Portal da Transparência — https://api.portaldatransparencia.gov.br",
+      "registrosNaBase": 0,
+      "ultimaColeta": {
+        "terminadoEm": "2026-12-24T09:25:46-03:00",
+        "status": "sem_chave",
+        "qtdRegistros": 0,
+        "erro": "Falta a chave gratuita do Portal da Transparência. Para pedir: 1) entrar em https://portaldatransparencia.gov.br/api-de-dados com o e-mail do projeto; 2) confirmar pelo link que chega no e-mail; 3) a chave chega por e-mail; 4) rodar com TRANSPARENCIA_API_KEY definida. Sem a chave, nada foi coletado desta fonte e nenhum número foi inventado.",
+        "avisos": []
+      }
+    },
+    "pncp": {
+      "titulo": "PNCP (licitações e contratos)",
+      "fonteOficial": "PNCP — https://pncp.gov.br/api/consulta",
+      "registrosNaBase": 110,
+      "ultimaColeta": {
+        "terminadoEm": "2026-12-24T09:25:57-03:00",
+        "status": "ok",
+        "qtdRegistros": 110,
+        "erro": "",
+        "avisos": []
+      }
+    },
+    "receita": {
+      "titulo": "Receita Federal (renúncias fiscais)",
+      "fonteOficial": "Demonstrativo de Gastos Tributários (DGT) — gov.br/receitafederal",
+      "registrosNaBase": 1,
+      "ultimaColeta": {
+        "terminadoEm": "2026-12-24T09:26:02-03:00",
+        "status": "ok",
+        "qtdRegistros": 1,
+        "erro": "",
+        "avisos": []
+      }
+    },
+    "tse": {
+      "titulo": "TSE (candidatos)",
+      "fonteOficial": "Dados Abertos do TSE — https://dadosabertos.tse.jus.br",
+      "registrosNaBase": 20989,
+      "ultimaColeta": {
+        "terminadoEm": "2026-12-24T09:26:34-03:00",
+        "status": "ok",
+        "qtdRegistros": 21017,
+        "erro": "",
+        "avisos": [
+          "consulta_cand_2026_BRASIL.csv: 21017 candidatos no arquivo oficial de 2026",
+          "28 linhas do arquivo repetem o mesmo SQ_CANDIDATO; na base fica uma por candidato (a última lida)"
+        ]
+      }
+    }
+  },
+  "pautas": {
+    "proposicoesCamara": {
+      "totalNaBase": 0,
+      "itens": [],
+      "aviso": "sem dados coletados ainda — rode: python3 robo.py camara"
+    },
+    "materiasSenado": {
+      "totalNaBase": 0,
+      "itens": [],
+      "aviso": "sem dados coletados ainda — rode: python3 robo.py senado"
+    }
+  },
+  "votacoes": {
+    "camara": {
+      "totalNaBase": 0,
+      "itens": [],
+      "aviso": "sem dados coletados ainda — rode: python3 robo.py camara"
+    },
+    "senado": {
+      "totalNaBase": 0,
+      "itens": [],
+      "aviso": "sem dados coletados ainda — rode: python3 robo.py senado"
+    }
+  },
+  "parlamentares": {
+    "deputados": 0,
+    "senadores": 0
+  },
+  "emendasAgregadas": {
+    "totalNaBase": 0,
+    "observacao": "Soma apenas das emendas já coletadas nesta base (coleta pode estar parcial — ver status).",
+    "porAutor": [],
+    "aviso": "sem emendas coletadas — a fonte exige a chave gratuita do Portal da Transparência (ver README)"
+  },
+  "licitacoesPncp": {
+    "totalNaBase": 100,
+    "itens": [
+      {
+        "dados": {
+          "numeroControlePNCP": "95590832000111-1-000003/2027",
+          "objetoCompra": "Registro de preços para futura e eventual contratação de empresa especializada para execução de serviços de substituição pontual de chapas de policarbonato alveolar danificadas na cobertura da Rua Coberta do Município de Pinhal de São Bento – PR, incluindo a retirada e destinação das chapas danificadas, fornecimento e instalação de novas chapas, acessórios, mão de obra e equipamentos necessários à completa execução dos serviços",
+          "valorTotalEstimado": 53226.0,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T08:03:59",
+          "dataAberturaProposta": "2026-12-21T08:00:00",
+          "orgao": "MUNICIPIO DE PINHAL DO SAO BENTO",
+          "orgaoCnpj": "95590832000111",
+          "municipio": "Pinhal de São Bento",
+          "uf": "PR",
+          "linkSistemaOrigem": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=98549505000032027"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "94309291000148-1-000268/2026",
+          "objetoCompra": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA O FORNECIMENTO DE LICENÇAS GOOGLE WORKSPACE",
+          "valorTotalEstimado": 118164.5,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T00:26:57",
+          "dataAberturaProposta": "2026-12-21T08:00:00",
+          "orgao": "MUNICIPIO DE NOVA SANTA RITA",
+          "orgaoCnpj": "94309291000148",
+          "municipio": "Nova Santa Rita",
+          "uf": "RS",
+          "linkSistemaOrigem": "https://pregaobanrisul.com.br/editais/0086_2026/360906"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "93802833000157-1-000124/2026",
+          "objetoCompra": "Formação de Sistema de Registro de Preços para eventual aquisição de cadeiras de auditório.",
+          "valorTotalEstimado": 131821.5,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T03:00:13",
+          "dataAberturaProposta": "2026-11-03T12:00:00",
+          "orgao": "RIO GRANDE DO SUL PROCURADORIA GERAL DE JUSTICA",
+          "orgaoCnpj": "93802833000157",
+          "municipio": "Porto Alegre",
+          "uf": "RS",
+          "linkSistemaOrigem": null
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "88496468000160-1-000221/2026",
+          "objetoCompra": "AQUISIÇÃO DE LOUSAS PARA DISTRIBUIÇÃO GRATUITA",
+          "valorTotalEstimado": 20180.0,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T03:00:02",
+          "dataAberturaProposta": "2026-11-11T08:00:00",
+          "orgao": "MUNICIPIO DE SANTA BARBARA DO SUL",
+          "orgaoCnpj": "88496468000160",
+          "municipio": "Santa Bárbara do Sul",
+          "uf": "RS",
+          "linkSistemaOrigem": ""
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "83102855000150-1-000153/2026",
+          "objetoCompra": "REGISTRO DE PREÇOS PARA CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA PRESTAÇÃO DE SERVIÇOS DE LOCAÇÃO DE VEÍCULOS DOS TIPOS VAN, MICRO-ÔNIBUS E ÔNIBUS, COM MOTORISTA, PARA ATENDER ÀS DEMANDAS DE TRANSPORTE MUNICIPAL, INTERMUNICIPAL E INTERESTADUAL DE PASSAGEIROS",
+          "valorTotalEstimado": 1296951.72,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T08:08:07",
+          "dataAberturaProposta": "2026-12-21T08:30:00",
+          "orgao": "MUNICIPIO DE NAVEGANTES",
+          "orgaoCnpj": "83102855000150",
+          "municipio": "Navegantes",
+          "uf": "SC",
+          "linkSistemaOrigem": null
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "76970391000139-1-000037/2026",
+          "objetoCompra": "REGISTRO DE PREÇOS PARA AQUISIÇÃO FUTURA E PARCELADA DE EQUIPAMENTOS, ELETRODOMÉSTICOS, ELETRÔNICOS, MOBILIÁRIO E BENS DIVERSOS, para atendimento das Secretarias Municipais de Administração e Planejamento, Saúde e Educação, Cultura, Esporte e Lazer de Paranapoema/PR.",
+          "valorTotalEstimado": 368910.31,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T08:41:34",
+          "dataAberturaProposta": "2026-12-21T08:45:00",
+          "orgao": "MUNICIPIO DE PARANAPOEMA",
+          "orgaoCnpj": "76970391000139",
+          "municipio": "Paranapoema",
+          "uf": "PR",
+          "linkSistemaOrigem": "https://bllcompras.com/Process/ProcessView?param1=[gkz]q98y/IIDr2b916FG8__gCezpYtegMs0OaQclI2j9e13026IABrVp2Mb6rnR3X2SvpeasIkSAhGcOZXF/KOjsNmzvZR/fP45/Ns8tF00K9bo="
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "75771253000168-1-000371/2026",
+          "objetoCompra": "Registro de Preços para contratação de serviço de arbitragem esportiva para as competições, campeonatos, torneios, festivais, jogos escolares e demais eventos esportivos realizados pela Secretaria Municipal de Esportes do Município de Apucarana - PR.",
+          "valorTotalEstimado": 701219.1,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T08:34:43",
+          "dataAberturaProposta": "2026-12-21T00:00:00",
+          "orgao": "MUNICIPIO DE APUCARANA",
+          "orgaoCnpj": "75771253000168",
+          "municipio": "Apucarana",
+          "uf": "PR",
+          "linkSistemaOrigem": null
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "75771253000168-1-000370/2026",
+          "objetoCompra": "Registro de Preços para futura e eventual contratação de empresa especializada para aplicação e fornecimento de materiais de comunicação visual, plotagem veicular, adesivos e placas, totalizando 16 (dezesseis) itens, destinados à identificação de prédios públicos e da frota de veículos de diversas Secretarias Municipais de Apucarana, incluindo a instalação pela contratada em local a definir pela contratante.",
+          "valorTotalEstimado": 663500.0,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T08:28:21",
+          "dataAberturaProposta": "2026-12-21T00:00:00",
+          "orgao": "MUNICIPIO DE APUCARANA",
+          "orgaoCnpj": "75771253000168",
+          "municipio": "Apucarana",
+          "uf": "PR",
+          "linkSistemaOrigem": null
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "70946009000175-1-000542/2026",
+          "objetoCompra": "PE 109 2026   REGISTRO DE PRECOS PARA EVENTUAL CONTRATACAO DE EMPRESA ESPECIALIZADA NA PRESTACAO  SOB DEMANDA  DE SERVICOS DE ZELADORIA URBANA NO MUNICIPIO DA ESTANCIA TURISTICA DE SAO ROQUE  SOB A GESTAO DO DEPARTAMENTO DE OBRAS E SERVICOS URBANOS",
+          "valorTotalEstimado": 7937889.12,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T08:32:49",
+          "dataAberturaProposta": "2026-12-21T11:00:00",
+          "orgao": "MUNICIPIO DE SAO ROQUE",
+          "orgaoCnpj": "70946009000175",
+          "municipio": "São Roque",
+          "uf": "SP",
+          "linkSistemaOrigem": " "
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "63025530000104-1-000075/2027",
+          "objetoCompra": "DFD 144/2026, 134/2026 e 273/2026",
+          "valorTotalEstimado": 0.0,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T08:39:57",
+          "dataAberturaProposta": "2026-12-22T08:00:00",
+          "orgao": "UNIVERSIDADE DE SAO PAULO",
+          "orgaoCnpj": "63025530000104",
+          "municipio": "São Paulo",
+          "uf": "SP",
+          "linkSistemaOrigem": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=10215005001202027"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "50778851000138-1-000001/2027",
+          "objetoCompra": "Eventual AQUISIÇÃO DE ROLO DE LÃ DE CARNEIRO E TRINCHA, que se encontram detalhadamente descritos e especificados no ANEXO I do Edital,",
+          "valorTotalEstimado": 0.0,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T08:31:16",
+          "dataAberturaProposta": "2026-12-22T08:00:00",
+          "orgao": "EMPRESA MUNIC DE DESENVOLVIMENTO URBANO RURAL DE BAURU",
+          "orgaoCnpj": "50778851000138",
+          "municipio": "Bauru",
+          "uf": "SP",
+          "linkSistemaOrigem": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=92664405000022027"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "46634440000100-1-000353/2026",
+          "objetoCompra": "REGISTRO DE PREÇO VISANDO FUTURA E EVENTUAL AQUISIÇÃO DE CURATIVOS, COBERTURAS E PRODUTOS DE ALTA TECNOLOGIA PARA LESÕES DE PELE DOS PACIENTES ATENDIDOS NO AMBULATÓRIO DE ESPECIALIDADES MÉDICAS – AEM, E PELO SERVIÇO DE ATENDIMENTO DOMICILIAR – SAD DA SECRETARIA MUNICIPAL DE SAÚDE",
+          "valorTotalEstimado": 7270417.5,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T08:27:13",
+          "dataAberturaProposta": "2026-12-21T08:50:00",
+          "orgao": "MUNICIPIO DE ITU",
+          "orgaoCnpj": "46634440000100",
+          "municipio": "Itu",
+          "uf": "SP",
+          "linkSistemaOrigem": ""
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "46523023000181-1-000208/2026",
+          "objetoCompra": "Contratação de empresa especializada em transporte de passageiros para prestação de serviços continuados de locação de Veículos Ano Fabricação não inferior à 2022, dentro das especificações constantes no termo de referência da contratação, com motoristas, combustível e manutenção com quilometragem livre incluindo seguro total sem franquia para a contratante, inclusive com rastreamento veicular, conforme condições estabelecidas no instrumento convocatório e seus anexos.",
+          "valorTotalEstimado": 7024584.0,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T08:23:54",
+          "dataAberturaProposta": "2026-12-21T08:30:00",
+          "orgao": "MUNICIPIO DE CAJAMAR",
+          "orgaoCnpj": "46523023000181",
+          "municipio": "Cajamar",
+          "uf": "SP",
+          "linkSistemaOrigem": "https://bllcompras.com/Process/ProcessView?param1=[gkz]oIZo2UqozVS6W78jFnUEbdh3Js57Gve6/7XSL8w5TFt/kAOcRvLRv1Ngc54sY0Z89G77XVf98bZizBD3ml5PdP_GBPf91BPD6HNNmgRsdzk="
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "46187506000152-1-000074/2026",
+          "objetoCompra": "Registro de Preços para aquisição de materiais de expediente e materiais escolares, conforme especificações constantes do Termo de Referência, que integra este Edital como Anexo I.",
+          "valorTotalEstimado": 1963996.55,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T08:32:25",
+          "dataAberturaProposta": "2026-12-17T00:01:00",
+          "orgao": "MUNICIPIO DE GUARANTA",
+          "orgaoCnpj": "46187506000152",
+          "municipio": "Guarantã",
+          "uf": "SP",
+          "linkSistemaOrigem": ""
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "44506100000160-1-000006/2026",
+          "objetoCompra": "CONTRATAÇÃO DE EMPRESA PARA O FORNECIMENTO DE 01 (UM) ÔNIBUS ZERO QUILÔMETRO, COM CAPACIDADE MÍNIMA PARA 46 PASSAGEIROS, DESTINADO AO ATENDIMENTO DAS DEMANDAS DA REDE MUNICIPAL DE ENSINO DE EDEALINA, ESTADO DE GOIÁS, CONFORME E ATRAVÉS DE RECURSOS PROVENIENTES DA EMENDA PARLAMENTAR Nº 345.2/2026, DO DEPUTADO ESTADUAL RUBENS MARQUES VIEIRA DOS SANTOS, REFERENTE AO PROCESSO DE Nº 202600005002337, EM CONFORMIDADE COM AS ESPECIFICAÇÕES TÉCNICAS CONSTANTES DO ANEXO I – TERMO DE REFERÊNCIA, DESTE INSTRUMENTO EDITALÍCIO.",
+          "valorTotalEstimado": 913000.0,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T08:29:13",
+          "dataAberturaProposta": "2026-08-10T08:00:00",
+          "orgao": "FUNDO MUNICIPAL DE EDUCACAO DE EDEALINA",
+          "orgaoCnpj": "44506100000160",
+          "municipio": "Edealina",
+          "uf": "GO",
+          "linkSistemaOrigem": null
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "44477909000100-1-001147/2026",
+          "objetoCompra": "Registro de preços, pelo prazo de 12 meses, visando eventual aquisição de Bloqueador Solar e Repelente, destinados às diversas Secretarias Municipais, conforme condições, quantidades e exigências estabelecidas neste Edital e seus anexos.",
+          "valorTotalEstimado": 40603.5,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T08:37:14",
+          "dataAberturaProposta": "2026-12-21T08:00:00",
+          "orgao": "MUNICIPIO DE MARILIA",
+          "orgaoCnpj": "44477909000100",
+          "municipio": "Marília",
+          "uf": "SP",
+          "linkSistemaOrigem": null
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "44477909000100-1-000010/2027",
+          "objetoCompra": "PE-131/2026 - Registro de preços, pelo prazo de 12 meses, visando eventual aquisição de Bloqueador Solar e Repelente, destinados às diversas Secretarias Municipais, conforme condições, quantidades e exigências estabelecidas neste Edital e seus anexos.",
+          "valorTotalEstimado": 40603.5,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T08:23:44",
+          "dataAberturaProposta": "2026-12-21T08:00:00",
+          "orgao": "MUNICIPIO DE MARILIA",
+          "orgaoCnpj": "44477909000100",
+          "municipio": "Marília",
+          "uf": "SP",
+          "linkSistemaOrigem": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=98668105000142027"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "39754247000139-1-000002/2027",
+          "objetoCompra": "Registro de preços para aquisição de cestas básicas em cumprimento à Lei Municipal 3.793/2013",
+          "valorTotalEstimado": 927020.64,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T08:08:23",
+          "dataAberturaProposta": "2026-12-21T09:30:00",
+          "orgao": "SERVICO AUTONOMO DE AGUA E ESGOTO DE TRES RIOS",
+          "orgaoCnpj": "39754247000139",
+          "municipio": "Três Rios",
+          "uf": "RJ",
+          "linkSistemaOrigem": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=93022005000062027"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "37115342000167-1-000102/2026",
+          "objetoCompra": "Contratação de empresa especializada para prestação de serviços comuns de engenharia comum de recuperação estrutural, impermeabilização da laje de cobertura dos Edifícios Sede e Anexo do\nMinistério dos Transportes, bem como do Espaço Conexo, localizado entre as alas leste e oeste do Edifício Anexo e da passarela (Túnel) de ligação entre eles, todos localizados no Bloco R da Esplanada dos Ministérios em Brasília, Distrito Federal.\n",
+          "valorTotalEstimado": 3389038.84,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T04:00:01",
+          "dataAberturaProposta": "2026-12-21T08:00:00",
+          "orgao": "MINISTERIO DOS TRANSPORTES",
+          "orgaoCnpj": "37115342000167",
+          "municipio": "Brasília",
+          "uf": "DF",
+          "linkSistemaOrigem": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=39000405000872026"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "33781055000135-1-002214/2026",
+          "objetoCompra": "O objeto da presente licitação é a contratação de serviços contínuos de locação de empilhadeiras elétricas, com manutenção preventiva e corretiva, peças, baterias, carregadores e substituição dos equipamentos, a serem executados sem dedicação exclusiva de mão de obra, conforme condições, quantidades e exigências estabelecidas neste Edital e seus anexos.",
+          "valorTotalEstimado": 195000.0,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-21T04:03:00",
+          "dataAberturaProposta": "2026-12-21T08:00:00",
+          "orgao": "FUNDACAO OSWALDO CRUZ",
+          "orgaoCnpj": "33781055000135",
+          "municipio": "Rio de Janeiro",
+          "uf": "RJ",
+          "linkSistemaOrigem": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=25442005002792026"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261221&dataFinal=20261224&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      }
+    ]
+  },
+  "contratosPncp": {
+    "totalNaBase": 10,
+    "itens": [
+      {
+        "dados": {
+          "numeroControlePNCP": "76017474000108-2-000353/2026",
+          "objetoContrato": "Apresentações artísticas personalizadas de projeções temáticas para integrar a programação de fim de ano do Município de Guaratuba, sendo uma na programação de Natal, a ser realizada no dia 22 de dezembro de 2026, e outra na programação do Réveillon, a ser realizada no dia 31 de dezembro de 2026, conforme programação promovida pela Secretaria Municipal de Cultura e Turismo.",
+          "valorInicial": 83450.0,
+          "valorGlobal": 83450.0,
+          "nomeRazaoSocialFornecedor": "LUMINI COMERCIO E SERVIÇOS DE TECNOLOGIA LTDA",
+          "niFornecedor": "10189867000190",
+          "dataAssinatura": "2026-12-21",
+          "dataVigenciaInicio": "2026-12-22",
+          "dataVigenciaFim": "2027-03-22",
+          "orgao": "MUNICIPIO DE GUARATUBA",
+          "orgaoCnpj": "76017474000108"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261222&dataFinal=20261224&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "66811238000105-2-000003/2026",
+          "objetoContrato": "AQUISIÇÃO DE CAÇAMBAS ESTACIONÁRIAS.",
+          "valorInicial": 57324.0,
+          "valorGlobal": 57324.0,
+          "nomeRazaoSocialFornecedor": "EVOLUX ASSESSORIA E SOLUCOES EMPRESARIAIS LTDA",
+          "niFornecedor": "50839150000161",
+          "dataAssinatura": "2026-12-21",
+          "dataVigenciaInicio": "2026-12-21",
+          "dataVigenciaFim": "2027-12-21",
+          "orgao": "FUNDO MUNICIPAL DE SANEAMENTO AMBIENTAL DE CACADOR",
+          "orgaoCnpj": "66811238000105"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261222&dataFinal=20261224&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "15537199000169-2-000021/2026",
+          "objetoContrato": "Contratação, por inexigibilidade de licitação, de atração artística consagrada e de reconhecimento nacional, diretamente ou por intermédio de empresário exclusivo, para uma apresentação musical ao vivo nas festividades de Réveillon 2027, em Itajaí/SC, no dia 30/12/2026, com duração mínima de 90 (noventa) minutos",
+          "valorInicial": 400000.0,
+          "valorGlobal": 400000.0,
+          "nomeRazaoSocialFornecedor": "TURMA DO PAGODE PRODUCOES ARTISTICAS LTDA",
+          "niFornecedor": "10295593000114",
+          "dataAssinatura": "2026-12-20",
+          "dataVigenciaInicio": "2026-12-20",
+          "dataVigenciaFim": "2027-01-30",
+          "orgao": "FUNDO MUNICIPAL DE TURISMO DE ITAJAI",
+          "orgaoCnpj": "15537199000169"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261222&dataFinal=20261224&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "07854402000100-2-000162/2026",
+          "objetoContrato": "CONTRATAÇÃO DE LABORATÓRIO PARA COLETA DE AMOSTRAS DE ÁGUA, ENSAIO QUANTITATIVO DE ESCHERICHIA COLI E EMISSÃO DE RELATÓRIOS DE ENSAIO, PARA MONITORAMENTO DA BALNEABILIDADE DE 15 (QUINZE) PONTOS DAS PRAIAS DE BALNEÁRIO CAMBORIÚ/SC, EM 60 (SESSENTA) CAMPANHAS, COM 5 (CINCO) CAMPANHAS, CONFORME PROCESSO 146.674/2026.",
+          "valorInicial": 37692.0,
+          "valorGlobal": 37692.0,
+          "nomeRazaoSocialFornecedor": "AQUAVITA LABORATORIO DE ANALISES QUIMICAS E MICROBIOLOGICAS LTDA - EPP",
+          "niFornecedor": "20656089000156",
+          "dataAssinatura": "2026-12-21",
+          "dataVigenciaInicio": "2026-12-21",
+          "dataVigenciaFim": "2027-05-21",
+          "orgao": "EMPRESA MUNICIPAL DE AGUA E SANEAMENTO DE BALNEARIO CAMBORIU",
+          "orgaoCnpj": "07854402000100"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261222&dataFinal=20261224&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "05472936000139-2-000058/2026",
+          "objetoContrato": "Contratação de empresa especializada para fornecimento de licenciamento Google Workspace Business., conforme condições e exigências estabelecidas neste instrumento. 2026-SUP-107024. COMPRASGOV / PNCP Nº 926888- 035/2026.",
+          "valorInicial": 239812.32,
+          "valorGlobal": 239812.32,
+          "nomeRazaoSocialFornecedor": "SAFETEC INFORMÁTICA LTDA",
+          "niFornecedor": "07333111000169",
+          "dataAssinatura": "2026-12-21",
+          "dataVigenciaInicio": "2026-12-21",
+          "dataVigenciaFim": "2027-12-21",
+          "orgao": "SERVICO MUNICIPAL DE AGUA, SANEAMENTO BASICO E INFRA-ESTRUTURA",
+          "orgaoCnpj": "05472936000139"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261222&dataFinal=20261224&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "02362976000130-2-000327/2026",
+          "objetoContrato": "O presente contrato tem por objeto a contratação de prestadores de serviços artístico-culturais, artistas, grupos, coletivos culturais, ações literárias, artesãos e seus produtos e atividades classificadas como patrimônios imateriais para a realização de intervenções artísticas e apresentação de espetáculos no município de Itajaí, visando fomentar a produção artística; diversificar a programação cultural do município de Itajaí; democratizar o acesso à cultura; valorizar os artistas e grupos culturais da região e promover a ocupação dos espaços culturais da cidade. A contratação decorrente deste contrato ocorrerá conforme a necessidade e conveniência da Administração Pública, não gerando ao credenciado direito subjetivo à convocação ou contratação, observados os critérios estabelecidos no edital. O extrato do presente contrato será publicado no Diário Oficial do Município, na forma da legislação vigente. Parágrafo Único – Integram e completam o presente Termo Contratual, para todos os fins de direito, obrigando as partes em todos os seus termos, as condições expressas no edital Nº 013/2026/FCI - CREDENCIAMENTO DE PRESTADORES DE SERVIÇOS ARTÍSTICO-CULTURAIS PARA O MUNICÍPIO DE ITAJAÍ/SC, juntamente com seus anexos e a proposta da CONTRATADA.",
+          "valorInicial": 29800.0,
+          "valorGlobal": 29800.0,
+          "nomeRazaoSocialFornecedor": "57.815.596 CASSIANI GOTAMA TASCA",
+          "niFornecedor": "57815596000103",
+          "dataAssinatura": "2026-12-21",
+          "dataVigenciaInicio": "2026-12-21",
+          "dataVigenciaFim": "2027-12-21",
+          "orgao": "FUNDACAO CULTURAL DE ITAJAI",
+          "orgaoCnpj": "02362976000130"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261222&dataFinal=20261224&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "02362976000130-2-000326/2026",
+          "objetoContrato": "O presente contrato tem por objeto a contratação de prestadores de serviços artístico-culturais, artistas, grupos, coletivos culturais, ações literárias, artesãos e seus produtos e atividades classificadas como patrimônios imateriais para a realização de intervenções artísticas e apresentação de espetáculos no município de Itajaí, visando fomentar a produção artística; diversificar a programação cultural do município de Itajaí; democratizar o acesso à cultura; valorizar os artistas e grupos culturais da região e promover a ocupação dos espaços culturais da cidade. A contratação decorrente deste contrato ocorrerá conforme a necessidade e conveniência da Administração Pública, não gerando ao credenciado direito subjetivo à convocação ou contratação, observados os critérios estabelecidos no edital. O extrato do presente contrato será publicado no Diário Oficial do Município, na forma da legislação vigente. Parágrafo Único – Integram e completam o presente Termo Contratual, para todos os fins de direito, obrigando as partes em todos os seus termos, as condições expressas no edital Nº 013/2026/FCI - CREDENCIAMENTO DE PRESTADORES DE SERVIÇOS ARTÍSTICO-CULTURAIS PARA O MUNICÍPIO DE ITAJAÍ/SC, juntamente com seus anexos e a proposta da CONTRATADA.",
+          "valorInicial": 6000.0,
+          "valorGlobal": 6000.0,
+          "nomeRazaoSocialFornecedor": "MARCO ANDREI GARCIA",
+          "niFornecedor": "45315490000153",
+          "dataAssinatura": "2026-12-21",
+          "dataVigenciaInicio": "2026-12-21",
+          "dataVigenciaFim": "2027-12-21",
+          "orgao": "FUNDACAO CULTURAL DE ITAJAI",
+          "orgaoCnpj": "02362976000130"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261222&dataFinal=20261224&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "02362976000130-2-000325/2026",
+          "objetoContrato": "O presente contrato tem por objeto a contratação de prestadores de serviços artístico-culturais, artistas, grupos, coletivos culturais, ações literárias, artesãos e seus produtos e atividades classificadas como patrimônios imateriais para a realização de intervenções artísticas e apresentação de espetáculos no município de Itajaí, visando fomentar a produção artística; diversificar a programação cultural do município de Itajaí; democratizar o acesso à cultura; valorizar os artistas e grupos culturais da região e promover a ocupação dos espaços culturais da cidade. A contratação decorrente deste contrato ocorrerá conforme a necessidade e conveniência da Administração Pública, não gerando ao credenciado direito subjetivo à convocação ou contratação, observados os critérios estabelecidos no edital. O extrato do presente contrato será publicado no Diário Oficial do Município, na forma da legislação vigente. Parágrafo Único – Integram e completam o presente Termo Contratual, para todos os fins de direito, obrigando as partes em todos os seus termos, as condições expressas no edital Nº 013/2026/FCI - CREDENCIAMENTO DE PRESTADORES DE SERVIÇOS ARTÍSTICO-CULTURAIS PARA O MUNICÍPIO DE ITAJAÍ/SC, juntamente com seus anexos e a proposta da CONTRATADA.",
+          "valorInicial": 40000.0,
+          "valorGlobal": 40000.0,
+          "nomeRazaoSocialFornecedor": "JOEL LINHARES 48757829934",
+          "niFornecedor": "41763108000113",
+          "dataAssinatura": "2026-12-18",
+          "dataVigenciaInicio": "2026-12-18",
+          "dataVigenciaFim": "2027-12-18",
+          "orgao": "FUNDACAO CULTURAL DE ITAJAI",
+          "orgaoCnpj": "02362976000130"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261222&dataFinal=20261224&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "02362976000130-2-000324/2026",
+          "objetoContrato": "O presente contrato tem por objeto a contratação de prestadores de serviços artístico-culturais, artistas, grupos, coletivos culturais, ações literárias, artesãos e seus produtos e atividades classificadas como patrimônios imateriais para a realização de intervenções artísticas e apresentação de espetáculos no município de Itajaí, visando fomentar a produção artística; diversificar a programação cultural do município de Itajaí; democratizar o acesso à cultura; valorizar os artistas e grupos culturais da região e promover a ocupação dos espaços culturais da cidade. A contratação decorrente deste contrato ocorrerá conforme a necessidade e conveniência da Administração Pública, não gerando ao credenciado direito subjetivo à convocação ou contratação, observados os critérios estabelecidos no edital. O extrato do presente contrato será publicado no Diário Oficial do Município, na forma da legislação vigente. Parágrafo Único – Integram e completam o presente Termo Contratual, para todos os fins de direito, obrigando as partes em todos os seus termos, as condições expressas no edital Nº 013/2026/FCI - CREDENCIAMENTO DE PRESTADORES DE SERVIÇOS ARTÍSTICO-CULTURAIS PARA O MUNICÍPIO DE ITAJAÍ/SC, juntamente com seus anexos e a proposta da CONTRATADA.",
+          "valorInicial": 18000.0,
+          "valorGlobal": 18000.0,
+          "nomeRazaoSocialFornecedor": "AMARILDO DOS SANTOS",
+          "niFornecedor": "53382695000180",
+          "dataAssinatura": "2026-12-18",
+          "dataVigenciaInicio": "2026-12-18",
+          "dataVigenciaFim": "2027-12-18",
+          "orgao": "FUNDACAO CULTURAL DE ITAJAI",
+          "orgaoCnpj": "02362976000130"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261222&dataFinal=20261224&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "00394460005887-2-007820/2026",
+          "objetoContrato": "Alienação de mercadorias apreendidas pela Receita Federal",
+          "valorInicial": 3000.0,
+          "valorGlobal": 3000.0,
+          "nomeRazaoSocialFornecedor": "EMERSON ANTONIO ARAUJO DE OLIVEIRA",
+          "niFornecedor": "04221910356",
+          "dataAssinatura": "2026-12-21",
+          "dataVigenciaInicio": "2026-12-21",
+          "dataVigenciaFim": "2027-01-20",
+          "orgao": "MINISTERIO DA ECONOMIA",
+          "orgaoCnpj": "00394460005887"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261222&dataFinal=20261224&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-24T09:25:57-03:00"
+      }
+    ]
+  },
+  "renunciasFiscais": {
+    "ano": 2026,
+    "fonte": "receita",
+    "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/renuncia/gastos-tributarios-ploa/dgt-previsao-ploa-2026-quadros.xlsx/@@download/file",
+    "coletadoEm": "2026-12-24T09:26:02-03:00",
+    "observacao": "Estimativas oficiais da Receita Federal (projeção do PLOA), não é dinheiro pago; é imposto que o governo deixa de cobrar.",
+    "totaisPorFuncao": [
+      {
+        "funcao": "TOTAL",
+        "valorEstimado": 612842878964.0333
+      },
+      {
+        "funcao": "Comércio e Serviço",
+        "valorEstimado": 138138917834.42722
+      },
+      {
+        "funcao": "Saúde",
+        "valorEstimado": 106667401637.26645
+      },
+      {
+        "funcao": "Agricultura",
+        "valorEstimado": 91614958504.25409
+      },
+      {
+        "funcao": "Trabalho",
+        "valorEstimado": 73165311862.2766
+      },
+      {
+        "funcao": "Indústria",
+        "valorEstimado": 50917434730.045715
+      },
+      {
+        "funcao": "Assistência Social",
+        "valorEstimado": 38031490433.971664
+      },
+      {
+        "funcao": "Não definida",
+        "valorEstimado": 25791779579.390846
+      },
+      {
+        "funcao": "Educação",
+        "valorEstimado": 21979226871.992092
+      },
+      {
+        "funcao": "Habitação",
+        "valorEstimado": 19666151952.901215
+      },
+      {
+        "funcao": "Ciência e Tecnologia",
+        "valorEstimado": 19126237144.814938
+      },
+      {
+        "funcao": "Transporte",
+        "valorEstimado": 12969880308.466074
+      },
+      {
+        "funcao": "Cultura",
+        "valorEstimado": 6542508280.08264
+      },
+      {
+        "funcao": "Energia",
+        "valorEstimado": 2633655240.3906875
+      },
+      {
+        "funcao": "Direitos da Cidadania",
+        "valorEstimado": 2583846344.053202
+      },
+      {
+        "funcao": "Desporto e Lazer",
+        "valorEstimado": 2175616486.261252
+      },
+      {
+        "funcao": "Gestão Ambiental",
+        "valorEstimado": 386245101.31580406
+      },
+      {
+        "funcao": "Administração",
+        "valorEstimado": 293960451.5082578
+      },
+      {
+        "funcao": "Saneamento",
+        "valorEstimado": 62707280.07096637
+      },
+      {
+        "funcao": "Defesa Nacional",
+        "valorEstimado": 60559335.38373418
+      },
+      {
+        "funcao": "Comunicações",
+        "valorEstimado": 26004187.380149167
+      },
+      {
+        "funcao": "Organização Agrária",
+        "valorEstimado": 8985397.77970702
+      }
+    ],
+    "quadroExtraido": "Q V — Consolidação por Função Orçamentária",
+    "unidade": "R$ (valor nominal estimado para o ano do PLOA)"
+  },
+  "candidatosTse": {
+    "totalNaBase": 20989,
+    "porCargo": {
+      "DEPUTADO ESTADUAL": 11295,
+      "DEPUTADO FEDERAL": 7803,
+      "1º SUPLENTE": 349,
+      "GOVERNADOR": 201,
+      "VICE-GOVERNADOR": 211,
+      "SENADOR": 319,
+      "2º SUPLENTE": 350,
+      "DEPUTADO DISTRITAL": 433,
+      "VICE-PRESIDENTE": 14,
+      "PRESIDENTE": 14
+    },
+    "porUf": {
+      "GO": 906,
+      "ES": 591,
+      "DF": 668,
+      "CE": 714,
+      "BA": 1224,
+      "AM": 475,
+      "AP": 322,
+      "BR": 28,
+      "TO": 368,
+      "SE": 411,
+      "SP": 2630,
+      "SC": 700,
+      "RR": 413,
+      "RO": 438,
+      "RS": 1054,
+      "AL": 299,
+      "RN": 330,
+      "RJ": 2055,
+      "PI": 402,
+      "PE": 961,
+      "PR": 1090,
+      "PB": 450,
+      "PA": 741,
+      "MG": 1832,
+      "MS": 425,
+      "MT": 455,
+      "AC": 388,
+      "MA": 619
+    },
+    "ficha": "nenhum selo de ficha limpa/suja é calculado pelo robô; situação oficial pessoa a pessoa no DivulgaCandContas (divulgacandcontas.tse.jus.br)"
+  }
+}

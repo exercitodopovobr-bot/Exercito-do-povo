@@ -1,0 +1,34 @@
+Exército do Povo — aplicativo cívico de código aberto
+Copyright (C) 2026 Exército do Povo
+
+Este programa é software livre: você pode redistribuí-lo e/ou modificá-lo
+sob os termos da GNU Affero General Public License, conforme publicada pela
+Free Software Foundation, na versão 3 da Licença ou (a seu critério) em
+qualquer versão posterior.
+
+Este programa é distribuído na esperança de que seja útil, mas SEM NENHUMA
+GARANTIA; sem mesmo a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO
+A UM DETERMINADO FIM. Consulte a GNU Affero General Public License para
+mais detalhes.
+
+Você deve ter recebido uma cópia da GNU Affero General Public License junto
+com este programa. Se não recebeu, veja <https://www.gnu.org/licenses/>.
+
+------------------------------------------------------------------------
+Resumo em linguagem simples (não substitui o texto oficial da licença):
+
+- Você pode usar, copiar, estudar, modificar e redistribuir este código.
+- Se você distribuir uma versão modificada, ou oferecer uma versão
+  modificada como serviço pela internet, deve disponibilizar o código-fonte
+  completo dessa versão, sob esta mesma licença, sem custo para quem usa
+  o serviço.
+- Os avisos de copyright e de licença devem ser mantidos.
+- Não há garantia de nenhum tipo.
+
+Texto integral e oficial da GNU Affero General Public License v3:
+https://www.gnu.org/licenses/agpl-3.0.txt
+
+NOTA DE PUBLICAÇÃO: ao publicar o repositório, o texto integral oficial da
+AGPL-3.0 (endereço acima) deve ser colado neste arquivo, abaixo deste aviso,
+sem alterações, para que a licença acompanhe o código por completo.
+------------------------------------------------------------------------

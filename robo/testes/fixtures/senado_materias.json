@@ -1,0 +1,5 @@
+{"_fixture": "FIXTURE DE TESTE — dado inventado para testar o parser, NÃO é dado real",
+ "ListaMateriasTramitando": {"Materias": {"Materia": [
+   {"IdentificacaoMateria": {"CodigoMateria": 888001, "SiglaSubtipoMateria": "PLS",
+                             "NumeroMateria": "2", "AnoMateria": "2026", "NomeAutor": "Autor Fictício"},
+    "DadosBasicosMateria": {"EmentaMateria": "Ementa fictícia do Senado"}}]}}}

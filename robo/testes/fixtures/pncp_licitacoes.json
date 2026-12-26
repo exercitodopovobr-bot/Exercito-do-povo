@@ -1,0 +1,8 @@
+{"_fixture": "FIXTURE DE TESTE — dado inventado para testar o parser, NÃO é dado real",
+ "data": [{"numeroControlePNCP": "00000000000000-1-000001/2026",
+           "objetoCompra": "Objeto fictício de teste", "valorTotalEstimado": 12345.67,
+           "modalidadeNome": "Pregão Eletrônico", "situacaoCompraNome": "Divulgada no PNCP",
+           "dataPublicacaoPncp": "2026-12-23T09:00:00",
+           "orgaoEntidade": {"razaoSocial": "Órgão Fictício", "cnpj": "00000000000000"},
+           "unidadeOrgao": {"municipioNome": "Cidade Fictícia", "ufSigla": "PR"}}],
+ "totalRegistros": 1}
