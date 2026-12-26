@@ -1,0 +1,67 @@
+# Robô de dados — roda todo dia de madrugada no GitHub Actions (grátis)
+# Copiar para o repositório como: .github/workflows/robo-diario.yml
+# com a pasta robo/ na raiz do repositório.
+name: Robô de dados (diário)
+
+on:
+  schedule:
+    - cron: "0 9 * * *"   # 09:00 UTC = 06:00 de Brasília
+  workflow_dispatch: {}    # botão "Run workflow" para rodar na mão
+
+permissions:
+  contents: write          # para commitar o resumo.json atualizado
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # A base (robo.db + zips da Receita já baixados) fica em cache entre
+      # execuções, para não rebaixar centenas de MB todo dia.
+      - name: Restaurar base do robô (cache)
+        uses: actions/cache@v4
+        with:
+          path: |
+            robo/dados/robo.db
+            robo/dados/receita
+          key: robo-dados-${{ github.run_id }}
+          restore-keys: robo-dados-
+
+      - name: Rodar o robô (todas as fontes oficiais)
+        id: robo
+        continue-on-error: true   # fonte que falhar não apaga dado anterior
+        env:
+          # Segredo opcional: sem ele, o Portal da Transparência não
+          # coleta (e o robô explica). Cadastrar em Settings > Secrets
+          # and variables > Actions, nome PORTAL_TRANSPARENCIA_API_KEY.
+          TRANSPARENCIA_API_KEY: ${{ secrets.PORTAL_TRANSPARENCIA_API_KEY }}
+        run: python3 robo/robo.py tudo
+
+      - name: Mostrar status da coleta
+        if: always()
+        run: python3 robo/robo.py status
+
+      - name: Commitar resumo.json se mudou
+        if: always()
+        run: |
+          git config user.name "robo-exercito-do-povo"
+          git config user.email "exercitodopovobr@gmail.com"
+          git add robo/dados/resumo.json
+          if git diff --cached --quiet; then
+            echo "resumo.json não mudou; nada para commitar."
+          else
+            git commit -m "Robô: dados oficiais atualizados ($(date -u +%F))"
+            git push
+          fi
+
+      - name: Avisar se alguma fonte falhou
+        if: steps.robo.outcome == 'failure'
+        run: |
+          echo "::warning::Alguma fonte oficial falhou nesta rodada. O dado anterior foi mantido; veja o status acima."
