@@ -1,0 +1,42 @@
+name: Extrair pacote inicial
+on:
+  push:
+    paths:
+      - "exercito-do-povo-repositorio.zip"
+permissions:
+  contents: write
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair e commitar
+        run: |
+          set -e
+          mkdir -p /tmp/pacote
+          unzip -o exercito-do-povo-repositorio.zip -d /tmp/pacote
+          echo "=== ARQUIVOS DO PACOTE ==="
+          find /tmp/pacote -type f | sort
+          SRC=/tmp/pacote
+          if [ ! -d "$SRC/app" ]; then
+            for d in "$SRC"/*/; do
+              if [ -d "${d}app" ]; then SRC="${d%/}"; break; fi
+            done
+          fi
+          echo "SRC=$SRC"
+          if [ -f "$SRC/.github/workflows/robo-diario.yml" ]; then
+            echo "=== INICIO robo-diario.yml ==="
+            cat "$SRC/.github/workflows/robo-diario.yml"
+            echo "=== FIM robo-diario.yml ==="
+          fi
+          mkdir -p /tmp/copia
+          cp -a "$SRC"/. /tmp/copia/
+          rm -rf /tmp/copia/.github /tmp/copia/__MACOSX
+          find /tmp/copia -name .DS_Store -delete
+          cp -a /tmp/copia/. ./
+          rm -f exercito-do-povo-repositorio.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Codigo inicial do Exercito do Povo"
+          git push
