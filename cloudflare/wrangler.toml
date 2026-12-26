@@ -16,7 +16,7 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "exercito-do-povo"
-database_id = "COLE-AQUI-O-ID-DO-D1"
+database_id = "c829acfd-e507-44cb-9b95-dc93d211d9ec"
 
 # Variáveis públicas (não secretas)
 [vars]
