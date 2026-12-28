@@ -274,7 +274,7 @@ textarea{width:100%;padding:14px;border:1.5px solid #cfc8b8;border-radius:12px;f
 const $ = (s, el) => (el || document).querySelector(s);
 const view = $("#view"), topSub = $("#topSub"), backBtn = $("#backBtn");
 
-/* ---------- dados ilustrativos ---------- */
+/* ---------- pautas reais (fonte e data em cada uma) ---------- */
 const PAUTAS = [
   { id:"ia", esfera:"MEU PAÍS · PL 2.338/2023", prazo:"Votação prevista p/ fev/2027",
     titulo:"Criar regras para a inteligência artificial no Brasil?",
@@ -285,12 +285,7 @@ const PAUTAS = [
     titulo:"Proibir produto feito para quebrar cedo (obsolescência programada)?",
     texto:"O projeto cria o direito ao conserto: fabricante não pode reduzir de propósito a vida útil do produto. A Câmara aprovou em 21/12/2026 e o texto foi à sanção do presidente. A multa máxima para quem desrespeitar caiu de R$ 50 milhões para R$ 50 mil.",
     fonte:"Fonte: Câmara dos Deputados — pauta e resultado do Plenário de 21/12/2026, consultado em 24/12/2026",
-    votos:0, favor:0, real:true },
-  { id:"fundo", esfera:"MEU PAÍS · EXEMPLO", prazo:"Exemplo ilustrativo",
-    titulo:"Aumentar o fundo eleitoral para as campanhas?",
-    texto:"Pauta de exemplo, só para você testar o voto: hoje o fundo já paga a campanha dos partidos com dinheiro público. A proposta de exemplo aumenta esse valor.",
-    fonte:"Pauta ilustrativa — não é uma votação real em andamento",
-    votos:12480, favor:18, real:false }
+    votos:0, favor:0, real:true }
 ];
 
 /* Votação nominal REAL da urgência do PL 2.338/2023 (REQ 4689/2026),
@@ -978,8 +973,7 @@ TELAS.votar = () => {
         <div class="spread"><span class="tag">${x.esfera}</span><span class="muted">${x.prazo}</span></div>
         <h3 style="margin-top:10px;font-size:19px">${x.titulo}</h3>
         ${S.votos[x.id] ? `<span class="tag ativo">VOCÊ JÁ VOTOU</span>` : ""}
-      </button>`).join("")}
-    ${exemplo()}`;
+      </button>`).join("")}`;
 };
 function abrirPauta(id){ pautaAberta = id; ir("votar", null, false); }
 async function votar(id, escolha){
