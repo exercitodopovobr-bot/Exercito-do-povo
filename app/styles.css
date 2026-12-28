@@ -216,3 +216,29 @@ input.code{letter-spacing:8px;text-align:center;font-size:24px;font-weight:800}
 .texto-longo li{line-height:1.5;margin-bottom:8px}
 textarea{width:100%;padding:14px;border:1.5px solid #cfc8b8;border-radius:12px;font-size:16px;font-family:inherit;background:#fff;min-height:110px}
 #demoBanner.online{background:var(--green);color:#fff}
+
+/* 28/12/2026: acessibilidade, filtros, observatório, consentimento */
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+#view:focus{outline:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a{color:var(--navy2);font-weight:600}
+select{width:100%;padding:14px;border:1.5px solid #cfc8b8;border-radius:12px;
+  font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+.filtros{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.filtros label.field{margin-top:10px}
+.busca-linha{display:flex;gap:10px}
+.busca-linha .busca{flex:1;min-width:0}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:18px;
+  background:var(--blue-soft);border-radius:14px;padding:16px;line-height:1.5;cursor:pointer}
+.consent input{width:22px;height:22px;flex:none;margin-top:2px}
+.linklike{background:none;border:none;padding:0;font:inherit;font-weight:700;
+  color:var(--navy2);text-decoration:underline;cursor:pointer}
+#demoBanner{line-height:1.45;font-size:12.5px}
+#tabbar button{font-size:10.5px;line-height:1.15}
+.mensal-linha{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13.5px}
+.mensal-mes{width:74px;flex:none;color:var(--muted);font-weight:700}
+.mensal-barra{flex:1;height:14px;background:#e8e2d4;border-radius:999px;overflow:hidden}
+.mensal-barra span{display:block;height:100%;background:var(--navy2);border-radius:999px}
+.mensal-valor{flex:none;font-weight:700;color:var(--navy);white-space:nowrap}
+.texto-longo ul{margin:0 0 12px;padding-left:22px}
+.texto-longo h3{margin-top:18px}
