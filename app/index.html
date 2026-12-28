@@ -257,23 +257,94 @@ select{width:100%;padding:14px;border:1.5px solid #cfc8b8;border-radius:12px;
 .texto-longo ul{margin:0 0 12px;padding-left:22px}
 .texto-longo h3{margin-top:18px}
 
+/* 28/12/2026 — layout enxuto (print da Sabrina): conteúdo primeiro,
+   banner sem corte, um seletor só, menos texto e repetição.
+   O cabeçalho inteiro (topo + faixa) é fixo: a faixa nunca fica
+   metade escondida atrás do topo ao rolar. */
+#cabecalho{position:sticky;top:0;z-index:20}
+#topbar{position:static;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));gap:10px}
+.brand{gap:10px;min-width:0}
+.brand strong{font-size:17px;white-space:nowrap}
+.brand small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shield{width:34px;height:38px;font-size:17px;padding-bottom:8px}
+#backBtn{font-size:22px;padding:4px 8px 4px 0;min-width:40px;min-height:40px}
+#demoBanner{font-size:12px;line-height:1.35;padding:5px 12px;font-weight:600}
+#view{padding:14px 16px 96px}
+h1{font-size:24px;margin:0 0 10px}
+h2{font-size:18px;margin:20px 0 10px}
+h3{font-size:16px}
+p{line-height:1.45}
+.subtitulo{margin:0 0 12px}
+.card{padding:14px;margin-bottom:10px;border-radius:14px}
+.note{padding:12px 14px;margin:10px 0;border-radius:12px;font-size:14.5px;line-height:1.45}
+.note.compacta{margin-top:0}
+.acoes-linha{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.acoes-linha .btn{flex:1;min-width:140px}
+.btn{padding:12px 18px;font-size:15.5px;min-height:48px;border-radius:12px}
+.btn-voltar{min-height:44px;padding:9px 16px}
+.btn-vote{padding:18px 10px;font-size:18px}
+.vote-grid{gap:12px;margin:12px 0 10px}
+.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px 6px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 14px;font-size:13.5px;min-height:42px;white-space:nowrap}
+.tag{font-size:11px;padding:3px 9px}
+.avatar{width:40px;height:40px;font-size:19px}
+.qmark{width:40px;height:40px;font-size:19px}
+.cta-navy{padding:16px;margin-bottom:10px;border-radius:14px}
+.cta-navy strong{font-size:18px;margin-bottom:2px}
+.cta-gold{padding:13px 14px;margin-bottom:10px;gap:12px;border-radius:14px}
+.cta-gold b{font-size:16.5px;color:var(--navy)}
+.esfera-card{display:flex;align-items:center;gap:12px;min-height:64px}
+.esfera-card b{font-size:17px;color:var(--navy)}
+.pessoa-card{min-height:60px}
+.pauta-card h3{margin:8px 0 4px;font-size:17px;line-height:1.3}
+.pauta-card .meta{margin:0}
+.pauta-card .fonte{margin-top:6px}
+.pauta-card .btn{margin-top:10px}
+.ja-votou{color:var(--green)}
+.fonte{margin-top:8px}
+label.field{margin:12px 0 5px;font-size:14px}
+input[type=text],input[type=email],input[type=tel],select,.busca{padding:12px;font-size:16px}
+.filtros label.field{margin-top:8px}
+#listaPautas{margin-top:12px}
+.steps li,.doc-step{padding:13px 14px 13px 56px;margin-bottom:10px}
+.steps li::before,.doc-step::before{left:13px;top:12px;width:30px;height:30px}
+.selo{padding:14px;font-size:17px}
+.kv{gap:10px;margin:12px 0}
+.splash{padding:26px 8px 6px}
+.splash .shield{width:72px;height:80px;font-size:36px;margin-bottom:16px;padding-bottom:18px}
+.splash h1{font-size:32px}
+.splash .slogan{font-size:18px}
+#tabbar button{padding:6px 0 8px}
+#tabbar .ic{width:34px;height:34px;font-size:17px}
+#toast{bottom:92px}
+.voto-row{padding:11px 14px;margin-bottom:8px}
+.status-line{padding:8px 0}
+.rodape-legal{margin:20px 0 4px}
+@media (min-width:560px){ #view{padding-top:18px} }
+
+button.card.row,button.card.esfera-card{display:flex;align-items:center;gap:12px}
+
 </style>
 </head>
 <body>
 <div id="phone">
+  <div id="cabecalho">
   <header id="topbar">
     <button id="backBtn" aria-label="Voltar" hidden>←</button>
     <div class="brand">
       <span class="shield" aria-hidden="true">★</span>
       <div>
         <strong>Exército do Povo</strong>
-        <small id="topSub">Maringá · Paraná · Brasil</small>
+        <small id="topSub">Você vota. Ele vota. Você compara.</small>
       </div>
     </div>
     <span class="demo-dot" title="Exército do Povo"></span>
   </header>
 
-  <div id="demoBanner" role="status" aria-live="polite">Servidor: verificando conexão… Guardamos só e-mail, celular, região (UF/cidade) e o CPF como hash embaralhado — o CPF legível não fica guardado.</div>
+  <div id="demoBanner" role="status" aria-live="polite">Verificando conexão… Guardamos só e-mail, celular, região e o CPF como hash.</div>
+  </div>
 
   <main id="view" tabindex="-1"></main>
 
@@ -303,12 +374,16 @@ const view = $("#view"), topSub = $("#topSub"), backBtn = $("#backBtn");
 
 /* ---------- pautas reais (fonte e data em cada uma) ---------- */
 /* Esfera estruturada: nivel ("federal" | "estadual" | "municipal") +
-   local ("Brasil" | "Paraná" | "Maringá" | "Paiçandu"). O campo `esfera`
+   local (nome do lugar da pauta: "Brasil", nome do estado ou da cidade,
+   vindos de uf/municipio da pauta — nunca presumidos). O campo `esfera`
    continua sendo o texto exibido no selo, para compatibilidade com o
-   banco/worker (coluna esfera em texto) e com os ids já existentes.
-   Decisão de 28/12/2026: as três esferas estão ATIVAS. Pauta estadual ou
-   municipal só entra quando vier de fonte oficial (robô -> /api/pautas);
-   sem pauta coletada, a tela diz isso honestamente, sem inventar. */
+   banco/worker e com os ids já existentes.
+   Região (28/12/2026): estado/cidade seguem a região CADASTRADA da
+   pessoa (conta ou aparelho). Paraná/Maringá/Paiçandu são só a AMOSTRA
+   de quem ainda não tem conta/região — sempre rotulada como amostra,
+   nunca apresentada como região da pessoa. Pauta estadual ou municipal
+   só entra de fonte oficial (robô -> /api/pautas); região sem fonte
+   coletada mostra vazio honesto com link oficial da esfera dela. */
 const PAUTAS = [
   { id:"ia", nivel:"federal", local:"Brasil", tema:"Tecnologia",
     situacao:"aberta", previstaRotulo:"fevereiro de 2027",
@@ -329,34 +404,56 @@ const PAUTAS = [
     votos:0, favor:0, real:true }
 ];
 
-/* As três esferas, ativas. `fonteUrl` é o endereço oficial onde a pessoa
-   acompanha a pauta quando ainda não há pauta coletada aqui. */
+/* As três esferas, ativas. Estado/cidade NÃO são fixos aqui: o local,
+   a fonte e os textos saem da região da pessoa via esferaInfo() (ver
+   "região cadastrada" abaixo). CIDADES_AMOSTRA é a amostra rotulada de
+   quem ainda não cadastrou região (e as câmaras com fonte conhecida). */
+const ESTADOS = { AC:"Acre", AL:"Alagoas", AP:"Amapá", AM:"Amazonas",
+  BA:"Bahia", CE:"Ceará", DF:"Distrito Federal", ES:"Espírito Santo",
+  GO:"Goiás", MA:"Maranhão", MT:"Mato Grosso", MS:"Mato Grosso do Sul",
+  MG:"Minas Gerais", PA:"Pará", PB:"Paraíba", PR:"Paraná", PE:"Pernambuco",
+  PI:"Piauí", RJ:"Rio de Janeiro", RN:"Rio Grande do Norte",
+  RS:"Rio Grande do Sul", RO:"Rondônia", RR:"Roraima", SC:"Santa Catarina",
+  SP:"São Paulo", SE:"Sergipe", TO:"Tocantins" };
+/* Site oficial da assembleia de cada UF (p/ o vazio honesto apontar a
+   esfera da pessoa). PR usa a página de dados abertos já conhecida. */
+const ASSEMBLEIAS = { AC:"https://www.al.ac.leg.br", AL:"https://www.al.al.leg.br",
+  AP:"https://www.al.ap.leg.br", AM:"https://www.aleam.am.leg.br",
+  BA:"https://www.alba.ba.gov.br", CE:"https://www.al.ce.gov.br",
+  DF:"https://www.cl.df.gov.br", ES:"https://www.al.es.leg.br",
+  GO:"https://www.al.go.leg.br", MA:"https://www.al.ma.leg.br",
+  MT:"https://www.al.mt.gov.br", MS:"https://www.al.ms.gov.br",
+  MG:"https://www.almg.gov.br", PA:"https://www.alepa.pa.gov.br",
+  PB:"https://www.al.pb.leg.br",
+  PR:"https://transparencia.assembleia.pr.leg.br/servicos/dados-abertos",
+  PE:"https://www.alepe.pe.gov.br", PI:"https://www.al.pi.leg.br",
+  RJ:"https://www.alerj.rj.gov.br", RN:"https://www.al.rn.leg.br",
+  RS:"https://www.al.rs.gov.br", RO:"https://www.al.ro.leg.br",
+  RR:"https://www.al.rr.leg.br", SC:"https://www.alesc.sc.gov.br",
+  SP:"https://www.al.sp.gov.br", SE:"https://www.al.se.leg.br",
+  TO:"https://www.al.to.leg.br" };
+const AMOSTRA = { uf:"PR", municipio:"Maringá" };
+const CIDADES_AMOSTRA = [
+  { local:"Maringá", uf:"PR", fonteNome:"Câmara Municipal de Maringá — SAPL (matérias e vereadores)",
+    fonteUrl:"https://sapl.cmm.pr.gov.br",
+    coleta:"o robô coleta do SAPL da Câmara de Maringá" },
+  { local:"Paiçandu", uf:"PR", fonteNome:"Câmara Municipal de Paiçandu — site oficial",
+    fonteUrl:"https://cmpaicandu.pr.gov.br",
+    coleta:"a Câmara de Paiçandu ainda não publica dado aberto coletável (pesquisado em 28/12/2026)" }
+];
 const ESFERAS = [
   { nivel:"federal", rotulo:"Meu país", local:"Brasil",
     quem:"Presidente, deputados federais e senadores",
-    decide:"Leis do país inteiro, orçamento da União, INSS, imposto de renda, Forças Armadas.",
+    decide:"leis do país, orçamento, INSS e imposto de renda.",
     fonteNome:"Câmara dos Deputados — dados abertos",
     fonteUrl:"https://dadosabertos.camara.leg.br" },
-  { nivel:"estadual", rotulo:"Meu estado", local:"Paraná",
+  { nivel:"estadual", rotulo:"Meu estado",
     quem:"Governador e deputados estaduais",
-    decide:"Polícia Militar e Civil, hospital estadual, ensino médio, estradas estaduais e as leis do Paraná, votadas na Assembleia Legislativa (ALEP).",
-    fonteNome:"Assembleia Legislativa do Paraná (ALEP) — dados abertos",
-    fonteUrl:"https://transparencia.assembleia.pr.leg.br/servicos/dados-abertos" },
-  { nivel:"municipal", rotulo:"Minha cidade", local:"Maringá e Paiçandu",
+    decide:"polícia, hospital estadual, ensino médio e leis do estado." },
+  { nivel:"municipal", rotulo:"Minha cidade",
     quem:"Prefeito e vereadores",
-    decide:"Posto de saúde e UPA, creche e escola municipal, rua e iluminação, coleta de lixo — e as leis da cidade, votadas na Câmara de Vereadores.",
-    fonteNome:"Câmara de Maringá (SAPL)",
-    fonteUrl:"https://sapl.cmm.pr.gov.br" }
+    decide:"saúde, escola municipal, rua, lixo e leis da cidade." }
 ];
-const CIDADES = [
-  { local:"Maringá", fonteNome:"Câmara Municipal de Maringá — SAPL (matérias e vereadores)",
-    fonteUrl:"https://sapl.cmm.pr.gov.br",
-    coleta:"o robô coleta as matérias do SAPL da Câmara de Maringá" },
-  { local:"Paiçandu", fonteNome:"Câmara Municipal de Paiçandu — site oficial",
-    fonteUrl:"https://cmpaicandu.pr.gov.br",
-    coleta:"a Câmara de Paiçandu ainda não publica dado aberto legislativo que o robô consiga coletar (pesquisado em 28/12/2026); a esfera está pronta para receber assim que houver fonte" }
-];
-const esferaInfo = nivel => ESFERAS.find(e => e.nivel === nivel) || ESFERAS[0];
 
 /* Votação nominal REAL da urgência do PL 2.338/2023 (REQ 4689/2026),
    Plenário da Câmara, 16/12/2026: Sim 298, Não 154, Abstenção 2,
@@ -760,9 +857,14 @@ const RECLAMO = [
 ];
 
 /* ---------- estado (só no aparelho, sem dado pessoal) ---------- */
+/* regiaoDefinida distingue região que a pessoa informou da ausência
+   dela (visitante/conta antiga): sem região definida, a tela usa a
+   amostra Maringá/PR rotulada — nunca como se fosse a região dela.
+   regiaoBannerDispensado grava a dispensa do pedido de região. */
 const padrao = { entrou:false, celularOk:false, emailOk:false,
                  votos:{}, seguidos:{}, ultimaValidacao:null,
-                 regiao:{ uf:"PR", municipio:"" } };
+                 regiao:{ uf:"", municipio:"" }, regiaoDefinida:false,
+                 regiaoBannerDispensado:false };
 let S;
 try { S = Object.assign({}, padrao, JSON.parse(localStorage.getItem("edp-demo") || "{}")); }
 catch(e){ S = Object.assign({}, padrao); }
@@ -817,8 +919,10 @@ function aplicarConta(resposta){
   if(conta){
     S.celularOk = conta.celularOk;
     S.emailOk = conta.emailOk && !conta.revalidacaoVencida;
-    if(conta.uf || conta.municipio)
-      S.regiao = { uf: conta.uf || S.regiao.uf, municipio: conta.municipio || S.regiao.municipio };
+    if(conta.uf && conta.municipio){
+      S.regiao = { uf: conta.uf, municipio: conta.municipio };
+      S.regiaoDefinida = true;
+    }
     salvar();
   }
   return conta;
@@ -828,27 +932,39 @@ async function carregarConta(){
   try{ aplicarConta(await api("/api/eu")); }
   catch(e){ conta = null; /* 401 = sem sessão; não é erro para a pessoa */ }
 }
-/* Pauta que vem do servidor: aceita nivel/local estruturados quando o
-   worker passar a devolvê-los; enquanto a coluna `esfera` for só texto
-   ("MEU PAÍS · PL ...", "MEU ESTADO · ...", "MINHA CIDADE · Maringá ..."),
-   o nível e o local são lidos desse texto. Nada é chutado: texto que não
-   bate com nenhuma esfera conhecida fica como federal/Brasil só se disser
-   "MEU PAÍS"; senão a pauta aparece com o selo original na esfera federal
-   para não sumir — e o robô grava o selo no padrão acima. */
+/* Pauta que vem do servidor: nivel/local estruturados quando o worker
+   os devolve; senão o nível sai da esfera (canônica ou selo antigo) e o
+   local sai de uf/municipio DA PAUTA. Pauta estadual de SP é São Paulo,
+   nunca "Paraná" por padrão; pauta municipal sem cidade conhecida fica
+   sem local presumido. */
 function nivelLocalDaPauta(p){
-  const nivel = ["federal","estadual","municipal"].includes(p.nivel) ? p.nivel : null;
-  if(nivel) return { nivel, local: p.local || esferaInfo(nivel).local };
-  const texto = String(p.esfera || "").toUpperCase();
-  if(texto.includes("PAIÇANDU") || texto.includes("PAICANDU"))
-    return { nivel:"municipal", local:"Paiçandu" };
-  if(texto.includes("MARINGÁ") || texto.includes("MARINGA"))
-    return { nivel:"municipal", local:"Maringá" };
-  if(texto.includes("MINHA CIDADE") || texto.includes("MUNICIPAL"))
-    return { nivel:"municipal", local:"Maringá e Paiçandu" };
-  if(texto.includes("MEU ESTADO") || texto.includes("ESTADUAL") ||
-     texto.includes("PARANÁ") || texto.includes("ALEP"))
-    return { nivel:"estadual", local:"Paraná" };
-  return { nivel:"federal", local:"Brasil" };
+  const uf = (p.uf || "").toUpperCase();
+  const municipio = p.municipio || "";
+  let nivel = ["federal","estadual","municipal"].includes(p.nivel) ? p.nivel : null;
+  if(!nivel){
+    const texto = String(p.esfera || "").toUpperCase();
+    if(["federal","estadual","municipal"].includes(texto.toLowerCase()))
+      nivel = texto.toLowerCase();
+    else if(texto.includes("MINHA CIDADE") || texto.includes("MUNICIPAL") ||
+            texto.includes("MARINGÁ") || texto.includes("PAIÇANDU") ||
+            texto.includes("MARINGA") || texto.includes("PAICANDU"))
+      nivel = "municipal";
+    else if(texto.includes("MEU ESTADO") || texto.includes("ESTADUAL") ||
+            texto.includes("PARANÁ") || texto.includes("ALEP"))
+      nivel = "estadual";
+    else nivel = "federal";
+  }
+  const local = p.local ||
+    (nivel === "municipal" ? (municipio ||
+       (/PAIÇANDU|PAICANDU/i.test(p.esfera || "") ? "Paiçandu" :
+        /MARINGÁ|MARINGA/i.test(p.esfera || "") ? "Maringá" : ""))
+     : nivel === "estadual" ? (ESTADOS[uf] ||
+       (/PARANÁ|ALEP/i.test(p.esfera || "") ? "Paraná" : uf || ""))
+     : "Brasil");
+  return { nivel, local,
+           uf: uf || (nivel === "estadual" && local === "Paraná" ? "PR" :
+                      nivel === "municipal" && ["Maringá","Paiçandu"].includes(local) ? "PR" : ""),
+           municipio: municipio || (nivel === "municipal" ? local : "") };
 }
 function situacaoDaPauta(p){
   const t = String(p.situacao || p.status || p.estado || "").toLowerCase();
@@ -856,7 +972,7 @@ function situacaoDaPauta(p){
   return "aberta";
 }
 function normalizarPautaOnline(p){
-  const { nivel, local } = nivelLocalDaPauta(p);
+  const { nivel, local, uf, municipio } = nivelLocalDaPauta(p);
   return { id:p.id, nivel, local,
     esfera:p.esfera || esferaInfo(nivel).rotulo.toUpperCase(),
     prazo:p.prazo || "", titulo:p.titulo || "", texto:p.texto || p.resumo || "",
@@ -866,7 +982,7 @@ function normalizarPautaOnline(p){
     prevista:p.data_prevista || p.prevista || p.data_votacao || p.votacao_prevista || "",
     previstaRotulo:p.prevista_rotulo || "",
     autor:p.autor || p.politico || p.parlamentar || "",
-    uf:(p.uf || "").toUpperCase(), municipio:p.municipio || "",
+    uf, municipio,
     fonte:p.fonte || "", fonteUrl:p.fonte_url || p.url_fonte || p.link_oficial || p.url || "",
     fonteData:p.fonte_data || p.consultado_em || p.data_consulta || "",
     votos:(p.placar && p.placar.total) || 0,
@@ -892,39 +1008,43 @@ function todasPautas(){
   }
   return [...porId.values()];
 }
-function pautasDaEsfera(nivel, local, incluirEncerradas){
+/* Pautas de uma esfera, já filtradas pelo lugar pedido:
+   estadual -> só a UF pedida; municipal -> só a cidade+UF pedidas
+   (comparação sem acento/caixa). Sem lugar, todas da esfera. */
+function pautasDaEsfera(nivel, lugar){
   return ordenarPautas(todasPautas().filter(p => p.nivel === nivel &&
-    (incluirEncerradas || p.situacao !== "encerrada") &&
-    (!local || local === "todas" || p.local === local ||
-     p.local === "Maringá e Paiçandu")));
+    p.situacao !== "encerrada" &&
+    (!lugar || (nivel === "estadual"
+      ? (p.uf ? p.uf === lugar.uf : normTxt(p.local) === normTxt(ESTADOS[lugar.uf] || ""))
+      : nivel === "municipal"
+        ? normTxt(p.municipio || p.local) === normTxt(lugar.municipio) &&
+          (!p.uf || !lugar.uf || p.uf === lugar.uf)
+        : true))));
 }
-/* /api/pautas defensivo: pede pagina/limite/busca/esfera/situacao/região.
-   Se o servidor paginar, devolve total/tem_mais e a gente busca a próxima
-   página no "carregar mais". Se ignorar os parâmetros e mandar tudo, a
-   paginação é feita aqui. Nenhuma pauta é inventada no app. */
+/* /api/pautas: paginação do worker é limit/offset. A região NÃO vai
+   como filtro duro na busca geral (isso esconderia as pautas federais,
+   que não têm UF); quem chama pede escopos explícitos (esfera/uf) e o
+   filtro pré-aplicado da tela é editável aqui no app. Município não
+   vai ao servidor: a comparação sem acento é feita aqui. */
 async function buscarPautasServidor(opcoes){
   if(!ONLINE) return false;
   const o = Object.assign({ pagina:1, limite:50, busca:"", esfera:"",
-                            situacao:"", acrescentar:false }, opcoes || {});
+                            situacao:"", uf:"", municipio:"", acrescentar:false }, opcoes || {});
   const q = new URLSearchParams();
-  q.set("pagina", o.pagina); q.set("limite", o.limite);
+  q.set("limit", o.limite); q.set("offset", (o.pagina - 1) * o.limite);
   if(o.busca) q.set("busca", o.busca);
   if(o.esfera && o.esfera !== "todas") q.set("esfera", o.esfera);
   if(o.situacao && o.situacao !== "todas") q.set("situacao", o.situacao);
-  const r = regiaoAtual();
-  if(r.uf) q.set("uf", r.uf);
-  if(r.municipio) q.set("municipio", r.municipio);
+  if(o.uf) q.set("uf", o.uf);
+  if(o.municipio) q.set("municipio", o.municipio);
   try{
     const resp = await api("/api/pautas?" + q.toString());
     const lista = Array.isArray(resp) ? resp
       : (resp.pautas || resp.dados || resp.itens || []);
     if(!Array.isArray(lista)) return false;
     const novas = lista.map(normalizarPautaOnline);
-    if(o.acrescentar && pautasOnline){
-      const ids = new Set(pautasOnline.map(p => p.id));
-      pautasOnline = pautasOnline.concat(novas.filter(p => !ids.has(p.id)));
-    } else if(o.busca || o.esfera || o.situacao){
-      /* busca filtrada no servidor soma ao que já temos, sem apagar o resto */
+    if(o.acrescentar || o.busca || o.esfera || o.situacao || o.uf || o.municipio){
+      /* busca de escopo soma ao que já temos, sem apagar o resto */
       const ids = new Set((pautasOnline || []).map(p => p.id));
       pautasOnline = (pautasOnline || []).concat(novas.filter(p => !ids.has(p.id)));
     } else {
@@ -932,24 +1052,30 @@ async function buscarPautasServidor(opcoes){
     }
     for(const p of lista) if(p.placar) placares[p.id] = p.placar;
     const total = (resp && (resp.total ?? resp.total_itens)) ?? null;
-    pautasServidor = {
-      pagina: (resp && resp.pagina) || o.pagina,
-      total,
+    if(!o.esfera && !o.uf && !o.busca) pautasServidor = {
+      pagina: o.pagina, total,
       temMais: !!(resp && (resp.tem_mais ?? resp.temMais ??
-        (resp.total_paginas && o.pagina < resp.total_paginas) ??
-        (total !== null && o.pagina * o.limite < total)))
-    };
+        (total !== null && o.pagina * o.limite < total))) };
     return true;
   }catch(e){ return false; }
 }
-async function carregarPautasOnline(){ await buscarPautasServidor({ pagina:1 }); }
+/* Carrega a página geral + os escopos da região efetiva (estadual e
+   municipal da UF dela, ou da amostra), p/ a região dela não ficar
+   fora da primeira página nacional. */
+async function carregarPautasOnline(){
+  await buscarPautasServidor({ pagina:1 });
+  const r = regiaoEfetiva();
+  await buscarPautasServidor({ pagina:1, esfera:"estadual", uf:r.uf });
+  await buscarPautasServidor({ pagina:1, esfera:"municipal", uf:r.uf, municipio:r.municipio });
+  await buscarPautasServidor({ pagina:1, esfera:"municipal", uf:r.uf });
+}
 async function carregarPlacares(){
   if(!ONLINE) return;
   for(const p of todasPautas()){
     try{ placares[p.id] = await api("/api/pautas/" + encodeURIComponent(p.id) + "/placar"); }catch(e){}
   }
 }
-const TEXTO_GUARDADO = "Guardamos só e-mail, celular, região (UF/cidade) e o CPF como hash embaralhado — o CPF legível não fica guardado.";
+const TEXTO_GUARDADO = "Guardamos só e-mail, celular, região e o CPF como hash.";
 function pintarBanner(){
   const b = document.querySelector("#demoBanner");
   if(!b) return;
@@ -958,7 +1084,7 @@ function pintarBanner(){
     b.textContent = "NO AR — servidor conectado. " + TEXTO_GUARDADO;
   } else {
     b.classList.remove("online");
-    b.textContent = "FORA DO AR — o servidor não respondeu agora; cadastro e voto estão indisponíveis e nada é coletado neste aparelho. " + TEXTO_GUARDADO;
+    b.textContent = "FORA DO AR — cadastro e voto indisponíveis agora. " + TEXTO_GUARDADO;
   }
 }
 async function detectarBackend(){
@@ -1000,6 +1126,11 @@ function ir(tela, arg, empilhar){
   });
   backBtn.hidden = pilha.length <= 1;
   view.scrollTop = 0; window.scrollTo(0,0);
+  /* chip selecionado visível na linha rolável (sem rolar a página) */
+  const chipOn = view.querySelector ? view.querySelector(".chips .chip.on") : null;
+  if(chipOn && chipOn.parentElement)
+    chipOn.parentElement.scrollLeft =
+      Math.max(0, chipOn.offsetLeft - 16);
 }
 backBtn.onclick = () => {
   pilha.pop();
@@ -1013,10 +1144,8 @@ document.querySelectorAll("#tabbar button").forEach(b =>
 const EMAIL_CORRECAO = "exercitodopovobr@gmail.com";
 const VERSAO_LEGAL = "Versão 0.1 — 28/12/2026 · em revisão jurídica";
 function naoPartidoHTML(){
-  return `<div class="note" style="margin-top:0"><b>Não é partido, não pede dinheiro e não convoca ato.</b>
-    É uma ferramenta cívica gratuita para acompanhar o voto dos políticos com dado oficial.
-    Achou um erro? Canal de correção:
-    <a href="mailto:${EMAIL_CORRECAO}">${EMAIL_CORRECAO}</a>.</div>`;
+  return `<div class="note compacta"><b>Não é partido, não pede dinheiro e não convoca ato.</b>
+    <span class="small">Erro? <a href="mailto:${EMAIL_CORRECAO}">${EMAIL_CORRECAO}</a></span></div>`;
 }
 /* Número oficial sempre como link para a fonte, com data de consulta. */
 function fonteHTML(texto, url, data){
@@ -1027,17 +1156,16 @@ function fonteHTML(texto, url, data){
     : `<p class="fonte">Fonte: ${rotulo}${quando}</p>`;
 }
 const MIN_PLACAR = 50;
-const AVISO_PLACAR = "O placar do povo <b>não é pesquisa representativa</b>: é a participação voluntária de quem usa o app, com conta verificada.";
+const AVISO_PLACAR = "<b>Não é pesquisa representativa</b>: participação voluntária de contas verificadas.";
 /* Abaixo de 50 votos verificados: só a contagem absoluta, sem %,
    sem barra e sem dizer quem está na frente. */
 function placarHTML(id, congelado){
   const pl = placares[id];
   const total = pl ? (pl.total || 0) : 0;
   if(!ONLINE || !pl || total < MIN_PLACAR){
-    return `<div class="note" style="margin-bottom:0"><b>Placar do povo${congelado ? " (congelado no encerramento)" : ""}:</b>
-      ${total.toLocaleString("pt-BR")} voto(s) verificado(s) até agora —
-      <b>ainda não há placar</b> (ele só aparece com ${MIN_PLACAR} votos verificados ou mais).
-      <br><span class="small">${AVISO_PLACAR}</span></div>`;
+    return `<div class="note compacta" style="margin-bottom:0"><b>Placar do povo${congelado ? " (congelado)" : ""}:</b>
+      ${total.toLocaleString("pt-BR")} voto(s) verificado(s) — <b>ainda não há placar</b>
+      (mínimo ${MIN_PLACAR}). <span class="small">${AVISO_PLACAR}</span></div>`;
   }
   const pct = Math.round(100 * pl.favor / total);
   return `<p class="small muted" style="margin-top:14px"><b>Como o povo verificado votou</b>${congelado ? " (placar congelado no encerramento)" : ""}</p>
@@ -1048,9 +1176,84 @@ function placarHTML(id, congelado){
     <p class="small muted">${total.toLocaleString("pt-BR")} voto(s) de conta verificada.
       <br>${AVISO_PLACAR}</p>`;
 }
-function regiaoAtual(){
-  return { uf:(conta && conta.uf) || S.regiao.uf || "PR",
-           municipio:(conta && conta.municipio) || S.regiao.municipio || "" };
+/* ---------- região cadastrada x amostra ----------
+   regiaoCadastrada: o que a pessoa informou (conta manda; aparelho é
+   reserva). Sem região completa, devolve null e a tela usa a AMOSTRA
+   Maringá/PR sempre rotulada — nunca como região dela. */
+const normTxt = t => String(t || "").normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const nomeEstado = uf => ESTADOS[uf] || uf || "";
+function regiaoCadastrada(){
+  if(conta && conta.uf && conta.municipio)
+    return { uf:conta.uf, municipio:conta.municipio, definida:true, amostra:false };
+  if(S.regiaoDefinida && S.regiao.uf && S.regiao.municipio)
+    return { uf:S.regiao.uf, municipio:S.regiao.municipio, definida:true, amostra:false };
+  /* aparelho antigo com cidade salva antes da flag: cidade preenchida
+     só existia se a pessoa salvou — conta como definida. */
+  if(S.regiao.uf && S.regiao.municipio)
+    return { uf:S.regiao.uf, municipio:S.regiao.municipio, definida:true, amostra:false };
+  return null;
+}
+function regiaoEfetiva(){
+  return regiaoCadastrada() ||
+    { uf:AMOSTRA.uf, municipio:AMOSTRA.municipio, definida:false, amostra:true };
+}
+const rotuloAmostra = () =>
+  `amostra: ${AMOSTRA.municipio} · ${nomeEstado(AMOSTRA.uf)} — cadastre-se para ver sua região`;
+const contaSemRegiao = () => !!(conta && !(conta.uf && conta.municipio));
+/* Pedido único e dispensável p/ conta antiga sem região: não trava o
+   uso, e a dispensa fica gravada neste aparelho. */
+function bannerRegiaoHTML(){
+  if(!contaSemRegiao() || S.regiaoBannerDispensado) return "";
+  const local = regiaoCadastrada();
+  return `<div class="note compacta"><b>Qual é a sua região?</b>
+    ${local ? `Neste aparelho: <b>${esc(local.municipio)}/${esc(local.uf)}</b>.` : ""}
+    Informe estado e cidade para ver suas pautas — sem isso, ${rotuloAmostra()}.
+    <div class="acoes-linha">
+      <button class="btn" onclick="ir('verificar')">Informar minha região</button>
+      <button class="btn ghost" onclick="dispensarBannerRegiao()">Agora não</button>
+    </div></div>`;
+}
+function dispensarBannerRegiao(){
+  S.regiaoBannerDispensado = true; salvar();
+  ir(pilha[pilha.length-1]?.tela || "inicio", null, false);
+}
+/* Fonte oficial da esfera de um lugar (da pessoa, da amostra ou da
+   própria pauta): assembleia da UF / câmara conhecida; sem fonte
+   conhecida, link genérico oficial, dito como genérico. */
+function fonteEsfera(nivel, lugar){
+  const uf = (lugar && lugar.uf) || "";
+  const municipio = (lugar && lugar.municipio) || "";
+  if(nivel === "estadual"){
+    if(uf === "PR") return { fonteNome:"Assembleia Legislativa do Paraná (ALEP) — dados abertos",
+      fonteUrl:ASSEMBLEIAS.PR };
+    if(ASSEMBLEIAS[uf]) return {
+      fonteNome:`Assembleia Legislativa de ${nomeEstado(uf)} — site oficial`,
+      fonteUrl:ASSEMBLEIAS[uf] };
+    return { fonteNome:"Portal oficial do governo brasileiro (gov.br)",
+      fonteUrl:"https://www.gov.br" };
+  }
+  if(nivel === "municipal"){
+    const conhecida = CIDADES_AMOSTRA.find(c =>
+      normTxt(c.local) === normTxt(municipio) && (!uf || c.uf === uf));
+    if(conhecida) return { fonteNome:conhecida.fonteNome, fonteUrl:conhecida.fonteUrl,
+                            coleta:conhecida.coleta };
+    return { fonteNome:"Portal oficial do governo brasileiro (gov.br) — procure o site oficial da Câmara da sua cidade",
+      fonteUrl:"https://www.gov.br" };
+  }
+  return { fonteNome:"Câmara dos Deputados — dados abertos",
+    fonteUrl:"https://dadosabertos.camara.leg.br" };
+}
+/* Info da esfera já localizada: sem `lugar`, usa a região efetiva da
+   pessoa (ou a amostra rotulada). */
+function esferaInfo(nivel, lugar){
+  const base = ESFERAS.find(e => e.nivel === nivel) || ESFERAS[0];
+  if(nivel === "federal") return Object.assign({}, base, fonteEsfera(nivel));
+  const r = lugar || regiaoEfetiva();
+  const local = nivel === "estadual" ? nomeEstado(r.uf) : (r.municipio || "");
+  return Object.assign({}, base, fonteEsfera(nivel, r),
+    { local, uf:r.uf || "", municipio:r.municipio || "",
+      amostra: !lugar && !!r.amostra });
 }
 function dataPrevista(p){
   const bruto = p.prevista || "";
@@ -1066,13 +1269,15 @@ function previstaRotulo(p){
   if(p.previstaRotulo) return "Votação prevista: " + p.previstaRotulo;
   return p.prazo || "Data de votação ainda não marcada na fonte oficial";
 }
-/* Ordem: abertas primeiro; região da pessoa (cidade, depois estado)
+/* Ordem: abertas primeiro; região efetiva (cidade, depois estado)
    primeiro; dentro disso, votação prevista mais próxima primeiro. */
 function ordenarPautas(lista){
-  const r = regiaoAtual();
+  const r = regiaoEfetiva();
   const pesoRegiao = p =>
-    (r.municipio && (p.local === r.municipio || p.municipio === r.municipio)) ? 0 :
-    (p.nivel === "estadual" && (p.local === "Paraná" ? r.uf === "PR" : p.uf === r.uf)) ? 1 :
+    (p.nivel === "municipal" && normTxt(p.municipio || p.local) === normTxt(r.municipio) &&
+     (!p.uf || p.uf === r.uf)) ? 0 :
+    (p.nivel === "estadual" && (p.uf ? p.uf === r.uf
+      : normTxt(p.local) === normTxt(nomeEstado(r.uf)))) ? 1 :
     p.nivel === "municipal" ? 2 : p.nivel === "estadual" ? 3 : 4;
   return lista.slice().sort((a,b) => {
     const enc = (a.situacao === "encerrada") - (b.situacao === "encerrada");
@@ -1088,18 +1293,19 @@ function ordenarPautas(lista){
 }
 const UFS = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
 function camposRegiaoHTML(prefixo){
-  const r = regiaoAtual();
+  /* Pré-preenche só com região que a pessoa informou — a amostra
+     Maringá/PR nunca entra no cadastro como se fosse dela. */
+  const r = regiaoCadastrada() || { uf:"", municipio:"" };
   return `
     <label class="field" for="${prefixo}Uf">Estado (UF) onde você mora</label>
     <select id="${prefixo}Uf" autocomplete="address-level1">
-      ${UFS.map(uf => `<option value="${uf}" ${uf===r.uf?"selected":""}>${uf}</option>`).join("")}
+      <option value="" ${r.uf ? "" : "selected"}>Escolha seu estado</option>
+      ${UFS.map(uf => `<option value="${uf}" ${uf===r.uf?"selected":""}>${uf} · ${ESTADOS[uf]}</option>`).join("")}
     </select>
     <label class="field" for="${prefixo}Municipio">Cidade onde você mora</label>
-    <input type="text" id="${prefixo}Municipio" list="cidades-sugeridas"
-      placeholder="Ex.: Maringá" value="${escAttr(r.municipio)}" autocomplete="address-level2">
-    <datalist id="cidades-sugeridas"><option value="Maringá"></option><option value="Paiçandu"></option></datalist>
-    <p class="small muted" style="margin-top:8px">A região serve só para mostrar primeiro
-      as pautas do seu estado e da sua cidade. Você pode corrigir quando quiser.</p>
+    <input type="text" id="${prefixo}Municipio"
+      placeholder="Nome da sua cidade" value="${escAttr(r.municipio)}" autocomplete="address-level2">
+    <p class="small muted" style="margin-top:8px">Abre pautas, políticos e observatório na sua região. Corrija quando quiser.</p>
     <button type="button" class="btn ghost block" onclick="usarLocalizacao('${prefixo}')">
       Usar minha localização (opcional)</button>
     <p class="small muted" id="${prefixo}LocMsg" aria-live="polite"></p>`;
@@ -1137,19 +1343,28 @@ function rodapeLegal(){
   </nav>`;
 }
 function travaVoto(){
-  return `<div class="note warn">🔒 <b>Só vota quem tem conta verificada</b> — por enquanto, a confirmação é pelo e-mail.
-    Você pode ler tudo. Para votar, confirme seu e-mail.
-    <div style="margin-top:12px"><button class="btn gold" onclick="ir('verificar')">Verificar minha conta</button></div></div>`;
+  return `<div class="note warn compacta">🔒 <b>Para votar, confirme seu e-mail.</b>
+    <div class="acoes-linha"><button class="btn gold" onclick="ir('verificar')">Verificar minha conta</button></div></div>`;
 }
 
 /* ---------- seletor de esfera (país / estado / cidade, todos ativos) ---------- */
 let filtroEsfera = "federal";   // esfera aberta na tela de votar
-let cidadeSel = "todas";        // "todas" | "Maringá" | "Paiçandu"
+let cidadeSel = null;           // {uf, municipio} aberto em Minha cidade (null = região efetiva)
+let estadoAmostra = false;      // pessoa pediu p/ ver a amostra do Paraná
+const cidadeAberta = () => cidadeSel || regiaoEfetiva();
 const escAttr = s => esc(String(s)).replace(/'/g, "&#39;");
-function seletorEsferaHTML(acao){
-  return `<div class="chips" role="group" aria-label="Escolher esfera">${ESFERAS.map(e =>
-    `<button class="chip ${filtroEsfera===e.nivel?"on":""}"
-      onclick="${acao}('${e.nivel}')">${e.rotulo}${e.nivel==="federal"?"":" · "+e.local}</button>`).join("")}</div>`;
+/* Um seletor só, em uma linha rolável: país / estado / cidade.
+   `extra` entra na mesma linha (ex.: outra cidade da amostra). */
+function seletorEsferaHTML(acao, extra){
+  const r = regiaoEfetiva();
+  return `<div class="chips" role="group" aria-label="Escolher esfera">${ESFERAS.map(e => {
+    const info = esferaInfo(e.nivel);
+    const sufixo = e.nivel === "federal" ? ""
+      : " · " + info.local + (r.amostra ? " (amostra)" : "");
+    return `<button class="chip ${filtroEsfera===e.nivel?"on":""}"
+      aria-pressed="${filtroEsfera===e.nivel}"
+      onclick="${acao}('${e.nivel}')">${e.rotulo}${esc(sufixo)}</button>`;
+  }).join("")}${extra || ""}</div>`;
 }
 /* Troca a esfera e fica na tela de votar. */
 function trocarEsferaVotar(nivel){
@@ -1164,43 +1379,62 @@ function selecionarEsfera(nivel){
   pautaDetalhe = null;
   ir(nivel==="estadual" ? "estado" : nivel==="municipal" ? "cidade" : "votar");
 }
-function trocarCidade(local){
-  cidadeSel = local;
+function trocarCidade(uf, municipio){
+  cidadeSel = { uf, municipio };
   ir("cidade", null, false);
 }
-/* Estado vazio honesto: nenhuma pauta inventada, fonte oficial à mão. */
-function semPautaHTML(nivel, local){
-  if(nivel === "municipal" && local && local !== "todas"){
-    const c = CIDADES.find(x => x.local === local) || CIDADES[0];
-    return `<div class="note" style="margin-top:0"><b>Nenhuma pauta de ${esc(c.local)} aberta ainda.</b>
-      Aqui só entra pauta oficial coletada — ${esc(c.coleta)}.
-      Enquanto isso, acompanhe direto na fonte oficial:
-      <a href="${c.fonteUrl}" target="_blank" rel="noopener">${esc(c.fonteNome)}</a>.</div>`;
-  }
-  const e = esferaInfo(nivel);
-  const coleta = nivel === "estadual"
-    ? "o robô coleta as proposições da Assembleia Legislativa do Paraná (ALEP)"
-    : nivel === "municipal"
-      ? "o robô coleta as matérias da Câmara de Maringá (SAPL); Paiçandu ainda não publica dado aberto legislativo coletável"
-      : "o robô coleta as proposições da Câmara e do Senado";
-  return `<div class="note" style="margin-top:0"><b>Nenhuma pauta ${nivel==="estadual"?"estadual":nivel==="municipal"?"municipal":"federal"} aberta ainda.</b>
-    Aqui só entra pauta oficial coletada — ${coleta}.
-    Enquanto isso, acompanhe direto na fonte oficial:
-    <a href="${e.fonteUrl}" target="_blank" rel="noopener">${esc(e.fonteNome)}</a>.</div>`;
+let opcoesCidade = [];
+function trocarCidadeIdx(i){
+  const o = opcoesCidade[i];
+  if(o) trocarCidade(o.uf, o.municipio);
+}
+function verAmostraEstado(){
+  estadoAmostra = true;
+  ir("estado", null, false);
+}
+/* Estado vazio honesto da região pedida: nenhuma pauta inventada,
+   nenhuma pauta de outro lugar disfarçada — fonte oficial da esfera
+   dela à mão e, quando ela não é da amostra, opção de ver a amostra
+   rotulada. */
+function semPautaHTML(nivel, lugar){
+  const r = lugar || regiaoEfetiva();
+  const e = esferaInfo(nivel, r);
+  const onde = nivel === "estadual" ? `de ${esc(nomeEstado(r.uf))}`
+    : nivel === "municipal" ? `de ${esc(r.municipio)}/${esc(r.uf)}` : "federal";
+  const conhecida = nivel === "municipal" ? fonteEsfera(nivel, r).coleta : null;
+  const coleta = conhecida ? esc(conhecida)
+    : nivel === "estadual" && r.uf === "PR"
+      ? "o robô coleta da Assembleia Legislativa do Paraná (ALEP)"
+      : nivel === "municipal"
+        ? "ainda não temos fonte aberta da Câmara da sua cidade"
+        : nivel === "estadual"
+          ? "ainda não temos fonte aberta da Assembleia do seu estado"
+          : "o robô coleta da Câmara e do Senado";
+  const amostra = (nivel !== "federal" && !(r.uf === AMOSTRA.uf &&
+      (nivel === "estadual" || normTxt(r.municipio) === normTxt(AMOSTRA.municipio))))
+    ? `<div class="acoes-linha"><button class="btn ghost"
+        onclick="${nivel === "estadual" ? "verAmostraEstado()" :
+          `trocarCidade('${AMOSTRA.uf}','${AMOSTRA.municipio}')`}">
+        Ver a amostra: ${AMOSTRA.municipio} · ${nomeEstado(AMOSTRA.uf)}</button></div>`
+    : "";
+  return `<div class="note compacta"><b>Nenhuma pauta ${onde} aberta ainda.</b>
+    Só entra pauta oficial coletada — ${coleta}.
+    Fonte: <a href="${e.fonteUrl}" target="_blank" rel="noopener">${esc(e.fonteNome)} ↗</a>
+    ${amostra}</div>`;
 }
 function pautaCardHTML(x){
   const encerrada = x.situacao === "encerrada";
-  return `<article class="card">
+  return `<article class="card pauta-card">
     <div class="spread"><span class="tag">${esc(x.esfera)}</span>
       <span class="tag ${encerrada ? "alerta" : "ativo"}">${encerrada ? "ENCERRADA" : "ABERTA"}</span></div>
-    <h3 style="margin-top:10px;font-size:19px">${esc(x.titulo)}</h3>
-    <p class="muted small" style="margin:0">${esc(esferaInfo(x.nivel).rotulo)} · ${esc(x.local)}
-      ${x.tema ? " · " + esc(x.tema) : ""}${x.autor ? " · " + esc(x.autor) : ""}<br>
-      ${esc(encerrada ? (x.prazo || "Encerrada") : previstaRotulo(x))}</p>
-    ${S.votos[x.id] ? `<span class="tag ativo" style="margin-top:8px">VOCÊ JÁ VOTOU</span>` : ""}
-    ${fonteHTML(x.fonte || esferaInfo(x.nivel).fonteNome, x.fonteUrl || esferaInfo(x.nivel).fonteUrl, x.fonteData)}
-    <button class="btn ${encerrada ? "ghost" : ""} block" style="margin-top:10px"
-      onclick="abrirPauta('${escAttr(x.id)}')">${encerrada ? "Ver resultado e arquivo" : "Abrir pauta e votar"}</button>
+    <h3>${esc(x.titulo)}</h3>
+    <p class="muted small meta">${esc(x.local)}${x.tema ? " · " + esc(x.tema) : ""}${x.autor ? " · " + esc(x.autor) : ""}
+      · ${esc(encerrada ? (x.prazo || "Encerrada") : previstaRotulo(x))}
+      ${S.votos[x.id] ? ` · <b class="ja-votou">você já votou</b>` : ""}</p>
+    ${fonteHTML(x.fonte || esferaInfo(x.nivel, { uf:x.uf, municipio:x.municipio || x.local }).fonteNome,
+                x.fonteUrl || esferaInfo(x.nivel, { uf:x.uf, municipio:x.municipio || x.local }).fonteUrl, x.fonteData)}
+    <button class="btn ${encerrada ? "ghost" : ""} block"
+      onclick="abrirPauta('${escAttr(x.id)}')">${encerrada ? "Ver resultado" : "Abrir e votar"}</button>
   </article>`;
 }
 function listaPautasHTML(lista){ return lista.map(pautaCardHTML).join(""); }
@@ -1215,161 +1449,196 @@ TELAS.abertura = () => {
       <span class="shield" aria-hidden="true">★</span>
       <h1>Exército do Povo</h1>
       <p class="slogan">Você vota. Ele vota.<br><b>Você compara.</b></p>
-      <p class="muted" style="margin-top:16px">O povo vota nas pautas antes do Congresso
-      e depois confere, um por um, como cada político votou.</p>
+      <p class="muted subtitulo">Vote nas pautas antes deles — e confira o voto de cada político.</p>
     </div>
     ${naoPartidoHTML()}
     <button class="btn block" onclick="entrar()">Entrar e olhar</button>
     <p class="small muted" style="text-align:center;margin-top:14px">
       ${ONLINE
-        ? "Só vota quem tem o <b>e-mail confirmado</b>. 1 CPF = 1 e-mail = 1 celular, sem repetir. Seu voto é secreto: identidade e voto ficam separados."
-        : "O servidor está fora do ar agora: dá para ler os dados oficiais, mas cadastro e voto ficam indisponíveis até ele voltar."}</p>
+        ? "Só vota quem tem o <b>e-mail confirmado</b>. Seu voto é secreto."
+        : "Servidor fora do ar: leitura liberada, cadastro e voto indisponíveis."}</p>
     ${rodapeLegal()}`;
 };
 function entrar(){ S.entrou = true; salvar(); pilha = []; ir("inicio"); }
 
-TELAS.inicio = () => {
-  topSub.textContent = "Maringá · Paraná · Brasil";
-  const r = regiaoAtual();
+/* Bancada federal coletada hoje é só a do Paraná (amostra de 6 nomes).
+   Para quem é do PR, é a bancada do estado dela; para visitante, é
+   amostra rotulada; para outro estado, vazio honesto + opção de ver a
+   amostra — nunca a bancada de outro estado como se fosse dela. */
+let bancadaAmostra = false;
+function bancadaHTML(){
+  const r = regiaoEfetiva();
   const deputados = POLITICOS.slice().sort((a,b) =>
     parseInt(b.votosEleicao.replace(/\D/g,""),10) - parseInt(a.votosEleicao.replace(/\D/g,""),10));
+  const lista = `
+    ${deputados.map(p => `
+      <button class="card row pessoa-card" onclick="ir('ficha','${p.id}')">
+        <span class="avatar">👤</span>
+        <span style="flex:1"><b>${p.nome}</b><br>
+        <span class="muted small">${p.cargo} · ${p.votosEleicao}</span></span>
+        <span class="tag fase">SEM CONSULTA</span>
+        <span class="chev">›</span>
+      </button>`).join("")}
+    ${fonteHTML(FONTE_BANCADA, FONTE_BANCADA_URL, FONTE_BANCADA_DATA)}`;
+  if(r.uf !== "PR" && !bancadaAmostra)
+    return `<h2>Deputados federais de ${esc(nomeEstado(r.uf))} (2026)</h2>
+      <div class="note compacta"><b>Ainda não temos a bancada de
+        ${esc(nomeEstado(r.uf))} coletada aqui.</b>
+        Confira na fonte: <a href="${FONTE_BANCADA_URL}" target="_blank" rel="noopener">TSE — resultados oficiais ↗</a>
+        <div class="acoes-linha"><button class="btn ghost"
+          onclick="bancadaAmostra=true;ir(pilha[pilha.length-1]?.tela||'inicio',null,false)">
+          Ver a amostra: bancada do Paraná</button></div></div>`;
+  return `<h2>Deputados federais do Paraná (2026)${r.uf !== "PR" ? " (amostra)" : ""}</h2>
+    <p class="small muted subtitulo">${r.amostra ? rotuloAmostra() + " · " : r.uf !== "PR"
+        ? "Amostra de outro estado · " : ""}6 de 30 cadeiras, por votos · assumem em 01/02/2027</p>
+    ${lista}`;
+}
+
+TELAS.inicio = () => {
+  const r = regiaoEfetiva();
+  topSub.textContent = `${r.municipio} · ${nomeEstado(r.uf)} · Brasil` +
+    (r.amostra ? " (amostra)" : "");
+  const esferaCard = (nivel, titulo, quem) => `
+    <button class="card esfera on esfera-card" onclick="selecionarEsfera('${nivel}')">
+      <span style="flex:1"><b>${titulo}</b><br><span class="muted small">${quem}</span></span>
+      <span class="chev">›</span>
+    </button>`;
   view.innerHTML = `
     <h1>Quem manda em mim</h1>
-    ${naoPartidoHTML()}
-    ${r.municipio ? `<p class="small muted">Sua região no cadastro: <b>${esc(r.municipio)}/${esc(r.uf)}</b> — pautas da sua cidade e do seu estado aparecem primeiro em Votar.</p>` : ""}
-    <button class="card esfera on" onclick="selecionarEsfera('federal')">
-      <div class="spread"><h3 style="font-size:20px">Meu país</h3><span class="tag ativo">ATIVO</span></div>
-      <div class="row" style="margin-top:8px"><span class="avatar">👤</span>
-        <div><b>Presidente, deputados federais</b><br><span class="muted">e senadores</span></div></div>
-      <p class="muted" style="margin:10px 0 0">Pautas, votos e emendas — toque para votar</p>
-    </button>
-    <button class="card esfera on" onclick="selecionarEsfera('estadual')">
-      <div class="spread"><h3 style="font-size:20px">Meu estado · Paraná</h3><span class="tag ativo">ATIVO</span></div>
-      <div class="row" style="margin-top:8px"><span class="avatar">👤</span>
-        <div><b>Governador e deputados</b><br><span class="muted">estaduais (ALEP)</span></div></div>
-      <p class="muted" style="margin:10px 0 0">Pautas do Paraná — toque para ver</p>
-    </button>
-    <button class="card esfera on" onclick="selecionarEsfera('municipal')">
-      <div class="spread"><h3 style="font-size:20px">Minha cidade</h3><span class="tag ativo">ATIVO</span></div>
-      <div class="row" style="margin-top:8px"><span class="avatar">👤</span>
-        <div><b>Prefeito e vereadores</b><br><span class="muted">Maringá e Paiçandu</span></div></div>
-      <p class="muted" style="margin:10px 0 0">Pautas da cidade — toque para ver</p>
-    </button>
+    ${bannerRegiaoHTML()}
+    ${esferaCard("federal", "Meu país", "Presidente, deputados federais e senadores")}
+    ${esferaCard("estadual", `Meu estado · ${esc(nomeEstado(r.uf))}${r.amostra ? " (amostra)" : ""}`,
+      `Governador e deputados estaduais${r.uf === "PR" ? " (ALEP)" : ""}`)}
+    ${esferaCard("municipal", `Minha cidade · ${esc(r.municipio)}${r.amostra ? " (amostra)" : ""}`,
+      `Prefeito e vereadores de ${esc(r.municipio)}/${esc(r.uf)}`)}
     <button class="cta-navy" onclick="pautaDetalhe=null;ir('votar')">
       <strong>Todas as pautas em votação</strong>
-      <span>País, estado e cidade — vote antes de eles votarem →</span>
+      <span>Vote antes de eles votarem →</span>
     </button>
     <button class="cta-gold" onclick="ir('observatorio')">
       <span class="qmark">R$</span>
-      <span><b style="font-size:18px;color:var(--navy)">Observatório das prefeituras</b><br>
-      Gastos de Maringá e Paiçandu com fonte oficial →</span>
+      <span><b>Observatório das prefeituras</b><br>
+      <span class="muted small">Gastos de ${esc(r.municipio)}${r.amostra ? " (amostra)" : ""}, com fonte oficial →</span></span>
     </button>
     <button class="cta-gold" onclick="ir('quemfaz')">
       <span class="qmark">?</span>
-      <span><b style="font-size:18px;color:var(--navy)">Entenda quem faz o quê</b><br>
-      Cidade, estado e país sem confusão →</span>
+      <span><b>Entenda quem faz o quê</b><br>
+      <span class="muted small">Cidade, estado e país sem confusão →</span></span>
     </button>
-    <h2>Deputados federais do Paraná eleitos em 2026</h2>
-    <p class="small muted">Amostra de 6 nomes da bancada do Paraná (são 30 cadeiras),
-      ordenados por votos na eleição. Assumem em 01/02/2027. Toque para ver a ficha.</p>
-    ${deputados.map(p => `
-      <button class="card row" onclick="ir('ficha','${p.id}')">
-        <span class="avatar">👤</span>
-        <span style="flex:1"><b>${p.nome}</b><br><span class="muted">${p.cargo}<br>${p.votosEleicao}</span><br>
-        <span class="tag fase">AINDA SEM CONSULTA OFICIAL</span></span>
-        <span class="chev">›</span>
-      </button>`).join("")}
-    ${fonteHTML(FONTE_BANCADA, FONTE_BANCADA_URL, FONTE_BANCADA_DATA)}
+    ${naoPartidoHTML()}
+    ${bancadaHTML()}
     ${rodapeLegal()}
     `;
 };
 
 TELAS.estado = () => {
   filtroEsfera = "estadual";
-  topSub.textContent = "Meu estado · Paraná";
-  const e = esferaInfo("estadual");
-  const lista = pautasDaEsfera("estadual");
+  const r = regiaoEfetiva();
+  const lugar = estadoAmostra && r.uf !== AMOSTRA.uf
+    ? { uf:AMOSTRA.uf, municipio:AMOSTRA.municipio, amostra:true } : r;
+  const e = esferaInfo("estadual", lugar);
+  topSub.textContent = "Você vota. Ele vota. Você compara.";
+  const lista = pautasDaEsfera("estadual", lugar);
   view.innerHTML = `
-    <h1>Meu estado · Paraná</h1>
+    <h1>Meu estado · ${esc(nomeEstado(lugar.uf))}${lugar.amostra ? " (amostra)" : ""}</h1>
     ${seletorEsferaHTML("selecionarEsfera")}
-    <span class="tag ativo">ATIVO</span>
-    <div class="card" style="margin-top:14px">
-      <h3>${e.quem}</h3>
-      <p class="muted"><b>O que o estado decide:</b> ${e.decide}</p>
-      <p class="muted">Você vota nas pautas do Paraná aqui e depois compara com o
-      voto de cada deputado estadual na ALEP. Só entra pauta oficial coletada,
-      com fonte e data — nada inventado.</p>
-      <p class="fonte">Fonte oficial: <a href="${e.fonteUrl}" target="_blank" rel="noopener">${e.fonteNome}</a></p>
-    </div>
-    <h2>Pautas do Paraná abertas</h2>
-    ${lista.length ? listaPautasHTML(lista) : semPautaHTML("estadual")}
+    <p class="muted small subtitulo">${esc(e.quem)} — decide ${esc(e.decide)}
+      <a href="${e.fonteUrl}" target="_blank" rel="noopener">Fonte oficial ↗</a></p>
+    ${lugar.amostra && !r.amostra
+      ? `<p class="small muted">Amostra de outro estado.
+          <button type="button" class="linklike" onclick="estadoAmostra=false;ir('estado',null,false)">
+          Voltar para ${esc(nomeEstado(r.uf))}</button></p>` : ""}
+    <h2>Pautas abertas${lista.length ? ` (${lista.length})` : ""}</h2>
+    ${lista.length ? listaPautasHTML(lista) : semPautaHTML("estadual", lugar)}
     <button class="cta-gold" onclick="ir('quemfaz')">
       <span class="qmark">?</span>
-      <span><b style="font-size:17px;color:var(--navy)">O que o estado faz por você?</b><br>
-      Polícia, hospital estadual, ensino médio →</span>
+      <span><b>O que o estado faz por você?</b><br>
+      <span class="muted small">Polícia, hospital estadual, ensino médio →</span></span>
     </button>
     `;
 };
 
 TELAS.cidade = () => {
   filtroEsfera = "municipal";
-  topSub.textContent = "Minha cidade · Maringá e Paiçandu";
-  const e = esferaInfo("municipal");
-  const lista = pautasDaEsfera("municipal", cidadeSel);
+  const r = regiaoEfetiva();
+  const aberta = cidadeAberta();
+  const e = esferaInfo("municipal", aberta);
+  const ehAmostra = normTxt(aberta.municipio) !== normTxt(r.municipio) || aberta.uf !== r.uf;
+  topSub.textContent = "Você vota. Ele vota. Você compara.";
+  const lista = pautasDaEsfera("municipal", aberta);
+  /* Outras cidades (amostra) entram na MESMA linha do seletor de
+     esfera — sem segundo bloco de botões. A cidade dela já está no
+     chip "Minha cidade"; aqui só as alternativas. */
+  const alternativas = [];
+  for(const c of CIDADES_AMOSTRA)
+    if(!(c.uf === aberta.uf && normTxt(c.local) === normTxt(aberta.municipio)))
+      alternativas.push({ uf:c.uf, municipio:c.local,
+        rotulo: c.local + ((c.uf === r.uf && normTxt(c.local) === normTxt(r.municipio))
+          ? (r.amostra ? " (amostra)" : "") : " (amostra)") });
+  if(ehAmostra && !(r.uf === aberta.uf && normTxt(r.municipio) === normTxt(aberta.municipio)) &&
+     !alternativas.some(o => o.uf === r.uf && normTxt(o.municipio) === normTxt(r.municipio)))
+    alternativas.unshift({ uf:r.uf, municipio:r.municipio,
+      rotulo: r.municipio + (r.amostra ? " (amostra)" : "") });
+  opcoesCidade = alternativas;
+  const extra = alternativas.map((o,i) =>
+    `<button class="chip" onclick="trocarCidadeIdx(${i})">${esc(o.rotulo)}</button>`).join("");
   view.innerHTML = `
-    <h1>Minha cidade</h1>
-    ${seletorEsferaHTML("selecionarEsfera")}
-    <span class="tag ativo">ATIVO</span>
-    <div class="card" style="margin-top:14px">
-      <h3>${e.quem} — Maringá e Paiçandu</h3>
-      <p class="muted"><b>O que a cidade decide:</b> ${e.decide}</p>
-      <p class="muted">É a esfera que mais mexe com o seu dia. Você vota nas pautas
-      da cidade aqui e depois compara com o voto de cada vereador. Só entra pauta
-      oficial coletada, com fonte e data — nada inventado.</p>
-    </div>
-    <div class="chips" role="group" aria-label="Escolher cidade">
-      ${[["todas","Maringá e Paiçandu"],["Maringá","Maringá"],["Paiçandu","Paiçandu"]].map(([k,n]) =>
-        `<button class="chip ${cidadeSel===k?"on":""}" onclick="trocarCidade('${k}')">${n}</button>`).join("")}
-    </div>
-    <h2>Pautas da cidade abertas</h2>
-    ${lista.length ? listaPautasHTML(lista) : semPautaHTML("municipal", cidadeSel)}
-    ${CIDADES.map(c => `<p class="fonte">Fonte oficial de ${c.local}:
-      <a href="${c.fonteUrl}" target="_blank" rel="noopener">${c.fonteNome}</a></p>`).join("")}
+    <h1>Minha cidade · ${esc(aberta.municipio)}${r.amostra || ehAmostra ? " (amostra)" : ""}</h1>
+    ${seletorEsferaHTML("selecionarEsfera", extra)}
+    <p class="muted small subtitulo">${esc(e.quem)} de ${esc(aberta.municipio)}/${esc(aberta.uf)} — decide ${esc(e.decide)}
+      <a href="${e.fonteUrl}" target="_blank" rel="noopener">Fonte oficial ↗</a></p>
+    <h2>Pautas abertas${lista.length ? ` (${lista.length})` : ""}</h2>
+    ${lista.length ? listaPautasHTML(lista) : semPautaHTML("municipal", aberta)}
     <button class="cta-gold" onclick="ir('reclamo')">
       <span class="qmark">?</span>
-      <span><b style="font-size:17px;color:var(--navy)">Para quem eu reclamo?</b><br>
-      O problema certo, na esfera certa →</span>
+      <span><b>Para quem eu reclamo?</b><br>
+      <span class="muted small">O problema certo, na esfera certa →</span></span>
     </button>
     `;
 };
 
-/* Votar acompanha as assembleias das três esferas: lista TODAS as
-   pautas em votação que o robô coletou de fonte oficial (Câmara/Senado,
-   ALEP, câmaras de Maringá/Paiçandu), não uma seleção. Filtros por
-   esfera, cidade/estado, tema e situação; busca por texto/político;
-   região do cadastro primeiro; data prevista mais próxima primeiro;
-   "carregar mais" para volume grande (servidor ou aqui). */
+/* Votar acompanha as assembleias das três esferas: lista as pautas em
+   votação que o robô coletou de fonte oficial, não uma seleção.
+   Abre com o filtro pré-aplicado na região da pessoa (país + estado +
+   cidade dela; amostra rotulada p/ quem não cadastrou região) —
+   editável p/ todos os lugares. Região primeiro na ordem. */
 let pautaDetalhe = null;
-let filtroPautas = { esfera:"todas", local:"todas", tema:"todas",
+let filtroPautas = { esfera:"todas", local:"minha-regiao", tema:"todas",
                      situacao:"aberta", busca:"" };
 let mostrarPautas = 20;
 function temasDisponiveis(){
   return [...new Set(todasPautas().map(p => p.tema).filter(Boolean))].sort();
 }
+/* A pauta é da região? País é de todo mundo; estadual é a UF dela;
+   municipal é a cidade+UF dela (sem acento/caixa). */
+function pautaDaRegiao(p, r){
+  if(p.nivel === "federal") return true;
+  if(p.nivel === "estadual")
+    return p.uf ? p.uf === r.uf : normTxt(p.local) === normTxt(nomeEstado(r.uf));
+  return normTxt(p.municipio || p.local) === normTxt(r.municipio) &&
+    (!p.uf || p.uf === r.uf);
+}
 function pautasFiltradas(){
-  const f = filtroPautas, r = regiaoAtual();
+  const f = filtroPautas, r = regiaoEfetiva();
   const q = f.busca.trim().toLowerCase();
+  const localOk = p => {
+    if(f.local === "todas") return true;
+    if(f.local === "minha-regiao") return pautaDaRegiao(p, r);
+    if(f.local === "Brasil") return p.nivel === "federal";
+    if(f.local.startsWith("uf:"))
+      return p.nivel === "estadual" && pautaDaRegiao(p, { uf:f.local.slice(3), municipio:"" });
+    if(f.local.startsWith("cidade:")){
+      const [municipio, uf] = f.local.slice(7).split("|");
+      return p.nivel === "municipal" &&
+        normTxt(p.municipio || p.local) === normTxt(municipio) && (!p.uf || p.uf === uf);
+    }
+    return true;
+  };
   return ordenarPautas(todasPautas().filter(p =>
     (f.esfera === "todas" || p.nivel === f.esfera) &&
     (f.situacao === "todas" || p.situacao === f.situacao) &&
     (f.tema === "todas" || p.tema === f.tema) &&
-    (f.local === "todas" ||
-     (f.local === "minha-regiao"
-       ? (p.local === r.municipio || p.municipio === r.municipio ||
-          (p.nivel === "estadual" && r.uf === "PR") || p.uf === r.uf)
-       : p.local === f.local || p.municipio === f.local ||
-         (f.local === "Paraná" && p.nivel === "estadual") ||
-         (f.local === "Brasil" && p.nivel === "federal"))) &&
+    localOk(p) &&
     (!q || (p.titulo + " " + p.texto + " " + p.esfera + " " + (p.autor||"") +
             " " + (p.tema||"") + " " + p.local).toLowerCase().includes(q))));
 }
@@ -1392,19 +1661,27 @@ function listaVotarHTML(){
   const visiveis = lista.slice(0, mostrarPautas);
   let vazio = "";
   if(!lista.length){
-    if(filtroPautas.local === "Paiçandu" || filtroPautas.esfera === "municipal")
-      vazio = semPautaHTML("municipal", filtroPautas.local === "Paiçandu" ? "Paiçandu" : cidadeSel);
+    const r = regiaoEfetiva();
+    if(filtroPautas.esfera === "municipal" ||
+       (filtroPautas.local.startsWith("cidade:") && filtroPautas.esfera === "todas"))
+      vazio = semPautaHTML("municipal",
+        filtroPautas.local.startsWith("cidade:")
+          ? { municipio:filtroPautas.local.slice(7).split("|")[0],
+              uf:filtroPautas.local.slice(7).split("|")[1] }
+          : cidadeAberta());
+    else if(filtroPautas.esfera === "estadual" || filtroPautas.local.startsWith("uf:"))
+      vazio = semPautaHTML("estadual",
+        filtroPautas.local.startsWith("uf:")
+          ? { uf:filtroPautas.local.slice(3), municipio:"" } : r);
     else if(filtroPautas.esfera !== "todas")
       vazio = semPautaHTML(filtroPautas.esfera, null);
     else
-      vazio = `<div class="note" style="margin-top:0"><b>Nenhuma pauta encontrada com esses filtros.</b>
-        Só entra pauta oficial coletada, com fonte e data — nada inventado.
-        ${ONLINE ? "" : "E o servidor está fora do ar: quando voltar, a lista completa das assembleias aparece aqui."}</div>`;
+      vazio = `<div class="note compacta"><b>Nenhuma pauta com esses filtros.</b>
+        Só entra pauta oficial coletada, com fonte e data.
+        ${ONLINE ? "" : "Servidor fora do ar: a lista completa volta com ele."}</div>`;
   }
   return `${politicosDaBusca()}
-    <p class="muted small" aria-live="polite">${lista.length} pauta(s) ${filtroPautas.situacao === "aberta" ? "aberta(s)" : filtroPautas.situacao === "encerrada" ? "encerrada(s)" : ""} encontrada(s)
-      ${pautasServidor.total ? " · " + pautasServidor.total + " no servidor" : ""}
-      — sua região primeiro, votação prevista mais próxima primeiro.</p>
+    <p class="muted small subtitulo" aria-live="polite">${lista.length} pauta(s)${pautasServidor.total ? " · " + pautasServidor.total + " no servidor" : ""}</p>
     ${vazio}${listaPautasHTML(visiveis)}
     ${(lista.length > mostrarPautas || pautasServidor.temMais)
       ? `<button class="btn block" onclick="carregarMaisPautas()">Carregar mais pautas</button>` : ""}`;
@@ -1438,27 +1715,38 @@ async function buscarPautasTexto(){
 }
 TELAS.votar = () => {
   if(pautaDetalhe) return telaPautaDetalhe(pautaDetalhe);
-  topSub.textContent = "Todas as pautas em votação";
-  const f = filtroPautas, r = regiaoAtual();
+  const r = regiaoEfetiva();
+  topSub.textContent = "Você vota. Ele vota. Você compara.";
+  const f = filtroPautas;
   const op = (v, rotulo, atual) =>
-    `<option value="${escAttr(v)}" ${v===atual?"selected":""}>${rotulo}</option>`;
+    `<option value="${escAttr(v)}" ${v===atual?"selected":""}>${esc(rotulo)}</option>`;
+  const opcoesLocal = [
+    op("minha-regiao", (r.amostra ? "Amostra" : "Minha região") +
+      ` (${r.municipio}/${r.uf} + Brasil)`, f.local),
+    op("todas", "Todos os lugares", f.local),
+    op("Brasil", "Brasil", f.local),
+    op("uf:" + r.uf, nomeEstado(r.uf) + (r.amostra ? " (amostra)" : ""), f.local),
+    op(`cidade:${r.municipio}|${r.uf}`,
+       r.municipio + (r.amostra ? " (amostra)" : ""), f.local)
+  ];
+  if(r.uf !== AMOSTRA.uf)
+    opcoesLocal.push(op("uf:" + AMOSTRA.uf, nomeEstado(AMOSTRA.uf) + " (amostra)", f.local));
+  for(const c of CIDADES_AMOSTRA)
+    if(!(c.uf === r.uf && normTxt(c.local) === normTxt(r.municipio)))
+      opcoesLocal.push(op(`cidade:${c.local}|${c.uf}`, `${c.local} (amostra)`, f.local));
   view.innerHTML = `
     <h1>Votar</h1>
-    <p class="muted">Todas as pautas em votação nas assembleias das três esferas —
-      país, Paraná e sua cidade — coletadas de fonte oficial pelo robô.
-      Não é uma seleção: pauta sem fonte oficial não entra, e nenhuma é inventada aqui.</p>
+    ${bannerRegiaoHTML()}
+    <p class="muted small subtitulo">Pautas oficiais das três esferas · ${r.amostra ? "amostra" : "sua região"} primeiro</p>
     <div class="filtros">
       <div><label class="field" for="fEsfera">Esfera</label>
         <select id="fEsfera" onchange="atualizarFiltroPautas('esfera',this.value)">
           ${op("todas","Todas as esferas",f.esfera)}${op("federal","Meu país",f.esfera)}
-          ${op("estadual","Meu estado · Paraná",f.esfera)}${op("municipal","Minha cidade",f.esfera)}
+          ${op("estadual",`Meu estado · ${nomeEstado(r.uf)}${r.amostra ? " (amostra)" : ""}`,f.esfera)}${op("municipal",`Minha cidade · ${r.municipio}${r.amostra ? " (amostra)" : ""}`,f.esfera)}
         </select></div>
       <div><label class="field" for="fLocal">Cidade / estado</label>
         <select id="fLocal" onchange="atualizarFiltroPautas('local',this.value)">
-          ${op("todas","Todos os lugares",f.local)}
-          ${op("minha-regiao","Minha região" + (r.municipio ? " ("+r.municipio+"/"+r.uf+")" : ""),f.local)}
-          ${op("Brasil","Brasil",f.local)}${op("Paraná","Paraná",f.local)}
-          ${op("Maringá","Maringá",f.local)}${op("Paiçandu","Paiçandu",f.local)}
+          ${opcoesLocal.join("")}
         </select></div>
       <div><label class="field" for="fTema">Tema</label>
         <select id="fTema" onchange="atualizarFiltroPautas('tema',this.value)">
@@ -1478,9 +1766,8 @@ TELAS.votar = () => {
         value="${escAttr(f.busca)}" onkeydown="if(event.key==='Enter')buscarPautasTexto()">
       <button class="btn" onclick="buscarPautasTexto()">Buscar</button>
     </div>
-    <div id="listaPautas" style="margin-top:16px">${listaVotarHTML()}</div>
-    <div class="note">Seu voto é secreto. Ninguém sabe como você votou — nem a gente.
-      Só vota quem tem o e-mail confirmado, em qualquer esfera.<br>
+    <div id="listaPautas">${listaVotarHTML()}</div>
+    <div class="note compacta">Seu voto é secreto — nem a gente sabe.
       <span class="small">${AVISO_PLACAR}</span></div>`;
 };
 function telaPautaDetalhe(id){
@@ -1491,23 +1778,23 @@ function telaPautaDetalhe(id){
     " · " + esferaInfo(p.nivel).rotulo;
   const meu = S.votos[p.id];
   view.innerHTML = `
-    <button class="btn ghost" onclick="pautaDetalhe=null;ir('votar',null,false)">← Todas as pautas</button>
-    <div class="spread" style="margin-top:16px"><span class="tag">${esc(p.esfera)}</span>
+    <button class="btn ghost btn-voltar" onclick="pautaDetalhe=null;ir('votar',null,false)">← Todas as pautas</button>
+    <div class="spread" style="margin-top:12px"><span class="tag">${esc(p.esfera)}</span>
       <span class="tag ${encerrada ? "alerta" : "ativo"}">${encerrada ? "ENCERRADA" : "ABERTA"}</span></div>
-    <div class="card" style="margin-top:14px">
-      <h3 style="font-size:23px;line-height:1.25">${esc(p.titulo)}</h3>
+    <div class="card" style="margin-top:10px">
+      <h3 style="font-size:21px;line-height:1.25">${esc(p.titulo)}</h3>
       <p class="muted small">${esc(esferaInfo(p.nivel).rotulo)} · ${esc(p.local)}
         ${p.tema ? " · " + esc(p.tema) : ""}${p.autor ? " · Autor: " + esc(p.autor) : ""}<br>
         <b>${esc(encerrada ? (p.prazo || "Encerrada") : previstaRotulo(p))}</b></p>
       <p style="margin-top:10px">${esc(p.texto)}</p>
       ${encerrada && p.resultadoOficial
         ? `<div class="note good" style="margin-bottom:0"><b>Resultado oficial:</b> ${esc(p.resultadoOficial)}</div>` : ""}
-      ${fonteHTML(p.fonte || esferaInfo(p.nivel).fonteNome, p.fonteUrl || esferaInfo(p.nivel).fonteUrl, p.fonteData)}
+      ${fonteHTML(p.fonte || esferaInfo(p.nivel, { uf:p.uf, municipio:p.municipio || p.local }).fonteNome,
+                  p.fonteUrl || esferaInfo(p.nivel, { uf:p.uf, municipio:p.municipio || p.local }).fonteUrl, p.fonteData)}
     </div>
     ${encerrada
-      ? `<div class="note warn">Esta pauta já foi votada oficialmente e saiu do Votar.
-           Ela fica no <b>arquivo do Espelho</b>, com o resultado oficial e o placar do povo congelado.
-           <div style="margin-top:12px"><button class="btn gold" onclick="ir('espelho')">Ver no arquivo do Espelho</button></div></div>`
+      ? `<div class="note warn compacta">Pauta encerrada — fica no <b>arquivo do Espelho</b>, com resultado oficial e placar congelado.
+           <div class="acoes-linha"><button class="btn gold" onclick="ir('espelho')">Ver no Espelho</button></div></div>`
       : `${verificado() ? "" : travaVoto()}
     <div class="vote-grid">
       <button class="btn-vote favor ${meu==="favor"?"picked":""}" ${verificado()?"":"disabled"}
@@ -1515,17 +1802,17 @@ function telaPautaDetalhe(id){
       <button class="btn-vote contra ${meu==="contra"?"picked":""}" ${verificado()?"":"disabled"}
         aria-pressed="${meu==="contra"}" onclick="votar('${escAttr(p.id)}','contra')">✕ CONTRA</button>
     </div>
-    ${meu ? `<div class="note good">Seu voto foi registrado: <b>${meu==="favor"?"A FAVOR":"CONTRA"}</b>.
-      Comprovante em <b>Meu voto</b>. Você pode mudar até o prazo fechar.</div>` : ""}`}
+    ${meu ? `<div class="note good compacta">Voto registrado: <b>${meu==="favor"?"A FAVOR":"CONTRA"}</b> ·
+      comprovante em <b>Meu voto</b> · pode mudar até o prazo fechar.</div>` : ""}`}
     ${placarHTML(p.id, encerrada)}
-    <div class="note">Seu voto é secreto. Ninguém sabe como você votou — nem a gente.</div>`;
+    <p class="small muted" style="margin-top:10px">Seu voto é secreto — nem a gente sabe.</p>`;
 }
 function abrirPauta(id){
   pautaDetalhe = id;
   const p = todasPautas().find(x => x.id === id);
   if(p){ filtroEsfera = p.nivel;
-         if(p.nivel === "municipal" && (p.local === "Maringá" || p.local === "Paiçandu"))
-           cidadeSel = p.local; }
+         if(p.nivel === "municipal" && (p.municipio || p.local))
+           cidadeSel = { uf:p.uf || regiaoEfetiva().uf, municipio:p.municipio || p.local }; }
   ir("votar", null, false);
 }
 async function votar(id, escolha){
@@ -1545,12 +1832,11 @@ async function votar(id, escolha){
 }
 
 TELAS.espelho = () => {
-  topSub.textContent = "Espelho do Povo";
+  topSub.textContent = "Você vota. Ele vota. Você compara.";
   const meu = S.votos["ia"];
   const arquivadas = ordenarPautas(todasPautas().filter(p => p.situacao === "encerrada"));
   view.innerHTML = `
-    <h1>Espelho</h1>
-    <p class="muted"><b>Você vota. Ele vota. Você compara.</b></p>
+    <h1>Espelho do Povo</h1>
     <div class="card">
       <span class="tag">MEU PAÍS · PL 2.338/2023</span>
       <h3 style="margin-top:10px;font-size:20px">Regras para a inteligência artificial no Brasil</h3>
@@ -1567,35 +1853,22 @@ TELAS.espelho = () => {
       ${meu ? `<p class="small muted">Você votou <b>${meu==="favor"?"A FAVOR":"CONTRA"}</b> nesta pauta.</p>` : ""}
     </div>
     <button class="btn block" onclick="abrirPauta('ia')">Votar nesta pauta antes de fevereiro</button>
-    <h2>Arquivo do Espelho — pautas encerradas</h2>
-    <p class="muted small">Pauta aprovada ou rejeitada oficialmente sai do Votar e fica aqui,
-      com o resultado oficial e o placar do povo congelado.</p>
+    <h2>Arquivo — pautas encerradas</h2>
+    <p class="muted small subtitulo">Resultado oficial e placar do povo congelado.</p>
     ${arquivadas.length ? arquivadas.map(p => `
       <article class="card">
         <div class="spread"><span class="tag">${esc(p.esfera)}</span>
           <span class="tag alerta">ENCERRADA</span></div>
-        <h3 style="margin-top:10px;font-size:19px">${esc(p.titulo)}</h3>
+        <h3 style="margin-top:8px">${esc(p.titulo)}</h3>
         ${p.resultadoOficial
           ? `<div class="note good"><b>Resultado oficial:</b> ${esc(p.resultadoOficial)}</div>`
           : `<p class="muted">${esc(p.prazo || "Encerrada")}</p>`}
         ${placarHTML(p.id, true)}
-        ${fonteHTML(p.fonte || esferaInfo(p.nivel).fonteNome,
-                    p.fonteUrl || esferaInfo(p.nivel).fonteUrl, p.fonteData)}
+        ${fonteHTML(p.fonte || esferaInfo(p.nivel, { uf:p.uf, municipio:p.municipio || p.local }).fonteNome,
+                    p.fonteUrl || esferaInfo(p.nivel, { uf:p.uf, municipio:p.municipio || p.local }).fonteUrl, p.fonteData)}
       </article>`).join("")
-      : `<div class="note">Nenhuma pauta encerrada no arquivo ainda.</div>`}
-    <h2>Bancada do Paraná eleita em 2026</h2>
-    <p class="small muted">Amostra de 6 nomes (são 30 cadeiras), ordenados por votos.</p>
-    ${POLITICOS.slice().sort((a,b) =>
-        parseInt(b.votosEleicao.replace(/\D/g,""),10) - parseInt(a.votosEleicao.replace(/\D/g,""),10))
-      .map(pol => `
-      <button class="card row" onclick="ir('ficha','${pol.id}')">
-        <span class="avatar">👤</span>
-        <span style="flex:1"><b>${pol.nome}</b><br>
-          <span class="muted">${pol.cargo}<br>${pol.votosEleicao}</span><br>
-          <span class="tag fase">AINDA SEM CONSULTA OFICIAL</span></span>
-        <span class="chev">›</span>
-      </button>`).join("")}
-    ${fonteHTML(FONTE_BANCADA, FONTE_BANCADA_URL, FONTE_BANCADA_DATA)}
+      : `<div class="note compacta">Nenhuma pauta encerrada no arquivo ainda.</div>`}
+    ${bancadaHTML()}
     <button class="btn gold block" onclick="compartilhar()">Compartilhar o espelho</button>`;
 };
 function compartilhar(){
@@ -1606,7 +1879,7 @@ function compartilhar(){
 }
 
 
-let filtroVoto = "todos", buscaVoto = "", soParana = false;
+let filtroVoto = "todos", buscaVoto = "", soMinhaUf = true; // abre na UF dela (ou da amostra)
 const ROTULO_VOTO = { S:["✓ A FAVOR","sim"], N:["✕ CONTRA","nao"],
                       A:["ABSTENÇÃO","abs"], P:["PRESIDÊNCIA","abs"] };
 function listaVotosHTML(){
@@ -1614,7 +1887,7 @@ function listaVotosHTML(){
   const lista = VOTOS_IA.map(v => { const [nome,pu,voto] = v.split("|");
       const [partido,uf] = pu.split("/"); return {nome,partido,uf,voto}; })
     .filter(d => filtroVoto==="todos" || d.voto===filtroVoto)
-    .filter(d => !soParana || d.uf==="PR")
+    .filter(d => !soMinhaUf || d.uf === regiaoEfetiva().uf)
     .filter(d => !q || (d.nome+" "+d.partido+" "+d.uf).toLowerCase().includes(q));
   if(!lista.length) return `<div class="note">Nenhum deputado encontrado com esse filtro.</div>`;
   return `<p class="muted small">${lista.length} deputado(s) nesta lista</p>` + lista.map(d => `
@@ -1630,24 +1903,21 @@ TELAS.votosNominais = () => {
                  ["N","✕ Contra (154)"],["A","Abstenção (2)"]];
   view.innerHTML = `
     <h1>Quem votou a favor e contra</h1>
-    <p class="muted">Urgência do <b>PL 2.338/2023</b> (regras para a inteligência
-      artificial), Plenário da Câmara, <b>16/12/2026</b>: <b>298 a favor, 154 contra,
-      2 abstenções</b>. O presidente da sessão não vota (Artigo 17 do Regimento).</p>
-    <div class="note" style="margin-top:0">Lista nominal <b>real</b>, dos dados oficiais
-      da Câmara dos Deputados. Busque pelo nome, partido ou estado.</div>
+    <p class="muted small subtitulo">Urgência do <b>PL 2.338/2023</b> · Câmara, <b>16/12/2026</b> ·
+      <b>298 a favor, 154 contra, 2 abstenções</b> · lista nominal oficial</p>
     <label class="field" for="buscaVoto">Buscar deputado, partido ou UF</label>
     <input type="text" class="busca" id="buscaVoto" placeholder="Buscar deputado, partido ou UF…"
       value="${esc(buscaVoto)}" oninput="buscarVoto(this.value)">
-    <div class="chips" style="margin-top:14px" role="group" aria-label="Filtrar por voto">${chips.map(([k,n]) =>
+    <div class="chips" style="margin-top:10px" role="group" aria-label="Filtrar por voto">${chips.map(([k,n]) =>
       `<button class="chip ${filtroVoto===k?"on":""}" aria-pressed="${filtroVoto===k}" onclick="filtrarVoto('${k}')">${n}</button>`).join("")}
-      <button class="chip ${soParana?"on":""}" aria-pressed="${soParana}" onclick="alternarParana()">Só Paraná</button>
+      <button class="chip ${soMinhaUf?"on":""}" aria-pressed="${soMinhaUf}" onclick="alternarMinhaUf()">Só ${esc(nomeEstado(regiaoEfetiva().uf))}${regiaoEfetiva().amostra ? " (amostra)" : ""}</button>
     </div>
     <div id="listaVotos">${listaVotosHTML()}</div>
     ${fonteHTML("Câmara dos Deputados — votação nominal da urgência do PL 2.338/2023 (REQ 4689/2026) em 16/12/2026",
                 "https://dadosabertos.camara.leg.br", "24/12/2026")}`;
 };
 function filtrarVoto(k){ filtroVoto = k; ir("votosNominais", null, false); }
-function alternarParana(){ soParana = !soParana; ir("votosNominais", null, false); }
+function alternarMinhaUf(){ soMinhaUf = !soMinhaUf; ir("votosNominais", null, false); }
 function buscarVoto(q){ buscaVoto = q; $("#listaVotos").innerHTML = listaVotosHTML(); }
 
 TELAS.ficha = (id) => {
@@ -1661,8 +1931,7 @@ TELAS.ficha = (id) => {
     </div>
     <div class="selo" style="background:var(--gold-soft);color:#8a6408;border:1.5px solid var(--gold)">
       AINDA SEM CONSULTA OFICIAL
-      <p>Ficha limpa ou suja: situação <b>ainda não consultada</b> na fonte oficial
-      (TSE/DivulgaCand e tribunais). Sem consulta, nenhum selo é afirmado — aqui a gente não chuta.</p>
+      <p>Ficha limpa ou suja <b>não consultada</b> na fonte oficial (TSE e tribunais) — sem consulta, nenhum selo.</p>
     </div>
     <div class="card">
       <div class="status-line"><span style="flex:1">🗳️ <b>${p.votosEleicao}</b></span></div>
@@ -1670,10 +1939,9 @@ TELAS.ficha = (id) => {
       ${fonteHTML(FONTE_BANCADA, FONTE_BANCADA_URL, FONTE_BANCADA_DATA)}
     </div>
     <div class="card">
-      <h3>Como vai ficar a ficha completa</h3>
-      <p class="muted" style="margin:0">Votos em cada pauta, faltas, gastos da cota parlamentar,
-      emendas indicadas e o selo de ficha limpa ou suja com fonte e data da consulta.
-      Processo em andamento, sem condenação, aparece separado e <b>não é ficha suja</b>.</p>
+      <h3>Ficha completa (em coleta)</h3>
+      <p class="muted" style="margin:0">Votos, faltas, cota, emendas e selo com fonte e data.
+      Processo sem condenação <b>não é ficha suja</b>.</p>
       <p class="fonte">Fontes previstas: Câmara dos Deputados (dados abertos), Portal da Transparência e TSE</p>
     </div>
     <button class="btn block ${S.seguidos[p.id] ? "ghost" : ""}" onclick="seguir('${p.id}')">
@@ -1686,73 +1954,230 @@ function seguir(id){
   ir("ficha", id, false);
 }
 
-TELAS.dinheiro = () => {
-  topSub.textContent = "Dinheiro público";
-  view.innerHTML = `
-    <h1>Dinheiro</h1>
-    <p class="muted">Para onde vai o dinheiro público — com fonte, sem acusação.</p>
+/* ---------- Dinheiro público: emendas, observatório, empresas ----------
+   Ordem da Sabrina (28/12/2026): 1) emendas coletadas, 2) observatório
+   da cidade dela, 3) empresas que mais receberam/tiveram isenção —
+   cada bloco só com número oficial, fonte e data; sem coleta, vazio
+   honesto. Agro e "sinal para olhar" descem para depois. Os agregados
+   vêm de /api/dinheiro (robô federal importa da fonte oficial). */
+let dinheiroDados = null;   // null = ainda não buscou
+let dinheiroErro = false;
+async function carregarDinheiro(){
+  if(!ONLINE){ dinheiroDados = { emendas:null, empresas:null }; return; }
+  try{ dinheiroDados = await api("/api/dinheiro"); dinheiroErro = false; }
+  catch(e){ dinheiroDados = { emendas:null, empresas:null }; dinheiroErro = true; }
+}
+function moedaCurta(v){
+  const n = numeroBR(v);
+  if(n === null) return "—";
+  if(Math.abs(n) >= 1e9)
+    return "R$ " + (n/1e9).toLocaleString("pt-BR",
+      { minimumFractionDigits:1, maximumFractionDigits:2 }) + " bilhões";
+  if(Math.abs(n) >= 1e6)
+    return "R$ " + (n/1e6).toLocaleString("pt-BR",
+      { minimumFractionDigits:1, maximumFractionDigits:1 }) + " milhões";
+  return moedaBR(n);
+}
+function cnpjFmt(cnpj){
+  const d = String(cnpj || "").replace(/\D/g, "");
+  return d.length === 14
+    ? d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5")
+    : "";
+}
+function linhaRankingHTML(item, detalhe){
+  return `<div class="card row">
+    <span style="flex:1"><b>${esc(String(item.empresa || "—"))}</b>
+      ${detalhe ? `<br><span class="muted small">${esc(detalhe)}</span>` : ""}
+      ${cnpjFmt(item.cnpj) ? `<br><span class="muted small">CNPJ ${cnpjFmt(item.cnpj)}</span>` : ""}
+    </span>
+    <span class="valor">${moedaCurta(item.valor)}</span>
+  </div>`;
+}
+function blocoEmpresasHTML(titulo, bloco, detalheDe){
+  if(!bloco || !(bloco.itens || []).length) return `
+    <h3 style="margin-top:16px">${titulo}</h3>
+    <div class="note compacta"><b>Ainda sem dado coletado aqui.</b>
+      ${esc((bloco && bloco.aviso) || "A coleta oficial está a caminho — nada inventado.")}</div>`;
+  return `
+    <h3 style="margin-top:16px">${titulo}</h3>
+    <p class="muted small subtitulo">${esc(bloco.periodo || "")}</p>
+    ${bloco.itens.slice(0, 5).map(i => linhaRankingHTML(i, detalheDe(i))).join("")}
+    <p class="muted small">${esc(bloco.observacao || "")}</p>
+    ${fonteHTML(bloco.fonte || "Fonte oficial", bloco.fonteUrl || "",
+                bloco.coletadoEm ? String(bloco.coletadoEm).slice(0, 10)
+                                  .split("-").reverse().join("/") : "")}`;
+}
+function blocoEmendasHTML(emendas){
+  const rastro = `
+    <button class="cta-gold" onclick="ir('emendas')">
+      <span class="qmark">?</span>
+      <span><b>Testar: para onde foi a emenda?</b><br>
+      <span class="muted small">Siga o rastro até quem recebeu →</span></span>
+    </button>`;
+  if(!emendas) return `
+    <h2>Emendas parlamentares</h2>
+    <div class="note warn compacta"><b>Emendas coletadas ainda não chegaram aqui.</b>
+      ${ONLINE ? (dinheiroErro
+        ? "A consulta falhou agora; tente de novo em instantes."
+        : "O robô coleta do Portal da Transparência (download oficial) e a primeira importação está a caminho.")
+      : "Servidor fora do ar; as emendas coletadas voltam com ele."}
+      Nada inventado.</div>
     <div class="card">
-      <span class="tag">EMENDAS PARLAMENTARES · DADO REAL</span>
-      <h3 style="font-size:24px;margin-top:10px">R$ 40,2 bilhões pagos em 2026</h3>
-      <p class="muted">De janeiro a novembro de 2026, o governo federal pagou
-      <b>R$ 40,2 bilhões</b> em emendas indicadas por deputados e senadores.
-      As indicações individuais somaram R$ 22,71 bilhões; as de comissão, R$ 9,14 bilhões;
-      as de bancada estadual, R$ 7,89 bilhões.</p>
-      <p class="muted">Em 2026, cada deputado federal pôde indicar até
-      <b>R$ 40,3 milhões</b> e cada senador até <b>R$ 74 milhões</b>.</p>
+      <span class="tag">LEVANTAMENTO PUBLICADO · DADO REAL</span>
+      <h3 style="font-size:21px;margin-top:8px">R$ 40,2 bilhões pagos em 2026</h3>
+      <p class="muted">Jan–nov/2026: individuais R$ 22,71 bi · comissão R$ 9,14 bi · bancada R$ 7,89 bi.
+      Teto por deputado: <b>R$ 40,3 milhões</b>; por senador: <b>R$ 74 milhões</b>.</p>
       ${fonteHTML("Portal da Transparência (CGU) — levantamento publicado em 09/12/2026",
                   "https://portaldatransparencia.gov.br", "24/12/2026")}
     </div>
-    <h2>O rastro da emenda, em 3 passos</h2>
-    <ol class="steps">
-      <li><b>Quem indicou</b> — o deputado ou senador escolhe para onde vai a verba.</li>
-      <li><b>Para onde foi</b> — prefeitura, estado, hospital, entidade.</li>
-      <li><b>Quem recebeu</b> — a empresa ou entidade que executou e foi paga.</li>
-    </ol>
-    <div class="note warn"><b>Sinal para olhar:</b> quando uma empresa que doou para a campanha
-      de um político recebe contrato pago com emenda indicada por ele, o app mostra o cruzamento
-      com a fonte. <b>Não é acusação de crime</b> — é um sinal para o povo olhar.</div>
-    <button class="cta-gold" onclick="ir('emendas')">
-      <span class="qmark">?</span>
-      <span><b style="font-size:18px;color:var(--navy)">Testar: para onde foi a emenda?</b><br>
-      Escolha uma emenda real e siga o rastro até quem recebeu →</span>
-    </button>
+    ${rastro}`;
+  const anos = Object.keys(emendas.anosNaBase || {}).join(" e ");
+  return `
+    <h2>Emendas parlamentares</h2>
+    <div class="card">
+      <span class="tag">EMENDAS COLETADAS · DADO OFICIAL</span>
+      <h3 style="font-size:23px;margin-top:8px">${moedaCurta(emendas.totalPago)} pagos</h3>
+      <p class="muted">${Number(emendas.totalNaBase || 0).toLocaleString("pt-BR")} emendas
+        ${anos ? "de " + esc(anos) : ""} · empenhado (reservado): ${moedaCurta(emendas.totalEmpenhado)}</p>
+      ${fonteHTML(emendas.fonte || "Portal da Transparência (CGU)",
+                  "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares", "")}
+    </div>
+    ${(emendas.porAutor || []).length ? `
+    <h3>Autores com mais emendas pagas</h3>
+    ${emendas.porAutor.slice(0, 5).map(a => `
+      <div class="card row">
+        <span style="flex:1"><b>${esc(String(a.autor || "—"))}</b><br>
+        <span class="muted small">${Number(a.emendas || 0).toLocaleString("pt-BR")} emendas coletadas</span></span>
+        <span class="valor">${moedaCurta(a.valorPago)}</span>
+      </div>`).join("")}` : ""}
+    ${(emendas.maioresEmendas || []).length ? `
+    <h3>Maiores emendas pagas</h3>
+    ${emendas.maioresEmendas.slice(0, 3).map(e => `
+      <div class="card row">
+        <span style="flex:1"><b>${esc(String(e.autor || "—"))}</b><br>
+        <span class="muted small">Emenda ${esc(String(e.codigo || ""))}${e.ano ? " · " + esc(String(e.ano)) : ""}${e.municipio ? " · " + esc(e.municipio) + "/" + esc(e.uf || "") : ""}</span></span>
+        <span class="valor">${moedaCurta(e.valorPago)}</span>
+      </div>`).join("")}` : ""}
+    <p class="muted small">${esc(emendas.observacao || "")}</p>
+    ${rastro}`;
+}
+function blocoObservatorioDinheiroHTML(r){
+  const cidades = r.amostra
+    ? CIDADES_AMOSTRA.map(c => ({ uf:c.uf, municipio:c.local }))
+    : [{ uf:r.uf, municipio:r.municipio }];
+  const rotulo = cidades.map(c => c.municipio).join(" e ") +
+    (r.amostra ? " (amostra)" : "");
+  const cta = `
     <button class="cta-gold" onclick="ir('observatorio')">
       <span class="qmark">R$</span>
-      <span><b style="font-size:18px;color:var(--navy)">Observatório das prefeituras</b><br>
-      Gastos de Maringá e Paiçandu: contratos, fornecedores e evolução mensal →</span>
-    </button>
+      <span><b>Observatório das prefeituras</b><br>
+      <span class="muted small">Contratos e fornecedores de ${esc(rotulo)}, com documento →</span></span>
+    </button>`;
+  if(observatorio === null)
+    return `<h2>Observatório · ${esc(rotulo)}</h2>
+      <p class="muted" aria-live="polite">Buscando os gastos oficiais da prefeitura…</p>${cta}`;
+  const grupos = cidades.map(c => (observatorio || []).find(p =>
+    normTxt(p.municipio) === normTxt(c.municipio) && (!p.uf || p.uf === c.uf)));
+  const comDados = grupos.filter(p => p && p.contratos && p.contratos.length);
+  if(!comDados.length) return `
+    <h2>Observatório · ${esc(rotulo)}</h2>
+    <div class="note warn compacta"><b>Ainda não há contratos coletados de ${esc(rotulo)}.</b>
+      O robô busca no PNCP; gasto de outra cidade não aparece como seu.</div>
+    ${cta}`;
+  return `<h2>Observatório · ${esc(rotulo)}</h2>` + comDados.map(p => {
+    const total = p.contratos.reduce(
+      (soma, c) => soma + (numeroBR(c.valor) || 0), 0);
+    const porFornecedor = {};
+    for(const c of p.contratos){
+      const nome = c.fornecedor || "fornecedor não informado";
+      porFornecedor[nome] = (porFornecedor[nome] || 0) + (numeroBR(c.valor) || 0);
+    }
+    const maior = Object.entries(porFornecedor)
+      .sort((a, b) => b[1] - a[1])[0];
+    return `<div class="card">
+      <span class="tag">PREFEITURA DE ${esc(p.municipio.toUpperCase())}/${esc(p.uf)} · CONTRATOS COLETADOS</span>
+      <h3 style="font-size:21px;margin-top:8px">${moedaCurta(total)} em ${p.contratos.length} contratos</h3>
+      ${maior ? `<p class="muted">Maior fornecedor nos contratos mostrados:
+        <b>${esc(maior[0])}</b> · ${moedaCurta(maior[1])}</p>` : ""}
+      ${fonteHTML(p.fonte || "PNCP — Portal Nacional de Contratações Públicas",
+                  p.fonteUrl || "https://pncp.gov.br",
+                  /^\d{4}-\d{2}-\d{2}/.test(p.fonteData || "")
+                    ? p.fonteData.slice(0, 10).split("-").reverse().join("/")
+                    : p.fonteData || "")}
+    </div>`;
+  }).join("") + cidades.filter((c, i) => !grupos[i] ||
+      !(grupos[i].contratos || []).length).map(c => `
+    <div class="note compacta"><b>${esc(c.municipio)}:</b> ainda sem contratos
+      coletados${r.amostra ? " na amostra" : ""}.</div>`).join("") + cta;
+}
+TELAS.dinheiro = () => {
+  topSub.textContent = "Você vota. Ele vota. Você compara.";
+  const r = regiaoEfetiva();
+  if(dinheiroDados === null){
+    view.innerHTML = `<h1>Dinheiro público</h1>
+      <p class="muted" aria-live="polite">Buscando emendas e empresas na fonte oficial…</p>`;
+    carregarDinheiro().then(() => {
+      if(pilha[pilha.length - 1]?.tela === "dinheiro")
+        ir("dinheiro", null, false);
+    });
+    return;
+  }
+  if(observatorio === null && ONLINE)
+    carregarObservatorio().then(() => {
+      if(pilha[pilha.length - 1]?.tela === "dinheiro")
+        ir("dinheiro", null, false);
+    });
+  const empresas = dinheiroDados.empresas;
+  view.innerHTML = `
+    <h1>Dinheiro público</h1>
+    <p class="muted small subtitulo">Para onde vai — com fonte, sem acusação.</p>
+    ${blocoEmendasHTML(dinheiroDados.emendas)}
+    ${blocoObservatorioDinheiroHTML(r)}
+    <h2>Empresas que mais receberam</h2>
+    <p class="muted small subtitulo">Contrato, emenda e isenção são coisas diferentes —
+      cada ranking separado, com período e fonte. <b>Receber não é crime.</b></p>
+    ${empresas ? `
+      ${blocoEmpresasHTML("Contratos do governo (PNCP)", empresas.contratosPncp,
+        i => `${Number(i.contratos || 0).toLocaleString("pt-BR")} contrato(s) coletado(s)`)}
+      ${blocoEmpresasHTML("Emendas parlamentares recebidas", empresas.emendasFavorecido,
+        i => [i.municipio && i.uf ? i.municipio + "/" + i.uf : "",
+              i.emendas ? Number(i.emendas).toLocaleString("pt-BR") + " repasse(s)" : ""]
+             .filter(Boolean).join(" · "))}
+      ${blocoEmpresasHTML("Isenção e benefício fiscal", empresas.renunciasFiscais,
+        i => i.municipio && i.uf ? i.municipio + "/" + i.uf : "")}
+    ` : `<div class="note warn compacta"><b>Ranking de empresas ainda não chegou aqui.</b>
+      ${ONLINE ? "O robô coleta contratos (PNCP), emendas por favorecido e renúncias "
+        + "fiscais por empresa do Portal da Transparência; a primeira importação está a caminho."
+        : "Servidor fora do ar; o ranking coletado volta com ele."}
+      Nada inventado.</div>`}
+    <div class="note warn compacta"><b>Sinal para olhar:</b> doador de campanha que recebe contrato
+      de emenda do mesmo político aparece com a fonte. <b>Não é acusação.</b></div>
     <div class="card">
-      <span class="tag">AGRO · DADO REAL</span>
-      <h3 style="font-size:22px;margin-top:10px">R$ 88,9 bilhões em renúncia fiscal do agro</h3>
-      <p class="muted">Para 2026, a Receita Federal estimou em <b>R$ 88,9 bilhões</b> os
-      gastos tributários de <b>Agricultura e Agroindústria</b> — imposto que o setor
-      deixa de pagar por benefício fiscal (14,32% de todas as renúncias do país).
-      É <b>estimativa oficial de renúncia</b>, não valor pago a uma empresa.</p>
+      <span class="tag">AGRO · RENÚNCIA POR SETOR · DADO REAL</span>
+      <h3 style="font-size:21px;margin-top:8px">R$ 88,9 bilhões em renúncia fiscal do agro</h3>
+      <p class="muted">Estimativa oficial da Receita para 2026 (14,32% das renúncias do país) —
+      imposto não pago por benefício fiscal, por setor; não é valor pago a uma empresa.</p>
       ${fonteHTML("Receita Federal — demonstrativo de renúncias do PLDO 2026",
                   "https://www.gov.br/receitafederal/pt-br", "24/12/2026")}
     </div>
     `;
 };
 
-
 TELAS.emendas = () => {
   topSub.textContent = "Para onde foi a emenda?";
   view.innerHTML = `
     <h1>Para onde foi a emenda?</h1>
-    <p class="muted">Teste com <b>emendas reais</b>: escolha uma e siga o rastro —
-      quem indicou, para onde foi e quem recebeu.</p>
+    <p class="muted small subtitulo">Emendas reais: quem indicou, para onde foi, quem recebeu.</p>
     ${EMENDAS.map(e => `
       <button class="card" onclick="ir('emendaDetalhe','${e.id}')">
         <div class="spread"><span class="tag">EMENDA ${e.numero} · DADO REAL</span>
           <b style="color:var(--navy)">${e.previsto}</b></div>
-        <h3 style="margin-top:10px;font-size:19px">${e.objeto}</h3>
+        <h3 style="margin-top:8px">${e.objeto}</h3>
         <p class="muted" style="margin:0">Indicada por <b>${e.autor}</b> (${e.cargo})
           para <b>${e.destino}</b> · já pago: <b>${e.pago}</b></p>
       </button>`).join("")}
-    <div class="note">Amostra de 3 emendas rastreadas nos portais oficiais de
-      transparência dos municípios executores. O robô traz as emendas do
-      Portal da Transparência (CGU) com o mesmo rastro, conforme a coleta avança.</div>`;
+    <div class="note compacta">Amostra de 3 emendas rastreadas nos portais oficiais dos municípios.
+      O robô traz as do Portal da Transparência (CGU) com o mesmo rastro.</div>`;
 };
 
 TELAS.emendaDetalhe = (id) => {
@@ -1775,10 +2200,8 @@ TELAS.emendaDetalhe = (id) => {
       <div class="card"><b>${e.pago}</b><span>já pago</span></div>
     </div>
     <h2>Documentos do rastro</h2>
-    <p class="muted">A corrente completa do dinheiro, documento por documento:
-      orçamento, licitação, contrato, empenho, nota fiscal, pagamento e entrega.
-      Quando o documento não está no portal, o app mostra isso também —
-      <b>documento não publicado não é acusação</b>, é um sinal para olhar e cobrar.</p>
+    <p class="muted small subtitulo">Orçamento → licitação → contrato → pagamento → entrega.
+      <b>Documento não publicado não é acusação.</b></p>
     <ol class="doc-chain">
       ${e.documentos.map(d => `
       <li class="doc-step ${d.estado}">
@@ -1793,28 +2216,33 @@ TELAS.emendaDetalhe = (id) => {
         <a class="btn ghost doc-link" href="${d.url}" target="_blank" rel="noopener">Ver documento oficial ↗</a>
       </li>`).join("")}
     </ol>
-    <div class="note"><b>Receber não é crime.</b> Aqui você vê o rastro oficial do
-      dinheiro e tira sua conclusão.</div>
+    <div class="note compacta"><b>Receber não é crime.</b> Veja o rastro oficial e tire sua conclusão.</div>
     <p class="fonte">${e.fonte}</p>
     <button class="btn block" onclick="ir('emendas')">Testar outra emenda</button>`;
 };
 
 /* ---------- Observatório: gastos por prefeitura ----------
-   Consome /api/observatorio (pode vir vazio). Defensivo quanto ao
-   formato: aceita {prefeituras:[...]}, {dados:[...]}, lista direta ou
-   objeto por cidade; cada prefeitura pode trazer total, periodo,
-   contratos/maiores_contratos, fornecedores/maiores_fornecedores,
-   mensal/evolucao_mensal, fonte/fonte_url, consultado_em, populacao.
-   Vazio = vazio honesto com fontes. Nunca inventa, nunca acusa. */
+   Abre na cidade cadastrada da pessoa (amostra Maringá/Paiçandu
+   rotulada p/ quem não cadastrou região). Consome /api/observatorio
+   filtrando pela UF e casando a cidade aqui (sem acento/caixa);
+   aceita o formato do worker ({contratos:[...]}) e o agregado
+   ({prefeituras:[...]}). Cidade sem dado = vazio honesto + opção de
+   ver a amostra rotulada. Nunca inventa, nunca acusa. */
 let observatorio = null;      // null = ainda não buscou
 let observatorioErro = false;
-const FONTES_OBSERVATORIO = [
-  ["PNCP — Portal Nacional de Contratações Públicas", "https://pncp.gov.br"],
-  ["Portal da Transparência (CGU)", "https://portaldatransparencia.gov.br"],
-  ["Tribunal de Contas do Paraná (TCE-PR)", "https://www.tce.pr.gov.br"],
-  ["Câmara Municipal de Maringá (SAPL)", "https://sapl.cmm.pr.gov.br"],
-  ["Câmara Municipal de Paiçandu", "https://cmpaicandu.pr.gov.br"]
-];
+let observatorioModo = "minha"; // "minha" | "amostra"
+function fontesObservatorioHTML(lugar){
+  const fontes = [
+    ["PNCP — Portal Nacional de Contratações Públicas", "https://pncp.gov.br"],
+    ["Portal da Transparência (CGU)", "https://portaldatransparencia.gov.br"]];
+  if(lugar.uf === "PR")
+    fontes.push(["Tribunal de Contas do Paraná (TCE-PR)", "https://www.tce.pr.gov.br"]);
+  const camara = fonteEsfera("municipal", lugar);
+  if(!camara.fonteUrl.includes("gov.br") || lugar.uf === "PR")
+    fontes.push([camara.fonteNome, camara.fonteUrl]);
+  return fontes.map(([nome,url]) =>
+    `<p class="fonte"><a href="${url}" target="_blank" rel="noopener">${esc(nome)} ↗</a></p>`).join("");
+}
 function numeroBR(v){
   if(v === null || v === undefined || v === "") return null;
   if(typeof v === "number") return v;
@@ -1827,6 +2255,24 @@ function moedaBR(v){
     : n.toLocaleString("pt-BR", { style:"currency", currency:"BRL" });
 }
 function normalizarObservatorio(resp){
+  /* Formato do worker: contratos soltos -> agrupa por prefeitura.
+     O total é a soma dos contratos mostrados, dito como tal. */
+  if(resp && Array.isArray(resp.contratos)){
+    const porCidade = new Map();
+    for(const c of resp.contratos){
+      const chave = normTxt(c.municipio) + "|" + (c.uf || "").toUpperCase();
+      if(!porCidade.has(chave)) porCidade.set(chave, {
+        municipio:c.municipio || "", uf:(c.uf || "").toUpperCase(),
+        periodo:"", total:null, somaContratos:0, populacao:null,
+        contratos:[], fornecedores:[], mensal:[],
+        fonte:c.fonte || "", fonteUrl:c.fonte_url || "",
+        fonteData:c.data_fonte || "" });
+      const g = porCidade.get(chave);
+      g.contratos.push(c);
+      g.somaContratos += numeroBR(c.valor) || 0;
+    }
+    return [...porCidade.values()].filter(g => g.municipio);
+  }
   let lista = [];
   if(Array.isArray(resp)) lista = resp;
   else if(resp && Array.isArray(resp.prefeituras)) lista = resp.prefeituras;
@@ -1838,10 +2284,11 @@ function normalizarObservatorio(resp){
       .map(([k,v]) => Object.assign({ municipio:k }, v));
   return lista.map(p => ({
     municipio: p.municipio || p.cidade || p.nome || "",
-    uf: (p.uf || "PR").toUpperCase(),
+    uf: (p.uf || "").toUpperCase(),
     periodo: p.periodo || p.periodo_rotulo ||
       ((p.inicio || p.data_inicio) ? (p.inicio || p.data_inicio) + " a " + (p.fim || p.data_fim || "") : ""),
     total: p.total ?? p.total_gasto ?? p.total_periodo ?? p.valor_total ?? null,
+    somaContratos: null,
     populacao: numeroBR(p.populacao),
     contratos: p.maiores_contratos || p.contratos || [],
     fornecedores: p.maiores_fornecedores || p.fornecedores || [],
@@ -1852,10 +2299,23 @@ function normalizarObservatorio(resp){
 }
 async function carregarObservatorio(){
   if(!ONLINE){ observatorio = []; return; }
+  const r = regiaoEfetiva();
+  const uf = observatorioModo === "amostra" ? AMOSTRA.uf : r.uf;
   try{
-    observatorio = normalizarObservatorio(await api("/api/observatorio"));
+    const cidade = observatorioModo === "amostra" ? "" : r.municipio;
+    let resp = cidade
+      ? await api("/api/observatorio?uf=" + encodeURIComponent(uf) +
+                  "&municipio=" + encodeURIComponent(cidade) + "&limit=200")
+      : null;
+    if(!resp || !(resp.contratos || []).length)
+      resp = await api("/api/observatorio?uf=" + encodeURIComponent(uf) + "&limit=200");
+    observatorio = normalizarObservatorio(resp);
     observatorioErro = false;
   }catch(e){ observatorio = []; observatorioErro = true; }
+}
+function verAmostraObservatorio(){
+  observatorioModo = "amostra"; observatorio = null;
+  ir("observatorio", null, false);
 }
 function itemGastoHTML(item){
   const nome = item.fornecedor || item.empresa || item.nome || item.contratado || "—";
@@ -1863,7 +2323,7 @@ function itemGastoHTML(item){
               item.contrato || item.numero || "";
   const objeto = item.objeto || item.descricao || item.detalhe || "";
   const valor = item.valor ?? item.total ?? item.valor_contrato ?? null;
-  const url = item.url || item.link || item.documento_url || "";
+  const url = item.url || item.link || item.documento_url || item.fonte_url || "";
   return `<div class="card row">
     <span style="flex:1"><b>${esc(String(nome))}</b>
       ${doc ? `<br><span class="muted small">Documento: ${esc(String(doc))}</span>` : ""}
@@ -1889,77 +2349,79 @@ function mensalHTML(mensal){
       <span class="mensal-valor">${moedaBR(m.valor)}</span>
     </div>`).join("");
 }
+function prefeituraHTML(p){
+  const total = p.total !== null ? p.total : p.somaContratos;
+  return `
+    <h2>Prefeitura de ${esc(p.municipio)}/${esc(p.uf)}</h2>
+    ${total !== null && total !== undefined ? `<div class="card">
+      <span class="tag">${p.total !== null
+        ? "TOTAL DO PERÍODO" + (p.periodo ? " · " + esc(p.periodo) : "")
+        : "SOMA DOS CONTRATOS MOSTRADOS"}</span>
+      <h3 style="font-size:26px;margin-top:10px">${moedaBR(total)}</h3>
+      ${p.populacao ? `<p class="muted">${moedaBR(numeroBR(total)/p.populacao)} por morador
+        (${p.populacao.toLocaleString("pt-BR")} habitantes, fonte oficial)</p>` : ""}
+    </div>` : ""}
+    ${p.contratos.length ? `<h3>Contratos</h3>${p.contratos.map(itemGastoHTML).join("")}` : ""}
+    ${p.fornecedores.length ? `<h3>Maiores fornecedores</h3>${p.fornecedores.map(itemGastoHTML).join("")}` : ""}
+    ${mensalHTML(p.mensal)}
+    ${fonteHTML(p.fonte || "Portal oficial de transparência / PNCP", p.fonteUrl, p.fonteData)}`;
+}
 TELAS.observatorio = () => {
-  topSub.textContent = "Observatório das prefeituras";
+  const r = regiaoEfetiva();
+  const modoAmostra = observatorioModo === "amostra" && !r.amostra;
+  const cidades = modoAmostra || r.amostra
+    ? CIDADES_AMOSTRA.map(c => ({ uf:c.uf, municipio:c.local }))
+    : [{ uf:r.uf, municipio:r.municipio }];
+  topSub.textContent = "Observatório · " +
+    (modoAmostra || r.amostra ? "amostra Maringá e Paiçandu" : r.municipio);
   if(observatorio === null){
     view.innerHTML = `<h1>Observatório</h1>
-      <p class="muted" aria-live="polite">Buscando os gastos oficiais das prefeituras…</p>`;
+      <p class="muted" aria-live="polite">Buscando os gastos oficiais da prefeitura…</p>`;
     carregarObservatorio().then(() => ir("observatorio", null, false));
     return;
   }
-  const cidades = ["Maringá","Paiçandu"];
-  const porCidade = cidades.map(nome =>
-    observatorio.find(p => p.municipio.toLowerCase() === nome.toLowerCase()) || null);
+  const porCidade = cidades.map(c =>
+    observatorio.find(p => normTxt(p.municipio) === normTxt(c.municipio) &&
+      (!p.uf || p.uf === c.uf)) || null);
   const comDados = porCidade.filter(p => p && (p.total !== null ||
-    p.contratos.length || p.fornecedores.length || p.mensal.length));
-  const comparacao = (comDados.length === 2 &&
-      comDados.every(p => numeroBR(p.total) !== null)) ? `
-    <h2>Maringá × Paiçandu no período</h2>
-    <div class="kv">${comDados.map(p => `
-      <div class="card"><b>${moedaBR(p.total)}</b>
-        <span>${esc(p.municipio)}${p.periodo ? " · " + esc(p.periodo) : ""}
-        ${p.populacao ? "<br>" + moedaBR(numeroBR(p.total)/p.populacao) + " por morador (" +
-          p.populacao.toLocaleString("pt-BR") + " hab., fonte oficial)" : ""}</span></div>`).join("")}
-    </div>
-    <p class="small muted">Comparação só do total oficial do mesmo período.
-      Cidade maior gasta mais no total; sem população oficial dos dois lados,
-      a gente não calcula valor por morador.</p>` : "";
+    p.somaContratos || p.contratos.length || p.fornecedores.length || p.mensal.length));
+  const rotuloCidades = cidades.map(c => c.municipio).join(" e ");
   view.innerHTML = `
     <h1>Observatório</h1>
-    <p class="muted">Gastos das prefeituras de <b>Maringá</b> e <b>Paiçandu</b>,
-      do jeito que a fonte oficial publica: total do período, maiores contratos
-      e fornecedores com documento, e evolução mensal.</p>
-    <div class="note" style="margin-top:0"><b>Gastar não é crime e receber não é crime.</b>
-      Aqui você vê o número oficial, com fonte e data, e tira sua conclusão.
-      O app não acusa ninguém.</div>
+    ${bannerRegiaoHTML()}
+    <p class="muted small subtitulo">Gastos ${cidades.length > 1 ? "das prefeituras" : "da prefeitura"} de
+      <b>${esc(rotuloCidades)}</b>${modoAmostra || r.amostra ? " (amostra)" : ""} · contratos e fornecedores com documento</p>
+    <div class="note compacta"><b>Gastar e receber não é crime.</b> Número oficial, com fonte e data — sem acusação.</div>
+    ${modoAmostra ? `<p class="small muted">Você está vendo a amostra de outra região.
+      <button type="button" class="linklike"
+        onclick="observatorioModo='minha';observatorio=null;ir('observatorio',null,false)">
+        Voltar para ${esc(r.municipio)}</button></p>` : ""}
     ${!comDados.length ? `
-      <div class="note warn"><b>Ainda não há gastos coletados para mostrar.</b>
+      <div class="note warn compacta"><b>Ainda não há gastos coletados de ${esc(rotuloCidades)}.</b>
         ${ONLINE
           ? (observatorioErro
-              ? "A consulta ao servidor falhou agora; tente de novo em instantes."
-              : "O robô ainda não trouxe contratos das prefeituras de Maringá e Paiçandu — quando trouxer, eles aparecem aqui com fonte e documento. Nada é inventado enquanto isso.")
-          : "O servidor está fora do ar agora; quando voltar, os gastos coletados aparecem aqui."}
+              ? "A consulta falhou agora; tente de novo em instantes."
+              : "O robô ainda não trouxe contratos dessa prefeitura. Nada inventado, e gasto de outra cidade não aparece como seu.")
+          : "Servidor fora do ar; os gastos coletados voltam com ele."}
+        ${!modoAmostra && !r.amostra ? `<div class="acoes-linha">
+          <button class="btn ghost" onclick="verAmostraObservatorio()">
+          Ver a amostra: Maringá e Paiçandu</button></div>` : ""}
       </div>
       <h2>Onde conferir direto na fonte</h2>
-      ${FONTES_OBSERVATORIO.map(([nome,url]) =>
-        `<p class="fonte"><a href="${url}" target="_blank" rel="noopener">${nome} ↗</a></p>`).join("")}`
+      ${fontesObservatorioHTML(cidades[0])}`
     : porCidade.map((p,i) => !p ? `
-      <h2>${cidades[i]}</h2>
-      <div class="note"><b>Ainda sem dados coletados de ${cidades[i]}.</b>
-        Quando o robô trouxer os contratos da prefeitura, eles aparecem aqui com fonte e documento.</div>`
-      : `
-      <h2>Prefeitura de ${esc(p.municipio)}/${esc(p.uf)}</h2>
-      ${p.total !== null ? `<div class="card">
-        <span class="tag">TOTAL DO PERÍODO${p.periodo ? " · " + esc(p.periodo) : ""}</span>
-        <h3 style="font-size:26px;margin-top:10px">${moedaBR(p.total)}</h3>
-        ${p.populacao ? `<p class="muted">${moedaBR(numeroBR(p.total)/p.populacao)} por morador
-          (${p.populacao.toLocaleString("pt-BR")} habitantes, fonte oficial)</p>` : ""}
-      </div>` : ""}
-      ${p.contratos.length ? `<h3>Maiores contratos</h3>${p.contratos.map(itemGastoHTML).join("")}` : ""}
-      ${p.fornecedores.length ? `<h3>Maiores fornecedores</h3>${p.fornecedores.map(itemGastoHTML).join("")}` : ""}
-      ${mensalHTML(p.mensal)}
-      ${fonteHTML(p.fonte || "Portal oficial de transparência / PNCP", p.fonteUrl, p.fonteData)}`).join("")}
-    ${comparacao}
+      <h2>${esc(cidades[i].municipio)}</h2>
+      <div class="note compacta"><b>Ainda sem dados coletados de ${esc(cidades[i].municipio)}.</b></div>`
+      : prefeituraHTML(p)).join("")}
     <button class="btn ghost block" style="margin-top:16px"
       onclick="observatorio=null;ir('observatorio',null,false)">Atualizar dados</button>`;
 };
 
 TELAS.denunciar = () => {
-  topSub.textContent = "Canais oficiais";
+  topSub.textContent = "Você vota. Ele vota. Você compara.";
   view.innerHTML = `
     <h1>Canais oficiais</h1>
-    <div class="note" style="margin-top:0">Este app <b>não recebe denúncia</b>.
-      Ele ensina o caminho oficial para você reclamar seus direitos — direto no órgão certo.</div>
+    <div class="note compacta">Este app <b>não recebe denúncia</b> — ensina o caminho oficial, no órgão certo.</div>
     ${DENUNCIA.map((d,i) => `
       <button class="card row" onclick="ir('denunciaPasso',${i})">
         <span style="flex:1"><b>${d.situacao}</b><br>
@@ -1981,16 +2443,14 @@ TELAS.denunciaPasso = (i) => {
             : `<div class="note">${d.rotulo === "app Pardal nas lojas oficiais"
                  ? "Baixe o <b>app Pardal</b>, oficial da Justiça Eleitoral, na loja do seu celular."
                  : "Procure o <b>site oficial da sua prefeitura</b> e a ouvidoria municipal."}</div>`}
-    <div class="note warn">Guarde sempre o <b>número do protocolo</b>.
-      É ele que prova que você reclamou e permite acompanhar.</div>`;
+    <div class="note warn compacta">Guarde o <b>número do protocolo</b> — é a prova da reclamação.</div>`;
 };
 
 TELAS.quemfaz = () => {
   topSub.textContent = "Entenda quem faz o quê";
   view.innerHTML = `
     <h1>Quem faz o quê</h1>
-    <div class="note" style="margin-top:0"><b>Executivo faz. Legislativo decide e fiscaliza.
-      Judiciário julga.</b></div>
+    <div class="note compacta"><b>Executivo faz · Legislativo decide e fiscaliza · Judiciário julga.</b></div>
     <div class="card esfera on"><h3>Meu país</h3>
       <p class="muted" style="margin:0"><b>Executa:</b> presidente e ministérios.<br>
       <b>Faz lei e fiscaliza:</b> deputados federais e senadores.<br>
@@ -2028,7 +2488,7 @@ TELAS.reclamo = () => {
   topSub.textContent = "Para quem eu reclamo?";
   view.innerHTML = `
     <h1>Para quem eu reclamo?</h1>
-    <p class="muted">Reclamar na esfera errada é perder tempo. Ache seu problema:</p>
+    <p class="muted small subtitulo">Ache seu problema — esfera errada é tempo perdido.</p>
     ${RECLAMO.map(r => `
       <div class="card">
         <div class="spread"><h3 style="flex:1">${r.problema}</h3>
@@ -2039,7 +2499,7 @@ TELAS.reclamo = () => {
 };
 
 TELAS.meuvoto = () => {
-  topSub.textContent = "Meu voto secreto";
+  topSub.textContent = "Você vota. Ele vota. Você compara.";
   const votadas = todasPautas().filter(p => S.votos[p.id]);
   view.innerHTML = `
     <h1>Meu voto</h1>
@@ -2050,20 +2510,18 @@ TELAS.meuvoto = () => {
       <div class="status-line"><span class="dot ${S.emailOk?"ok":"no"}"></span>
         <span style="flex:1">E-mail ${S.emailOk?"<b>verificado</b>":"<b>não verificado</b>"}</span></div>
       ${verificado()
-        ? `<div class="note good" style="margin-bottom:0">✓ Conta verificada — você pode votar.
-             ${S.ultimaValidacao ? "Última validação: " + S.ultimaValidacao + "." : ""}
-             A revalidação é pedida de tempos em tempos.</div>`
-        : `<div class="note warn" style="margin-bottom:0">🔒 Só vota quem tem o
-             <b>e-mail confirmado</b>. Por enquanto, a confirmação é só pelo e-mail.</div>`}
+        ? `<div class="note good compacta" style="margin-bottom:0">✓ Conta verificada — pode votar.${S.ultimaValidacao ? " Última validação: " + S.ultimaValidacao + "." : ""}</div>`
+        : `<div class="note warn compacta" style="margin-bottom:0">🔒 Para votar, confirme seu <b>e-mail</b>.</div>`}
       <div style="display:grid;gap:10px;margin-top:14px">
         <button class="btn ${verificado()?"ghost":""}" onclick="ir('verificar')">
           ${verificado() ? "Revalidar / trocar celular ou e-mail" : "Verificar minha conta"}</button>
       </div>
       <div class="status-line"><span class="dot wait"></span>
-        <span style="flex:1">Sua região: <b>${esc(regiaoAtual().municipio || "cidade não informada")}/${esc(regiaoAtual().uf)}</b>
-        — pautas da sua cidade e do seu estado aparecem primeiro</span></div>
-      <p class="fonte">Regra do projeto: 1 CPF = 1 e-mail = 1 celular, sem repetir.
-        Trocou de e-mail? Confirma o novo antes de votar de novo.</p>
+        <span style="flex:1">${regiaoCadastrada()
+          ? `Sua região: <b>${esc(regiaoCadastrada().municipio)}/${esc(regiaoCadastrada().uf)}</b>`
+          : `Região não informada — <b>${rotuloAmostra()}</b>`}</span></div>
+      ${bannerRegiaoHTML()}
+      <p class="fonte">1 CPF = 1 e-mail = 1 celular, sem repetir.</p>
     </div>
     <h2>Seus votos e comprovantes</h2>
     ${votadas.length ? votadas.map(p => `
@@ -2072,12 +2530,11 @@ TELAS.meuvoto = () => {
         <p class="muted" style="margin:6px 0">Você votou
           <b>${S.votos[p.id]==="favor" ? "✓ A FAVOR" : "✕ CONTRA"}</b></p>
         <div class="hash">${(S.comprovantes && S.comprovantes[p.id]) || hashDemo(p.id + S.votos[p.id])}</div>
-        <p class="small muted" style="margin:0">Código do comprovante. Ele prova que seu voto
-          entrou na conta, <b>sem mostrar quem você é</b>: identidade e voto ficam separados.</p>
+        <p class="small muted" style="margin:0">Comprovante sem mostrar quem você é — identidade e voto separados.</p>
       </div>`).join("")
       : `<div class="card"><p class="muted" style="margin:0">Você ainda não votou em nenhuma pauta.</p>
          <div style="margin-top:12px"><button class="btn" onclick="ir('votar')">Ver pautas da semana</button></div></div>`}
-    <div class="note">Seu voto é secreto. Ninguém sabe como você votou — nem a gente.</div>
+    <p class="small muted">Seu voto é secreto — nem a gente sabe.</p>
     ${rodapeLegal()}
     `;
 };
@@ -2089,13 +2546,9 @@ TELAS.verificar = () => {
   topSub.textContent = "Conta · servidor fora do ar";
   view.innerHTML = `
     <h1>Verificar conta</h1>
-    <div class="note warn" style="margin-top:0"><b>O servidor está fora do ar agora.</b>
-      Cadastro, código de verificação e voto ficam indisponíveis até ele voltar —
-      <b>não digite CPF nem dado real aqui</b>, porque nada seria coletado nem valeria.
-      Você pode ler tudo: pautas, espelho, dinheiro e canais oficiais.</div>
-    <p class="muted">Quando o servidor voltar, a regra é: <b>1 CPF = 1 e-mail = 1 celular</b>,
-      sem repetir, e por enquanto a confirmação para votar é <b>só pelo e-mail</b>.
-      O CPF fica guardado só como hash embaralhado.</p>
+    <div class="note warn compacta"><b>Servidor fora do ar.</b> Cadastro e voto indisponíveis —
+      <b>não digite CPF nem dado real aqui</b>. A leitura segue liberada.</div>
+    <p class="muted small">Regra: <b>1 CPF = 1 e-mail = 1 celular</b>, confirmação só pelo e-mail, CPF só como hash.</p>
     <div class="card">
       <h3>Sua região (só neste aparelho por enquanto)</h3>
       ${camposRegiaoHTML("off")}
@@ -2105,11 +2558,19 @@ TELAS.verificar = () => {
     </div>
     ${rodapeLegal()}`;
 };
+/* Região nova: filtros e telas voltam a abrir nela. */
+function aplicarRegiaoNova(uf, municipio){
+  S.regiao = { uf, municipio }; S.regiaoDefinida = true; salvar();
+  cidadeSel = null; estadoAmostra = false; bancadaAmostra = false;
+  observatorio = null; observatorioModo = "minha";
+  filtroPautas.local = "minha-regiao";
+}
 function salvarRegiaoLocal(prefixo){
   const uf = document.querySelector("#" + prefixo + "Uf").value;
   const municipio = document.querySelector("#" + prefixo + "Municipio").value.trim();
-  S.regiao = { uf, municipio }; salvar();
-  toast("Região salva: " + (municipio ? municipio + "/" : "") + uf);
+  if(!uf || !municipio){ toast("Informe seu estado (UF) e sua cidade."); return; }
+  aplicarRegiaoNova(uf, municipio);
+  toast("Região salva: " + municipio + "/" + uf);
   ir("verificar", null, false);
 }
 
@@ -2121,9 +2582,7 @@ function telaContaReal(){
   if(!conta){
     view.innerHTML = `
       <h1>Criar conta / entrar</h1>
-      <p class="muted">Regra do projeto: <b>1 CPF = 1 e-mail = 1 celular</b>, sem repetir.
-        Por enquanto, a confirmação para votar é <b>só pelo e-mail</b>. Seu voto é secreto:
-        identidade e voto ficam separados.</p>
+      <p class="muted small subtitulo"><b>1 CPF = 1 e-mail = 1 celular</b>, sem repetir · confirmação só pelo e-mail · voto secreto</p>
       <div class="card">
         <h3>Primeira vez aqui</h3>
         <label class="field" for="cadCpf">CPF (só números)</label>
@@ -2162,8 +2621,7 @@ function telaContaReal(){
       <div class="spread"><h3>📱 Celular</h3>
         <span class="tag ativo">CADASTRADO</span></div>
       <p class="muted small">${conta.celularMascarado || ""}</p>
-      <p class="muted small">Por enquanto, a confirmação para votar é só pelo e-mail.
-        Seu celular fica cadastrado e não pode se repetir em outra conta.</p>
+      <p class="muted small">Cadastrado e único — confirmação para votar é só pelo e-mail, por enquanto.</p>
       <div id="box-celular">
         <button class="btn ghost block" onclick="trocarCanal('celular')">Trocar de número</button>
       </div>
@@ -2191,7 +2649,9 @@ function telaContaReal(){
     ${linha("email", "✉️ E-mail", conta.emailOk, conta.email)}
     <div class="card">
       <h3>📍 Sua região</h3>
-      <p class="muted small">Pautas da sua cidade e do seu estado aparecem primeiro em Votar.</p>
+      <p class="muted small">${contaSemRegiao()
+        ? "Conta sem região guardada — informe para abrir tudo na sua região."
+        : "Pautas, políticos e observatório abrem na sua região."}</p>
       ${camposRegiaoHTML("conta")}
       <div style="margin-top:16px">
         <button class="btn ghost block" onclick="salvarRegiaoConta()">Salvar região</button>
@@ -2228,7 +2688,7 @@ async function cadastrarReal(){
     const r = await api("/api/cadastro", "POST",
       { cpf, email, celular, uf, municipio,
         aceite_privacidade: true, versao_legal: VERSAO_LEGAL });
-    S.regiao = { uf, municipio }; salvar();
+    aplicarRegiaoNova(uf, municipio);
     aplicarConta(r);
     await carregarConta();   /* sessão vem por cookie HttpOnly */
     toast("Conta criada. Agora confirme o código do seu e-mail.");
@@ -2239,7 +2699,7 @@ async function salvarRegiaoConta(){
   const uf = document.querySelector("#contaUf").value;
   const municipio = document.querySelector("#contaMunicipio").value.trim();
   if(!uf || !municipio){ toast("Informe seu estado (UF) e sua cidade."); return; }
-  S.regiao = { uf, municipio }; salvar();
+  aplicarRegiaoNova(uf, municipio);
   if(conta){ conta.uf = uf; conta.municipio = municipio; }
   try{
     aplicarConta(await api("/api/regiao", "POST", { uf, municipio }));
@@ -2328,15 +2788,17 @@ TELAS.sobre = () => {
     ${naoPartidoHTML()}
     <div class="card texto-longo">
       <p><b>O que é:</b> o Exército do Povo é um aplicativo cívico gratuito.
-        O povo vota nas pautas antes das assembleias (Câmara e Senado, Assembleia
-        do Paraná e câmaras de Maringá e Paiçandu) e depois compara, um por um,
-        com o voto oficial de cada político. É o <b>Espelho do Povo</b>.</p>
+        O povo vota nas pautas antes das assembleias (Câmara e Senado, assembleia
+        do seu estado e câmara da sua cidade) e depois compara, um por um,
+        com o voto oficial de cada político. É o <b>Espelho do Povo</b>.
+        Estado e cidade seguem a região que você cadastrou; sem cadastro, você
+        vê uma amostra rotulada (Maringá · Paraná).</p>
       <p><b>O que não é:</b> não é partido, não é eleição oficial, não substitui
         o voto na urna, não pede dinheiro, não convoca ato e não tem ligação com
         partido, candidato ou órgão de governo. Também não recebe denúncia:
         a aba <b>Canais oficiais</b> só ensina o caminho oficial.</p>
-      <p><b>De onde vêm os números:</b> só de fonte oficial (Câmara, Senado, ALEP,
-        câmaras municipais, TSE, Portal da Transparência/CGU, PNCP, Receita Federal),
+      <p><b>De onde vêm os números:</b> só de fonte oficial (Câmara, Senado,
+        assembleias estaduais, câmaras municipais, TSE, Portal da Transparência/CGU, PNCP, Receita Federal),
         sempre com link para a fonte e data de consulta. Dado sem fonte não entra,
         e o app nunca acusa ninguém: mostra o fato oficial para você concluir.</p>
       <p><b>Quem faz:</b> um projeto cívico independente, de código aberto.
@@ -2457,7 +2919,7 @@ TELAS.metodologia = () => {
     <h1>Metodologia e correção</h1>
     <div class="card texto-longo">
       <p><b>De onde vêm os números:</b> só de fonte oficial — Câmara dos
-        Deputados, Senado, ALEP, câmaras municipais, Portal da Transparência
+        Deputados, Senado, assembleias estaduais, câmaras municipais, Portal da Transparência
         (CGU), PNCP, Receita Federal e TSE. Cada número é link para a fonte,
         com a data da consulta. <span class="small muted">${VERSAO_LEGAL}.</span></p>
       <p><b>Como o espelho é montado:</b> o povo vota na pauta antes da
@@ -2465,11 +2927,14 @@ TELAS.metodologia = () => {
         político, do jeito que a Casa publicou.</p>
       <p><b>Quais pautas entram:</b> todas as pautas em votação nas assembleias
         das três esferas que o robô coletar de fonte oficial — Câmara e Senado,
-        Assembleia do Paraná (ALEP) e câmaras de Maringá e Paiçandu. Não é uma
-        seleção: cada pauta mostra esfera, fonte com link, data de consulta,
-        situação (aberta/encerrada) e data prevista quando a fonte publica.
-        Paiçandu ainda não publica dado aberto legislativo coletável; enquanto
-        não houver fonte, a tela mostra o vazio honesto com o link oficial.
+        assembleia do seu estado e câmara da sua cidade, conforme a região
+        cadastrada. Hoje a coleta estadual/municipal cobre o Paraná (ALEP) e
+        Maringá (SAPL), que aparecem como amostra rotulada para quem é de outra
+        região ou ainda não cadastrou a sua. Não é uma seleção: cada pauta mostra
+        esfera, fonte com link, data de consulta, situação (aberta/encerrada) e
+        data prevista quando a fonte publica. Região sem fonte aberta coletável
+        (ex.: Paiçandu, pesquisado em 28/12/2026) mostra o vazio honesto com o
+        link oficial da esfera — nunca dado de outro lugar como se fosse seu.
         A pauta oficial vem em juridiquês; a gente traduz para linguagem de
         povo sem mudar o sentido, e o texto original fica a um toque, na fonte.</p>
       <p><b>Placar do povo:</b> com menos de ${MIN_PLACAR} votos verificados,
@@ -2477,9 +2942,10 @@ TELAS.metodologia = () => {
         sem barra e sem dizer quem está na frente. ${AVISO_PLACAR}
         Pauta encerrada sai do Votar e fica no arquivo do Espelho, com o
         resultado oficial e o placar congelado.</p>
-      <p><b>Observatório:</b> gastos por prefeitura (Maringá e Paiçandu) só com
-        número oficial, documento e fonte. Vazio é mostrado como vazio — nunca
-        inventamos valor, e receber dinheiro público não é crime nem acusação.</p>
+      <p><b>Observatório:</b> gastos da prefeitura da sua cidade só com número
+        oficial, documento e fonte; sem dado da sua cidade, vazio honesto e a
+        amostra de Maringá e Paiçandu só rotulada como amostra. Nunca inventamos
+        valor, e receber dinheiro público não é crime nem acusação.</p>
       <p><b>Ficha limpa e ficha suja:</b> só com fonte oficial consultada
         (TSE/DivulgaCand e tribunais). Processo em andamento, sem condenação,
         não é ficha suja. Sem consulta, mostramos "não consultada" — nunca
