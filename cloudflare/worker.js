@@ -4,6 +4,18 @@
 // Banco: D1 (binding DB). Segredos: EDP_SEGREDO, BREVO_API_KEY,
 // BREVO_REMETENTE, ADMIN_SECRET. Nenhum dado pessoal em log; código de
 // verificação nunca é exposto em produção.
+// E-mail e celular ficam CIFRADOS no banco (AES-GCM, chave derivada do
+// EDP_SEGREDO via HKDF) + hash HMAC único p/ unicidade/login. Conta
+// antiga em texto puro migra sozinha no primeiro acesso (ver
+// prepararUsuario). Sem EDP_SEGREDO a API falha fechado — só o modo
+// dev explícito (EDP_MODO_DEV=1, nunca em produção) usa segredo local.
+// Sessão: cookie HttpOnly+Secure+SameSite=Lax (edp_sessao); o token
+// (256 bits aleatórios, guardado só como hash) não volta mais no corpo
+// da resposta. O header Authorization antigo continua aceito na
+// migração (conta já logada não cai). Região (UF/município, opcional)
+// fica cifrada igual ao contato + hash p/ contagem agregada, e só é
+// devolvida para a própria conta. Observatório: leitura pública de
+// observatorio_contratos; escrita só via ADMIN_SECRET (robô).
 
 const CODIGO_MIN = 15, CODIGO_TENTATIVAS = 5, ESPERA_REENVIO_S = 60;
 const SESSAO_DIAS = 30, REVALIDACAO_DIAS = 180;
@@ -35,13 +47,74 @@ function celularNorm(c) {
   if (ddd < 11 || ddd > 99 || d[2] !== "9") return null;
   return "+55" + d;
 }
+// Região opcional: UF de verdade (27) + município em texto livre curto.
+const UFS = new Set(("AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI " +
+  "RJ RN RS RO RR SC SP SE TO").split(" "));
+function ufNorm(v) {
+  if (v == null || String(v).trim() === "") return null;
+  const uf = String(v).trim().toUpperCase();
+  return UFS.has(uf) ? uf : undefined; // undefined = inválida
+}
+function municipioNorm(v) {
+  if (v == null || String(v).trim() === "") return null;
+  const m = String(v).trim().replace(/\s+/g, " ");
+  return m.length >= 2 && m.length <= 80 && /^[\p{L}][\p{L}\s.'-]*$/u.test(m) ? m : undefined;
+}
+// Chave de contagem agregada: sem acento/caixa, p/ "Maringá" e "maringa"
+// caírem no mesmo hash sem precisar abrir a cifra de ninguém.
+const chaveMunicipio = (uf, municipio) => uf + "|" + municipio
+  .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+// Valida o par final (UF, município); município sem UF não entra,
+// porque a contagem agregada é por município dentro do estado.
+function validarRegiao(ufBruta, municipioBruto) {
+  const uf = ufNorm(ufBruta), municipio = municipioNorm(municipioBruto);
+  if (uf === undefined) throw new ErroApi(400, "Essa UF não confere. Use a sigla do estado, tipo PR.", "uf_invalida");
+  if (municipio === undefined)
+    throw new ErroApi(400, "Esse município não parece certo. Confira o nome da cidade.", "municipio_invalido");
+  if (municipio && !uf)
+    throw new ErroApi(400, "Para guardar a cidade, diga também o estado (UF).", "regiao_incompleta");
+  return { uf, municipio };
+}
 
+// Esfera canônica das pautas (assembleias das três esferas). Aceita os
+// nomes que a pessoa usa na tela e devolve o valor guardado no banco.
+const ROTULO_ESFERA_ANTIGO = { federal: "MEU PAÍS", estadual: "MEU ESTADO", municipal: "MINHA CIDADE" };
+function normalizarEsfera(v) {
+  if (!v) return null;
+  const e = String(v).trim().toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\s-]+/g, "_");
+  return { federal: "federal", pais: "federal", meu_pais: "federal", nacional: "federal",
+    estadual: "estadual", estado: "estadual", meu_estado: "estadual",
+    municipal: "municipal", cidade: "municipal", minha_cidade: "municipal",
+    municipio: "municipal" }[e] || null;
+}
+// Fontes oficiais de onde o robô pode importar gasto de prefeitura.
+// Declaradas mesmo com a tabela vazia, p/ a tela não prometer o que
+// ainda não chegou.
+const FONTES_OBSERVATORIO = [
+  "PNCP — Portal Nacional de Contratações Públicas",
+  "Portal da Transparência do município",
+  "Tribunal de Contas do Estado (TCE)"
+];
+
+const enc = new TextEncoder();
+
+// Falha fechado: sem EDP_SEGREDO não há hash nem cifra previsível.
+// Só o modo dev explícito (EDP_MODO_DEV=1) usa o segredo local.
+function segredoObrigatorio(env) {
+  if (env.EDP_SEGREDO) return env.EDP_SEGREDO;
+  if (env.EDP_MODO_DEV === "1") return "segredo-local-de-desenvolvimento";
+  throw new ErroApi(500,
+    "O servidor está sem a chave de segurança configurada. Tente de novo mais tarde.",
+    "configuracao_incompleta");
+}
 async function hashSeguro(env, ...partes) {
-  const segredo = env.EDP_SEGREDO || "segredo-local-de-desenvolvimento";
+  // Formato inalterado (HMAC-SHA256, partes separadas por \x1f): mudar
+  // quebraria CPF/sessões/códigos/comprovantes já emitidos.
   const chave = await crypto.subtle.importKey("raw",
-    new TextEncoder().encode(segredo), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    enc.encode(segredoObrigatorio(env)), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const sig = await crypto.subtle.sign("HMAC", chave,
-    new TextEncoder().encode(partes.map(String).join("\x1f")));
+    enc.encode(partes.map(String).join("\x1f")));
   return [...new Uint8Array(sig)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
 function igualSeguro(a, b) {
@@ -49,8 +122,67 @@ function igualSeguro(a, b) {
   let x = 0; for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return x === 0;
 }
+// Compara segredos pelos hashes SHA-256 dos dois lados: os hashes têm
+// sempre o mesmo tamanho, então nem o comprimento vaza pelo tempo.
+async function segredoConfere(fornecido, esperado) {
+  if (!esperado) return false;
+  const hashes = await Promise.all([fornecido, esperado].map(async v => {
+    const d = await crypto.subtle.digest("SHA-256", enc.encode(String(v || "")));
+    return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join("");
+  }));
+  return igualSeguro(hashes[0], hashes[1]);
+}
+// Sorteio sem viés: descarta valores acima do maior múltiplo de n
+// (rejection sampling) em vez de usar o resto direto do número bruto.
 function aleatorio(n) {
-  const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n;
+  const limite = Math.floor(4294967296 / n) * n;
+  const a = new Uint32Array(1);
+  do { crypto.getRandomValues(a); } while (a[0] >= limite);
+  return a[0] % n;
+}
+
+// ---- Cifra de e-mail/celular em repouso (AES-GCM) ----
+// Chave derivada do EDP_SEGREDO via HKDF-SHA256 (separada da chave dos
+// hashes). Formato guardado: "v1.<IV base64url>.<cifrado base64url>",
+// IV aleatório a cada gravação. O canal ("email"/"celular") entra como
+// dado associado: um valor cifrado não pode ser trocado de coluna.
+const b64url = bytes => btoa(String.fromCharCode(...bytes))
+  .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+function deB64url(txt) {
+  const b64 = txt.replace(/-/g, "+").replace(/_/g, "/");
+  return Uint8Array.from(atob(b64 + "=".repeat((4 - b64.length % 4) % 4)), c => c.charCodeAt(0));
+}
+let chaveCifraCache = null;
+async function chaveCifra(env) {
+  const segredo = segredoObrigatorio(env);
+  if (chaveCifraCache && chaveCifraCache.segredo === segredo) return chaveCifraCache.chave;
+  const base = await crypto.subtle.importKey("raw", enc.encode(segredo), "HKDF", false, ["deriveKey"]);
+  const chave = await crypto.subtle.deriveKey(
+    { name: "HKDF", hash: "SHA-256", salt: enc.encode("exercito-do-povo"),
+      info: enc.encode("edp-cifra-contato-v1") },
+    base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  chaveCifraCache = { segredo, chave };
+  return chave;
+}
+async function cifrarContato(env, canal, valor) {
+  const iv = new Uint8Array(12); crypto.getRandomValues(iv);
+  const cifrado = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv, additionalData: enc.encode(canal) },
+    await chaveCifra(env), enc.encode(valor));
+  return "v1." + b64url(iv) + "." + b64url(new Uint8Array(cifrado));
+}
+async function decifrarContato(env, canal, guardado) {
+  const partes = String(guardado || "").split(".");
+  if (partes.length !== 3 || partes[0] !== "v1")
+    throw new ErroApi(500, "Não consegui ler seus dados guardados.", "dados_ilegiveis");
+  try {
+    const puro = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: deB64url(partes[1]), additionalData: enc.encode(canal) },
+      await chaveCifra(env), deB64url(partes[2]));
+    return new TextDecoder().decode(puro);
+  } catch {
+    throw new ErroApi(500, "Não consegui ler seus dados guardados.", "dados_ilegiveis");
+  }
 }
 function tokenAleatorio() {
   const a = new Uint8Array(32); crypto.getRandomValues(a);
@@ -60,10 +192,47 @@ function tokenAleatorio() {
 class ErroApi extends Error {
   constructor(status, mensagem, codigo = "erro") { super(mensagem); this.status = status; this.codigo = codigo; }
 }
-const responder = (status, corpo) => new Response(JSON.stringify(corpo), {
+// CSP restrita: só a própria origem carrega script/estilo/fonte/conexão;
+// sem objeto/plugin, sem iframe de terceiros (frame-ancestors), sem
+// formulário para fora. 'unsafe-inline' em script/style é concessão ao
+// app atual (script inline + onclick no index.html): tirar isso exige
+// refatorar o app/ antes, senão a página quebra. Mesmo assim, script
+// externo injetado não carrega e o cookie de sessão é HttpOnly.
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; " +
+  "style-src 'self' 'unsafe-inline'; img-src 'self' data:; " +
+  "font-src 'self' data:; connect-src 'self'; manifest-src 'self'; " +
+  "worker-src 'self'; object-src 'none'; base-uri 'self'; " +
+  "form-action 'self'; frame-ancestors 'none'";
+const CABECALHOS_SEGURANCA = {
+  "Content-Security-Policy": CSP,
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "no-referrer",
+  "X-Frame-Options": "DENY",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+};
+const responder = (status, corpo, extras = {}) => new Response(JSON.stringify(corpo), {
   status, headers: { "Content-Type": "application/json; charset=utf-8",
-    "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+    "Cache-Control": "no-store", ...CABECALHOS_SEGURANCA, ...extras } });
 const erro = e => responder(e.status, { erro: e.message, codigo: e.codigo });
+
+// ---- Sessão por cookie (o token nunca fica legível p/ o JavaScript) ----
+const COOKIE_SESSAO = "edp_sessao";
+const cookieSessao = token =>
+  `${COOKIE_SESSAO}=${token}; Path=/; Max-Age=${SESSAO_DIAS * 86400}; HttpOnly; Secure; SameSite=Lax`;
+const cookieLimpar = () =>
+  `${COOKIE_SESSAO}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
+function tokenDoPedido(req) {
+  const cookies = req.headers.get("Cookie") || "";
+  for (const parte of cookies.split(";")) {
+    const [nome, ...resto] = parte.trim().split("=");
+    if (nome === COOKIE_SESSAO && resto.join("=")) return resto.join("=").trim();
+  }
+  // Migração: quem já estava logado com o token guardado no aparelho
+  // (header Authorization) continua entrando; no próximo login a
+  // sessão passa a ser só o cookie HttpOnly.
+  const cab = req.headers.get("Authorization") || "";
+  return cab.startsWith("Bearer ") ? cab.slice(7).trim() : null;
+}
 
 // Limite simples por IP (memória do Worker; suficiente para o começo)
 const hits = new Map();
@@ -108,9 +277,33 @@ function situacaoVoto(u) {
     "revalidacao_vencida"];
   return [true, "", ""];
 }
-function dadosUsuario(u) {
+// Valor legível do canal: decifra o guardado; texto puro só aparece em
+// conta antiga ainda não migrada (e some na migração preguiçosa).
+async function contato(env, u, canal) {
+  if (u[canal + "_cifrado"]) return decifrarContato(env, canal, u[canal + "_cifrado"]);
+  return u[canal] && !ehMarcadorCifrado(u[canal]) ? u[canal] : null;
+}
+// Região só sai para a própria conta: quem chama p/ outra pessoa
+// (ex.: confirmação admin) passa incluirRegiao=false.
+async function regiaoDe(env, u) {
+  return {
+    uf: u.uf_cifrado ? await decifrarContato(env, "uf", u.uf_cifrado) : null,
+    municipio: u.municipio_cifrado
+      ? await decifrarContato(env, "municipio", u.municipio_cifrado) : null };
+}
+async function gravarRegiao(env, { uf, municipio }) {
+  return {
+    uf_cifrado: uf ? await cifrarContato(env, "uf", uf) : null,
+    municipio_cifrado: municipio ? await cifrarContato(env, "municipio", municipio) : null,
+    uf_hash: uf ? await hashSeguro(env, "uf", uf) : null,
+    municipio_hash: municipio ? await hashSeguro(env, "municipio", chaveMunicipio(uf, municipio)) : null };
+}
+async function dadosUsuario(env, u, incluirRegiao = true) {
   const [pode, motivo] = situacaoVoto(u);
-  return { cpf_mascarado: u.cpf_mascarado, email: u.email, celular: u.celular,
+  const regiao = incluirRegiao ? await regiaoDe(env, u) : { uf: null, municipio: null };
+  return { cpf_mascarado: u.cpf_mascarado,
+    email: await contato(env, u, "email"), celular: await contato(env, u, "celular"),
+    uf: regiao.uf, municipio: regiao.municipio,
     email_verificado: !!u.email_verificado_em, celular_verificado: !!u.celular_verificado_em,
     pode_votar: pode, motivo_nao_votar: motivo || null };
 }
@@ -118,7 +311,94 @@ function dadosUsuario(u) {
 const q1 = (env, sql, ...b) => env.DB.prepare(sql).bind(...b).first();
 const qAll = async (env, sql, ...b) => (await env.DB.prepare(sql).bind(...b).all()).results;
 const run = (env, sql, ...b) => env.DB.prepare(sql).bind(...b).run();
-const buscarUsuario = (env, id) => q1(env, "SELECT * FROM usuarios WHERE id=?", id);
+async function buscarUsuario(env, id) {
+  const u = await q1(env, "SELECT * FROM usuarios WHERE id=?", id);
+  return u ? prepararUsuario(env, u) : u;
+}
+
+// As colunas novas (cifrado/hash) chegam pela migração
+// (migracao-criptografia.sql). Detectar via PRAGMA, com cache curto por
+// banco, para o worker novo não quebrar se for publicado antes dela:
+// sem as colunas, ele segue no comportamento antigo (texto puro).
+const cacheColunas = new WeakMap();
+async function colunasUsuarios(env) {
+  const c = cacheColunas.get(env.DB);
+  if (c && Date.now() - c.quando < 60000) return c.promessa;
+  const promessa = (async () => {
+    try {
+      const cols = await qAll(env, "PRAGMA table_info(usuarios)");
+      const nomes = new Set(cols.map(x => x.name));
+      const notNull = nome => { const col = cols.find(x => x.name === nome); return !!(col && col.notnull); };
+      return {
+        novas: ["email_cifrado", "celular_cifrado", "email_hash", "celular_hash"]
+          .every(n => nomes.has(n)),
+        regiao: ["uf_cifrado", "municipio_cifrado", "uf_hash", "municipio_hash"]
+          .every(n => nomes.has(n)),
+        emailNotNull: notNull("email"), celularNotNull: notNull("celular") };
+    } catch { return { novas: false, regiao: false, emailNotNull: true, celularNotNull: true }; }
+  })();
+  cacheColunas.set(env.DB, { quando: Date.now(), promessa });
+  return promessa;
+}
+// Mesmo cuidado p/ pautas: as colunas de volume (uf/município/tema/
+// fonte_url/data_prevista/situacao/id_oficial) chegam pela
+// migracao-pautas.sql. Sem elas, /api/pautas segue no formato antigo
+// (com paginação) e a importação admin responde 503 até migrar.
+const cacheColunasPautas = new WeakMap();
+async function colunasPautas(env) {
+  const c = cacheColunasPautas.get(env.DB);
+  if (c && Date.now() - c.quando < 60000) return c.promessa;
+  const promessa = (async () => {
+    try {
+      const cols = await qAll(env, "PRAGMA table_info(pautas)");
+      const nomes = new Set(cols.map(x => x.name));
+      return ["uf", "municipio", "tema", "fonte_url", "data_prevista", "situacao", "id_oficial"]
+        .every(n => nomes.has(n));
+    } catch { return false; }
+  })();
+  cacheColunasPautas.set(env.DB, { quando: Date.now(), promessa });
+  return promessa;
+}
+// No banco que já está no ar, email/celular antigos são NOT NULL UNIQUE
+// e não dá para gravar NULL neles sem reconstruir a tabela. Depois de
+// cifrar, a coluna antiga guarda só este marcador (o hash, que já fica
+// na coluna *_hash) — o texto puro some do mesmo jeito. Em banco novo
+// (schema.sql) a coluna antiga aceita NULL e fica NULL.
+const marcadorCifrado = hash => "cifrado:" + hash;
+const ehMarcadorCifrado = v => /^cifrado:[0-9a-f]{64}$/.test(v || "");
+const valorLegado = (info, canal, hash) =>
+  info[canal + "NotNull"] ? marcadorCifrado(hash) : null;
+
+// Migração preguiçosa: conta antiga com e-mail/celular em texto puro é
+// cifrada e o texto puro apagado no primeiro acesso (login, sessão,
+// busca). Conta já cifrada não gera escrita nenhuma.
+async function prepararUsuario(env, u) {
+  if (!u) return u;
+  const info = await colunasUsuarios(env);
+  if (!info.novas) return u;
+  const saida = { ...u };
+  let mudou = false;
+  for (const canal of ["email", "celular"]) {
+    const puro = u[canal] && !ehMarcadorCifrado(u[canal]) ? u[canal] : null;
+    let cifrado = u[canal + "_cifrado"] || null;
+    let hash = u[canal + "_hash"] || null;
+    if (puro && !cifrado) cifrado = await cifrarContato(env, canal, puro);
+    if (puro && !hash) hash = await hashSeguro(env, canal, puro);
+    if (!puro && cifrado && !hash)
+      hash = await hashSeguro(env, canal, await decifrarContato(env, canal, cifrado));
+    const legado = cifrado ? valorLegado(info, canal, hash) : (u[canal] || null);
+    if (cifrado !== (u[canal + "_cifrado"] || null) ||
+        hash !== (u[canal + "_hash"] || null) || legado !== (u[canal] || null)) mudou = true;
+    saida[canal] = legado;
+    saida[canal + "_cifrado"] = cifrado;
+    saida[canal + "_hash"] = hash;
+  }
+  if (mudou) await run(env,
+    "UPDATE usuarios SET email=?, email_cifrado=?, email_hash=?, celular=?, celular_cifrado=?, celular_hash=? WHERE id=?",
+    saida.email, saida.email_cifrado, saida.email_hash,
+    saida.celular, saida.celular_cifrado, saida.celular_hash, u.id);
+  return saida;
+}
 
 async function criarCodigo(env, usuario, finalidade, canal, destino, respeitarEspera = true) {
   if (respeitarEspera) {
@@ -176,14 +456,14 @@ async function criarSessao(env, usuarioId) {
   return token;
 }
 async function usuarioDaSessao(env, req) {
-  const cab = req.headers.get("Authorization") || "";
-  if (!cab.startsWith("Bearer ")) throw new ErroApi(401, "Entre na sua conta para continuar.", "sem_sessao");
+  const token = tokenDoPedido(req); // cookie edp_sessao ou, na migração, Bearer antigo
+  if (!token) throw new ErroApi(401, "Entre na sua conta para continuar.", "sem_sessao");
   const linha = await q1(env,
     "SELECT u.*, s.expira_em AS sessao_expira FROM sessoes s JOIN usuarios u ON u.id=s.usuario_id WHERE s.token_hash=?",
-    await hashSeguro(env, "sessao", cab.slice(7).trim()));
+    await hashSeguro(env, "sessao", token));
   if (!linha || Date.now() > Date.parse(linha.sessao_expira))
     throw new ErroApi(401, "Sua entrada venceu. Entre de novo com o código.", "sessao_vencida");
-  return linha;
+  return prepararUsuario(env, linha);
 }
 async function placar(env, pautaId) {
   const linhas = await qAll(env,
@@ -192,15 +472,16 @@ async function placar(env, pautaId) {
   for (const l of linhas) (l.escolha === "favor" ? favor = l.n : contra = l.n);
   return { pauta_id: pautaId, favor, contra, total: favor + contra };
 }
-async function corpoJson(req) {
+async function corpoJson(req, limite = 16384) {
   const txt = await req.text();
-  if (txt.length > 16384) throw new ErroApi(413, "Pedido grande demais.", "grande_demais");
+  if (txt.length > limite) throw new ErroApi(413, "Pedido grande demais.", "grande_demais");
   try { const d = JSON.parse(txt || "{}"); if (typeof d !== "object" || !d) throw 0; return d; }
   catch { throw new ErroApi(400, "Não entendi o pedido. Tente de novo.", "json_invalido"); }
 }
 const unico = e => /UNIQUE|unique|constraint/i.test(String(e && e.message || e));
 
 async function api(req, env, url) {
+  segredoObrigatorio(env); // sem EDP_SEGREDO (e sem modo dev) falha fechado
   const caminho = url.pathname, metodo = req.method;
   const partes = caminho.split("/").filter(Boolean);
 
@@ -210,17 +491,115 @@ async function api(req, env, url) {
     return responder(200, { servico: "Exército do Povo — API", saude: "/api/saude", pautas: "/api/pautas" });
 
   if (metodo === "GET" && caminho === "/api/pautas") {
-    let usuario = null;
-    if (req.headers.get("Authorization")) { try { usuario = await usuarioDaSessao(env, req); } catch {} }
-    const pautas = [];
-    for (const p of await qAll(env, "SELECT * FROM pautas WHERE ativa=1 ORDER BY criado_em, id")) {
-      const item = { id: p.id, esfera: p.esfera, titulo: p.titulo, texto: p.texto,
-        fonte: p.fonte, data_fonte: p.data_fonte, prazo: p.prazo, placar: await placar(env, p.id) };
-      if (usuario) item.ja_votei = !!(await q1(env,
-        "SELECT 1 AS x FROM participacoes WHERE usuario_id=? AND pauta_id=?", usuario.id, p.id));
-      pautas.push(item);
+    // Volume grande (assembleias das 3 esferas): filtros + paginação
+    // com teto + ordem por data de votação prevista (sem data vai p/
+    // o fim). Sem filtro de situação, só pauta ativa/aberta aparece.
+    const q = url.searchParams;
+    const limite = Math.min(200, Math.max(1, parseInt(q.get("limit") || "50", 10) || 50));
+    const deslocamento = Math.max(0, parseInt(q.get("offset") || "0", 10) || 0);
+    const comVolume = await colunasPautas(env);
+    const onde = [], binds = [];
+    const esfera = normalizarEsfera(q.get("esfera"));
+    if (q.get("esfera") && !esfera)
+      throw new ErroApi(400, "Esfera não confere. Use federal, estadual ou municipal.", "esfera_invalida");
+    if (esfera) {
+      if (comVolume) { onde.push("esfera=?"); binds.push(esfera); }
+      else { onde.push("(esfera=? OR esfera LIKE ?)"); binds.push(esfera, ROTULO_ESFERA_ANTIGO[esfera] + "%"); }
     }
-    return responder(200, { pautas });
+    const ufFiltro = ufNorm(q.get("uf"));
+    if (q.get("uf") && !ufFiltro) throw new ErroApi(400, "Essa UF não confere.", "uf_invalida");
+    if (ufFiltro && comVolume) { onde.push("uf=?"); binds.push(ufFiltro); }
+    if (q.get("municipio") && comVolume) {
+      onde.push("municipio=? COLLATE NOCASE"); binds.push(q.get("municipio").trim());
+    }
+    if (q.get("tema") && comVolume) {
+      onde.push("tema=? COLLATE NOCASE"); binds.push(q.get("tema").trim());
+    }
+    const situacao = q.get("situacao") ? q.get("situacao").trim().toLowerCase() : null;
+    if (situacao && comVolume) { onde.push("situacao=?"); binds.push(situacao); }
+    else if (!situacao) onde.push("ativa=1");
+    const busca = (q.get("busca") || "").trim().slice(0, 100);
+    if (busca) {
+      const padrao = "%" + busca.replace(/[%_\\]/g, "\\$&") + "%";
+      onde.push(comVolume
+        ? "(titulo LIKE ? ESCAPE '\\' OR texto LIKE ? ESCAPE '\\' OR tema LIKE ? ESCAPE '\\')"
+        : "(titulo LIKE ? ESCAPE '\\' OR texto LIKE ? ESCAPE '\\')");
+      binds.push(padrao, padrao, ...(comVolume ? [padrao] : []));
+    }
+    const filtro = onde.length ? " WHERE " + onde.join(" AND ") : "";
+    const totalLinha = await q1(env, "SELECT COUNT(*) AS n FROM pautas" + filtro, ...binds);
+    const ordem = comVolume
+      ? "ORDER BY (data_prevista IS NULL), data_prevista, criado_em, id"
+      : "ORDER BY criado_em, id";
+    const linhas = await qAll(env,
+      `SELECT * FROM pautas${filtro} ${ordem} LIMIT ? OFFSET ?`, ...binds, limite, deslocamento);
+    // Placar e "já votei" da página inteira em 2 consultas (sem N+1).
+    const placares = new Map(linhas.map(p => [p.id, { pauta_id: p.id, favor: 0, contra: 0, total: 0 }]));
+    let votadas = null;
+    if (linhas.length) {
+      const marcadores = linhas.map(() => "?").join(",");
+      for (const v of await qAll(env,
+        `SELECT pauta_id, escolha, COUNT(*) AS n FROM votos WHERE pauta_id IN (${marcadores}) GROUP BY pauta_id, escolha`,
+        ...linhas.map(p => p.id))) {
+        const pl = placares.get(v.pauta_id);
+        if (pl) { pl[v.escolha] = v.n; pl.total += v.n; }
+      }
+      if (tokenDoPedido(req)) {
+        try {
+          const usuario = await usuarioDaSessao(env, req);
+          votadas = new Set((await qAll(env,
+            `SELECT pauta_id FROM participacoes WHERE usuario_id=? AND pauta_id IN (${marcadores})`,
+            usuario.id, ...linhas.map(p => p.id))).map(x => x.pauta_id));
+        } catch {}
+      }
+    }
+    const pautas = linhas.map(p => {
+      const item = { id: p.id, esfera: p.esfera, titulo: p.titulo, texto: p.texto,
+        fonte: p.fonte, data_fonte: p.data_fonte, prazo: p.prazo,
+        uf: p.uf ?? null, municipio: p.municipio ?? null, tema: p.tema ?? null,
+        fonte_url: p.fonte_url ?? null, data_prevista: p.data_prevista ?? null,
+        situacao: p.situacao ?? (p.ativa ? "aberta" : "encerrada"),
+        id_oficial: p.id_oficial ?? null, placar: placares.get(p.id) };
+      if (votadas) item.ja_votei = votadas.has(p.id);
+      return item;
+    });
+    return responder(200, { pautas, total: totalLinha.n, limit: limite,
+      offset: deslocamento, tem_mais: deslocamento + pautas.length < totalLinha.n });
+  }
+  if (metodo === "GET" && caminho === "/api/observatorio") {
+    // Gasto de prefeitura só com dado importado da fonte oficial pelo
+    // robô. Sem dado: lista vazia honesta, com as fontes declaradas —
+    // nunca número inventado nem estimativa disfarçada.
+    const q = url.searchParams;
+    const limite = Math.min(200, Math.max(1, parseInt(q.get("limit") || "50", 10) || 50));
+    const deslocamento = Math.max(0, parseInt(q.get("offset") || "0", 10) || 0);
+    const onde = [], binds = [];
+    const ufFiltro = ufNorm(q.get("uf"));
+    if (q.get("uf") && !ufFiltro) throw new ErroApi(400, "Essa UF não confere.", "uf_invalida");
+    if (ufFiltro) { onde.push("uf=?"); binds.push(ufFiltro); }
+    if (q.get("municipio")) { onde.push("municipio=? COLLATE NOCASE"); binds.push(q.get("municipio").trim()); }
+    const filtro = onde.length ? " WHERE " + onde.join(" AND ") : "";
+    const vazio = { contratos: [], total: 0, limit: limite, offset: deslocamento,
+      tem_mais: false, fontes: [], fontes_previstas: FONTES_OBSERVATORIO,
+      atualizado_em: null,
+      mensagem: "Ainda não há gasto de prefeitura importado aqui. Quando o robô trouxer dado da fonte oficial, ele aparece nesta lista com fonte e data." };
+    let totalLinha, linhas, fontesLinhas;
+    try {
+      totalLinha = await q1(env, "SELECT COUNT(*) AS n, MAX(atualizado_em) AS atualizado FROM observatorio_contratos" + filtro, ...binds);
+      linhas = await qAll(env,
+        `SELECT id, municipio, uf, orgao, fornecedor, objeto, valor, data_contrato, fonte, fonte_url, data_fonte, atualizado_em FROM observatorio_contratos${filtro} ORDER BY data_contrato DESC, id DESC LIMIT ? OFFSET ?`,
+        ...binds, limite, deslocamento);
+      fontesLinhas = await qAll(env,
+        "SELECT DISTINCT fonte FROM observatorio_contratos" + filtro + " ORDER BY fonte", ...binds);
+    } catch (e) {
+      if (/no such table/i.test(String(e && e.message || e))) return responder(200, vazio);
+      throw e;
+    }
+    if (!totalLinha.n) return responder(200, vazio);
+    return responder(200, { contratos: linhas, total: totalLinha.n, limit: limite,
+      offset: deslocamento, tem_mais: deslocamento + linhas.length < totalLinha.n,
+      fontes: fontesLinhas.map(x => x.fonte), fontes_previstas: FONTES_OBSERVATORIO,
+      atualizado_em: totalLinha.atualizado });
   }
   if (metodo === "GET" && partes.length === 4 && partes[0] === "api" && partes[1] === "pautas" && partes[3] === "placar") {
     if (!await q1(env, "SELECT 1 AS x FROM pautas WHERE id=? AND ativa=1", partes[2]))
@@ -243,15 +622,47 @@ async function api(req, env, url) {
     if (!email) throw new ErroApi(400, "Esse e-mail não parece certo. Confira e tente de novo.", "email_invalido");
     const celular = celularNorm(dados.celular);
     if (!celular) throw new ErroApi(400, "Esse celular não parece certo. Use DDD + número com 9 na frente.", "celular_invalido");
+    const regiao = validarRegiao(dados.uf, dados.municipio); // opcional
+    const msgJaTemConta = "Esses dados já têm conta aqui. Se a conta é sua, entre com o código pelo e-mail ou celular.";
+    const cpfHash = await hashSeguro(env, "cpf", cpf);
+    const info = await colunasUsuarios(env);
     let id;
     try {
-      const r = await run(env,
-        "INSERT INTO usuarios (cpf_hash, cpf_mascarado, email, celular, criado_em) VALUES (?,?,?,?,?)",
-        await hashSeguro(env, "cpf", cpf), "***.***.***-" + cpf.slice(-2), email, celular, iso(agora()));
-      id = r.meta.last_row_id;
+      if (info.novas) {
+        const emailHash = await hashSeguro(env, "email", email);
+        const celularHash = await hashSeguro(env, "celular", celular);
+        // Leitura dual: conta antiga ainda em texto puro também barra o
+        // duplicado (o índice único do hash sozinho não a enxergaria).
+        const existente = await q1(env,
+          "SELECT id FROM usuarios WHERE cpf_hash=? OR email_hash=? OR email=? OR celular_hash=? OR celular=? LIMIT 1",
+          cpfHash, emailHash, email, celularHash, celular);
+        if (existente) throw new ErroApi(409, msgJaTemConta, "ja_tem_conta");
+        if ((regiao.uf || regiao.municipio) && !info.regiao)
+          throw new ErroApi(503, "A região ainda está sendo liberada aqui. Crie a conta sem região e informe depois.", "regiao_indisponivel");
+        const rc = info.regiao ? await gravarRegiao(env, regiao)
+          : { uf_cifrado: null, municipio_cifrado: null, uf_hash: null, municipio_hash: null };
+        const colunasRegiao = info.regiao ? ", uf_cifrado, municipio_cifrado, uf_hash, municipio_hash" : "";
+        const valoresRegiao = info.regiao ? ",?,?,?,?" : "";
+        const r = await run(env,
+          `INSERT INTO usuarios (cpf_hash, cpf_mascarado, email, celular, email_cifrado, celular_cifrado, email_hash, celular_hash${colunasRegiao}, criado_em) VALUES (?,?,?,?,?,?,?,?${valoresRegiao},?)`,
+          cpfHash, "***.***.***-" + cpf.slice(-2),
+          valorLegado(info, "email", emailHash), valorLegado(info, "celular", celularHash),
+          await cifrarContato(env, "email", email), await cifrarContato(env, "celular", celular),
+          emailHash, celularHash,
+          ...(info.regiao ? [rc.uf_cifrado, rc.municipio_cifrado, rc.uf_hash, rc.municipio_hash] : []),
+          iso(agora()));
+        id = r.meta.last_row_id;
+      } else { // banco ainda sem a migração: comportamento antigo
+        if (regiao.uf || regiao.municipio)
+          throw new ErroApi(503, "A região ainda está sendo liberada aqui. Crie a conta sem região e informe depois.", "regiao_indisponivel");
+        const r = await run(env,
+          "INSERT INTO usuarios (cpf_hash, cpf_mascarado, email, celular, criado_em) VALUES (?,?,?,?,?)",
+          cpfHash, "***.***.***-" + cpf.slice(-2), email, celular, iso(agora()));
+        id = r.meta.last_row_id;
+      }
     } catch (e) {
-      if (unico(e)) throw new ErroApi(409,
-        "Esses dados já têm conta aqui. Se a conta é sua, entre com o código pelo e-mail ou celular.", "ja_tem_conta");
+      if (e instanceof ErroApi) throw e;
+      if (unico(e)) throw new ErroApi(409, msgJaTemConta, "ja_tem_conta");
       throw e;
     }
     const usuario = await buscarUsuario(env, id);
@@ -261,16 +672,31 @@ async function api(req, env, url) {
     try { await criarCodigo(env, usuario, "verificar_celular", "celular", celular, false); } catch {}
     const resp = { mensagem: "Conta criada. Mandamos um código para seu e-mail. " +
         "Confirme seu e-mail com o código para poder votar. Seu celular fica cadastrado e não pode se repetir em outra conta.",
-      token, usuario: dadosUsuario(usuario) };
+      usuario: await dadosUsuario(env, usuario) };
     if (!emailEnviado) resp.aviso = "Não consegui mandar o código do e-mail agora. Peça de novo em instantes.";
-    return responder(201, resp);
+    return responder(201, resp, { "Set-Cookie": cookieSessao(token) });
   }
 
   const achar = async identificador => {
+    // Leitura dual: acha pelo hash (conta cifrada) ou pelo texto puro
+    // (conta antiga ainda não migrada); achando, migra na hora.
+    const info = await colunasUsuarios(env);
     const email = emailNorm(identificador);
-    if (email) return [await q1(env, "SELECT * FROM usuarios WHERE email=?", email), "email", email];
+    if (email) {
+      const u = info.novas
+        ? await q1(env, "SELECT * FROM usuarios WHERE email_hash=? OR email=?",
+            await hashSeguro(env, "email", email), email)
+        : await q1(env, "SELECT * FROM usuarios WHERE email=?", email);
+      return [u ? await prepararUsuario(env, u) : null, "email", email];
+    }
     const celular = celularNorm(identificador);
-    if (celular) return [await q1(env, "SELECT * FROM usuarios WHERE celular=?", celular), "celular", celular];
+    if (celular) {
+      const u = info.novas
+        ? await q1(env, "SELECT * FROM usuarios WHERE celular_hash=? OR celular=?",
+            await hashSeguro(env, "celular", celular), celular)
+        : await q1(env, "SELECT * FROM usuarios WHERE celular=?", celular);
+      return [u ? await prepararUsuario(env, u) : null, "celular", celular];
+    }
     return [null, null, null];
   };
 
@@ -285,18 +711,42 @@ async function api(req, env, url) {
     const [usuario] = await achar(dados.identificador || "");
     if (!usuario) throw new ErroApi(400, "Código ou dado não confere. Confira e tente de novo.", "login_invalido");
     await conferirCodigo(env, usuario, "login", dados.codigo || "");
-    return responder(200, { mensagem: "Você entrou.", token: await criarSessao(env, usuario.id),
-      usuario: dadosUsuario(usuario) });
+    return responder(200, { mensagem: "Você entrou.",
+      usuario: await dadosUsuario(env, usuario) },
+      { "Set-Cookie": cookieSessao(await criarSessao(env, usuario.id)) });
   }
   if (metodo === "POST" && caminho === "/api/logout") {
+    // Apaga a sessão do cookie e, se vier, a do header antigo também.
+    const tokens = new Set();
+    const doCookie = tokenDoPedido(req); if (doCookie) tokens.add(doCookie);
     const cab = req.headers.get("Authorization") || "";
-    if (cab.startsWith("Bearer "))
+    if (cab.startsWith("Bearer ")) tokens.add(cab.slice(7).trim());
+    for (const t of tokens)
       await run(env, "DELETE FROM sessoes WHERE token_hash=?",
-        await hashSeguro(env, "sessao", cab.slice(7).trim()));
-    return responder(200, { mensagem: "Você saiu." });
+        await hashSeguro(env, "sessao", t));
+    return responder(200, { mensagem: "Você saiu." }, { "Set-Cookie": cookieLimpar() });
   }
   if (metodo === "GET" && caminho === "/api/eu")
-    return responder(200, dadosUsuario(await usuarioDaSessao(env, req)));
+    return responder(200, await dadosUsuario(env, await usuarioDaSessao(env, req)));
+  if (metodo === "POST" && caminho === "/api/regiao") {
+    // Atualiza a região da conta logada. Campo ausente mantém o atual;
+    // campo vazio/null apaga. Guardado cifrado + hash de contagem.
+    const usuario = await usuarioDaSessao(env, req);
+    const dados = await corpoJson(req);
+    const info = await colunasUsuarios(env);
+    if (!info.regiao)
+      throw new ErroApi(503, "A região ainda está sendo liberada aqui. Tente de novo mais tarde.", "regiao_indisponivel");
+    const atual = await regiaoDe(env, usuario);
+    const regiao = validarRegiao(
+      "uf" in dados ? dados.uf : atual.uf,
+      "municipio" in dados ? dados.municipio : atual.municipio);
+    const rc = await gravarRegiao(env, regiao);
+    await run(env,
+      "UPDATE usuarios SET uf_cifrado=?, municipio_cifrado=?, uf_hash=?, municipio_hash=? WHERE id=?",
+      rc.uf_cifrado, rc.municipio_cifrado, rc.uf_hash, rc.municipio_hash, usuario.id);
+    return responder(200, { mensagem: regiao.uf ? "Região guardada." : "Região apagada.",
+      usuario: await dadosUsuario(env, await buscarUsuario(env, usuario.id)) });
+  }
 
   if (metodo === "POST" && caminho === "/api/verificar") {
     const usuario = await usuarioDaSessao(env, req);
@@ -307,15 +757,19 @@ async function api(req, env, url) {
     await run(env, `UPDATE usuarios SET ${dados.canal}_verificado_em=? WHERE id=?`, iso(agora()), usuario.id);
     const u = await buscarUsuario(env, usuario.id);
     const [pode] = situacaoVoto(u);
+    // Verificação também (re)emite a sessão em cookie HttpOnly: quem
+    // entrou pelo header antigo migra p/ cookie aqui, sem cair.
     return responder(200, { mensagem: pode ? "E-mail confirmado. Agora você pode votar."
-      : "Canal confirmado.", usuario: dadosUsuario(u) });
+      : "Canal confirmado.", usuario: await dadosUsuario(env, u) },
+      { "Set-Cookie": cookieSessao(await criarSessao(env, u.id)) });
   }
   if (metodo === "POST" && caminho === "/api/verificar/reenviar") {
     const usuario = await usuarioDaSessao(env, req);
     const dados = await corpoJson(req);
     if (!["email", "celular"].includes(dados.canal))
       throw new ErroApi(400, "Diga se o código é do e-mail ou do celular.", "canal_invalido");
-    const enviado = await criarCodigo(env, usuario, "verificar_" + dados.canal, dados.canal, usuario[dados.canal]);
+    const enviado = await criarCodigo(env, usuario, "verificar_" + dados.canal, dados.canal,
+      await contato(env, usuario, dados.canal));
     if (dados.canal === "celular" && !enviado)
       return responder(200, { mensagem: "Por enquanto a confirmação é só pelo e-mail. " +
         "Seu celular já está cadastrado e não precisa de código nesta etapa.", enviado: false });
@@ -323,7 +777,7 @@ async function api(req, env, url) {
   }
   if (metodo === "POST" && caminho === "/api/revalidar") {
     const usuario = await usuarioDaSessao(env, req);
-    await criarCodigo(env, usuario, "verificar_email", "email", usuario.email);
+    await criarCodigo(env, usuario, "verificar_email", "email", await contato(env, usuario, "email"));
     return responder(200, { mensagem: "Mandamos código novo para seu e-mail. Confirme para voltar a votar." });
   }
   if (metodo === "POST" && caminho === "/api/trocar") {
@@ -337,12 +791,27 @@ async function api(req, env, url) {
       novo = celularNorm(dados.novo_valor);
       if (!novo) throw new ErroApi(400, "Esse celular não parece certo. Use DDD + número com 9 na frente.", "celular_invalido");
     } else throw new ErroApi(400, "Diga se vai trocar o e-mail ou o celular.", "canal_invalido");
-    if (novo === usuario[dados.canal])
+    if (novo === await contato(env, usuario, dados.canal))
       throw new ErroApi(400, `Esse já é o seu ${dados.canal === "email" ? "e-mail" : "celular"} atual.`, "mesmo_valor");
+    const info = await colunasUsuarios(env);
     try {
-      await run(env, `UPDATE usuarios SET ${dados.canal}=?, ${dados.canal}_verificado_em=NULL WHERE id=?`,
-        novo, usuario.id);
+      if (info.novas) {
+        const hash = await hashSeguro(env, dados.canal, novo);
+        // Leitura dual: valor de conta antiga em texto puro também barra.
+        const outro = await q1(env,
+          `SELECT id FROM usuarios WHERE id<>? AND (${dados.canal}_hash=? OR ${dados.canal}=?) LIMIT 1`,
+          usuario.id, hash, novo);
+        if (outro) throw new ErroApi(409, "Esses dados já têm conta aqui.", "ja_tem_conta");
+        await run(env,
+          `UPDATE usuarios SET ${dados.canal}=?, ${dados.canal}_cifrado=?, ${dados.canal}_hash=?, ${dados.canal}_verificado_em=NULL WHERE id=?`,
+          valorLegado(info, dados.canal, hash),
+          await cifrarContato(env, dados.canal, novo), hash, usuario.id);
+      } else { // banco ainda sem a migração: comportamento antigo
+        await run(env, `UPDATE usuarios SET ${dados.canal}=?, ${dados.canal}_verificado_em=NULL WHERE id=?`,
+          novo, usuario.id);
+      }
     } catch (e) {
+      if (e instanceof ErroApi) throw e;
       if (unico(e)) throw new ErroApi(409, "Esses dados já têm conta aqui.", "ja_tem_conta");
       throw e;
     }
@@ -352,7 +821,7 @@ async function api(req, env, url) {
     const resp = { mensagem: dados.canal === "email"
       ? "Trocado. Mandamos um código para o novo e-mail. Você volta a votar depois de confirmar."
       : "Celular trocado e cadastrado. Por enquanto a confirmação para votar é só pelo e-mail.",
-      usuario: dadosUsuario(u) };
+      usuario: await dadosUsuario(env, u) };
     if (!enviado) resp.aviso = "Não consegui mandar o código agora. Peça de novo em instantes.";
     return responder(200, resp);
   }
@@ -402,14 +871,134 @@ async function api(req, env, url) {
   // Ponte temporária até o chip/WhatsApp oficial do projeto existir
   // (fluxo invertido). Sem ADMIN_SECRET configurado, fica desligada.
   if (metodo === "POST" && caminho === "/api/admin/confirmar-celular") {
-    if (!env.ADMIN_SECRET || !igualSeguro(req.headers.get("x-admin-secret") || "", env.ADMIN_SECRET))
+    if (!await segredoConfere(req.headers.get("x-admin-secret") || "", env.ADMIN_SECRET))
       throw new ErroApi(403, "Não autorizado.", "nao_autorizado");
     const dados = await corpoJson(req);
     const [usuario] = await achar(dados.identificador || "");
     if (!usuario) throw new ErroApi(404, "Conta não achada.", "nao_achado");
     await run(env, "UPDATE usuarios SET celular_verificado_em=? WHERE id=?", iso(agora()), usuario.id);
     return responder(200, { mensagem: "Celular confirmado manualmente.",
-      usuario: dadosUsuario(await buscarUsuario(env, usuario.id)) });
+      usuario: await dadosUsuario(env, await buscarUsuario(env, usuario.id), false) });
+  }
+
+  // Importação do Observatório pelo robô (só ADMIN_SECRET). Cada item
+  // exige fonte + data da fonte: sem origem oficial declarada, não
+  // entra. Upsert por chave_externa (id do contrato na fonte).
+  if (metodo === "POST" && caminho === "/api/admin/observatorio") {
+    if (!await segredoConfere(req.headers.get("x-admin-secret") || "", env.ADMIN_SECRET))
+      throw new ErroApi(403, "Não autorizado.", "nao_autorizado");
+    const dados = await corpoJson(req, 1000000);
+    const itens = dados.contratos;
+    if (!Array.isArray(itens) || !itens.length || itens.length > 500)
+      throw new ErroApi(400, "Mande de 1 a 500 contratos por vez, em {contratos:[...]}.", "lote_invalido");
+    const limpos = itens.map((c, i) => {
+      const regiao = validarRegiao(c && c.uf, c && c.municipio);
+      const valor = Number(c && c.valor);
+      const objeto = String((c && c.objeto) || "").trim().slice(0, 500);
+      const fonte = String((c && c.fonte) || "").trim().slice(0, 200);
+      const dataFonte = String((c && c.data_fonte) || "").trim().slice(0, 30);
+      if (!regiao.uf || !regiao.municipio || !objeto || !fonte || !dataFonte ||
+          !Number.isFinite(valor) || valor < 0)
+        throw new ErroApi(400, `Contrato ${i + 1} incompleto: precisa uf, municipio, objeto, valor, fonte e data_fonte.`, "contrato_invalido");
+      const fonteUrl = c.fonte_url ? String(c.fonte_url).trim().slice(0, 500) : null;
+      if (fonteUrl && !/^https:\/\//.test(fonteUrl))
+        throw new ErroApi(400, `Contrato ${i + 1}: fonte_url precisa ser https.`, "contrato_invalido");
+      return { chave_externa: c.chave_externa ? String(c.chave_externa).trim().slice(0, 200) : null,
+        municipio: regiao.municipio, uf: regiao.uf,
+        orgao: c.orgao ? String(c.orgao).trim().slice(0, 200) : null,
+        fornecedor: c.fornecedor ? String(c.fornecedor).trim().slice(0, 200) : null,
+        objeto, valor,
+        data_contrato: c.data_contrato ? String(c.data_contrato).trim().slice(0, 30) : null,
+        fonte, fonte_url: fonteUrl, data_fonte: dataFonte };
+    });
+    let inseridos = 0, atualizados = 0;
+    for (const c of limpos) {
+      const existente = c.chave_externa
+        ? await q1(env, "SELECT id FROM observatorio_contratos WHERE chave_externa=?", c.chave_externa)
+        : null;
+      if (existente) {
+        await run(env,
+          "UPDATE observatorio_contratos SET municipio=?, uf=?, orgao=?, fornecedor=?, objeto=?, valor=?, data_contrato=?, fonte=?, fonte_url=?, data_fonte=?, atualizado_em=? WHERE id=?",
+          c.municipio, c.uf, c.orgao, c.fornecedor, c.objeto, c.valor, c.data_contrato,
+          c.fonte, c.fonte_url, c.data_fonte, iso(agora()), existente.id);
+        atualizados++;
+      } else {
+        await run(env,
+          "INSERT INTO observatorio_contratos (chave_externa, municipio, uf, orgao, fornecedor, objeto, valor, data_contrato, fonte, fonte_url, data_fonte, criado_em, atualizado_em) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+          c.chave_externa, c.municipio, c.uf, c.orgao, c.fornecedor, c.objeto, c.valor,
+          c.data_contrato, c.fonte, c.fonte_url, c.data_fonte, iso(agora()), iso(agora()));
+        inseridos++;
+      }
+    }
+    return responder(200, { mensagem: "Observatório atualizado.", inseridos, atualizados });
+  }
+
+  // Importação de pautas pelo robô (só ADMIN_SECRET), a partir de
+  // proposições oficiais. Upsert por esfera + id_oficial: pauta que já
+  // existe é atualizada no lugar — votos e participações nunca são
+  // apagados nem mexidos aqui. Sem fonte/data, não entra.
+  if (metodo === "POST" && caminho === "/api/admin/pautas") {
+    if (!await segredoConfere(req.headers.get("x-admin-secret") || "", env.ADMIN_SECRET))
+      throw new ErroApi(403, "Não autorizado.", "nao_autorizado");
+    if (!await colunasPautas(env))
+      throw new ErroApi(503, "Banco ainda sem a migração de pautas. Rode migracao-pautas.sql antes de importar.", "migracao_pendente");
+    const dados = await corpoJson(req, 1000000);
+    const itens = dados.pautas;
+    if (!Array.isArray(itens) || !itens.length || itens.length > 500)
+      throw new ErroApi(400, "Mande de 1 a 500 pautas por vez, em {pautas:[...]}.", "lote_invalido");
+    const SITUACOES = new Set(["aberta", "encerrada", "adiada", "aprovada", "rejeitada", "arquivada"]);
+    const limpas = itens.map((p, i) => {
+      const esfera = normalizarEsfera(p && p.esfera);
+      const idOficial = p && p.id_oficial != null ? String(p.id_oficial).trim().slice(0, 100) : "";
+      const titulo = String((p && p.titulo) || "").trim().slice(0, 300);
+      const fonte = String((p && p.fonte) || "").trim().slice(0, 300);
+      const dataFonte = String((p && p.data_fonte) || "").trim().slice(0, 30);
+      if (!esfera || !idOficial || !titulo || !fonte || !dataFonte)
+        throw new ErroApi(400, `Pauta ${i + 1} incompleta: precisa id_oficial, esfera, titulo, fonte e data_fonte.`, "pauta_invalida");
+      const regiao = validarRegiao(p.uf, p.municipio);
+      if (esfera === "estadual" && !regiao.uf)
+        throw new ErroApi(400, `Pauta ${i + 1}: pauta estadual precisa de uf.`, "pauta_invalida");
+      if (esfera === "municipal" && (!regiao.uf || !regiao.municipio))
+        throw new ErroApi(400, `Pauta ${i + 1}: pauta municipal precisa de uf e municipio.`, "pauta_invalida");
+      const situacao = p.situacao ? String(p.situacao).trim().toLowerCase() : "aberta";
+      if (!SITUACOES.has(situacao))
+        throw new ErroApi(400, `Pauta ${i + 1}: situacao não confere.`, "pauta_invalida");
+      const fonteUrl = p.fonte_url ? String(p.fonte_url).trim().slice(0, 500) : null;
+      if (fonteUrl && !/^https:\/\//.test(fonteUrl))
+        throw new ErroApi(400, `Pauta ${i + 1}: fonte_url precisa ser https.`, "pauta_invalida");
+      const dataPrevista = p.data_prevista ? String(p.data_prevista).trim().slice(0, 30) : null;
+      if (dataPrevista && Number.isNaN(Date.parse(dataPrevista)))
+        throw new ErroApi(400, `Pauta ${i + 1}: data_prevista não é uma data.`, "pauta_invalida");
+      return { esfera, id_oficial: idOficial, titulo,
+        texto: String(p.texto || "").trim().slice(0, 4000), fonte, data_fonte: dataFonte,
+        prazo: String(p.prazo || "").trim().slice(0, 200),
+        uf: esfera === "federal" ? null : regiao.uf,
+        municipio: esfera === "municipal" ? regiao.municipio : null,
+        tema: p.tema ? String(p.tema).trim().slice(0, 120) : null,
+        fonte_url: fonteUrl, data_prevista: dataPrevista, situacao,
+        ativa: p.ativa != null ? (p.ativa ? 1 : 0) : (situacao === "aberta" ? 1 : 0) };
+    });
+    let inseridas = 0, atualizadas = 0;
+    for (const p of limpas) {
+      const existente = await q1(env,
+        "SELECT id FROM pautas WHERE esfera=? AND id_oficial=?", p.esfera, p.id_oficial);
+      if (existente) {
+        await run(env,
+          "UPDATE pautas SET titulo=?, texto=?, fonte=?, data_fonte=?, prazo=?, uf=?, municipio=?, tema=?, fonte_url=?, data_prevista=?, situacao=?, ativa=? WHERE id=?",
+          p.titulo, p.texto, p.fonte, p.data_fonte, p.prazo, p.uf, p.municipio, p.tema,
+          p.fonte_url, p.data_prevista, p.situacao, p.ativa, existente.id);
+        atualizadas++;
+      } else {
+        const id = (p.esfera + "-" + p.id_oficial).replace(/[^A-Za-z0-9_-]+/g, "-").slice(0, 120);
+        await run(env,
+          "INSERT INTO pautas (id, esfera, titulo, texto, fonte, data_fonte, prazo, ativa, criado_em, uf, municipio, tema, fonte_url, data_prevista, situacao, id_oficial) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+          id, p.esfera, p.titulo, p.texto, p.fonte, p.data_fonte, p.prazo, p.ativa,
+          iso(agora()), p.uf, p.municipio, p.tema, p.fonte_url, p.data_prevista,
+          p.situacao, p.id_oficial);
+        inseridas++;
+      }
+    }
+    return responder(200, { mensagem: "Pautas importadas.", inseridas, atualizadas });
   }
 
   throw new ErroApi(404, "Não achei isso aqui.", "nao_achado");
@@ -419,8 +1008,20 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (!url.pathname.startsWith("/api/")) {
-      if (env.ASSETS) return env.ASSETS.fetch(req);
-      return new Response("Exército do Povo", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      if (env.ASSETS) {
+        const resp = await env.ASSETS.fetch(req);
+        // Página HTML sai com CSP + cabeçalhos de segurança; arquivo
+        // estático comum (js/css/imagem) passa como veio.
+        if ((resp.headers.get("Content-Type") || "").includes("text/html")) {
+          const comCabecalhos = new Response(resp.body, resp);
+          for (const [nome, valor] of Object.entries(CABECALHOS_SEGURANCA))
+            comCabecalhos.headers.set(nome, valor);
+          return comCabecalhos;
+        }
+        return resp;
+      }
+      return new Response("Exército do Povo", { headers: {
+        "Content-Type": "text/plain; charset=utf-8", ...CABECALHOS_SEGURANCA } });
     }
     const ip = req.headers.get("cf-connecting-ip") || "local";
     if (!permitir(ip))
