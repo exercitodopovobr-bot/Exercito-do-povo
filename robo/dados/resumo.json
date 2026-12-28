@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-27T06:29:35-03:00",
+  "geradoEm": "2026-12-28T06:51:49-03:00",
   "regra": "Só dado oficial com fonte e data. Sinal para olhar, nunca acusação. Seção vazia = ainda não coletado, não é zero.",
   "fontes": {
     "camara": {
@@ -7,7 +7,7 @@
       "fonteOficial": "Dados Abertos da Câmara — https://dadosabertos.camara.leg.br/api/v2",
       "registrosNaBase": 663,
       "ultimaColeta": {
-        "terminadoEm": "2026-12-27T06:29:14-03:00",
+        "terminadoEm": "2026-12-28T06:51:24-03:00",
         "status": "ok",
         "qtdRegistros": 663,
         "erro": "",
@@ -19,7 +19,7 @@
       "fonteOficial": "Dados Abertos do Senado — https://legis.senado.leg.br/dadosabertos",
       "registrosNaBase": 1107,
       "ultimaColeta": {
-        "terminadoEm": "2026-12-27T06:29:25-03:00",
+        "terminadoEm": "2026-12-28T06:51:35-03:00",
         "status": "ok",
         "qtdRegistros": 1107,
         "erro": "",
@@ -33,7 +33,7 @@
       "fonteOficial": "API do Portal da Transparência — https://api.portaldatransparencia.gov.br",
       "registrosNaBase": 0,
       "ultimaColeta": {
-        "terminadoEm": "2026-12-27T06:29:26-03:00",
+        "terminadoEm": "2026-12-28T06:51:36-03:00",
         "status": "erro",
         "qtdRegistros": 0,
         "erro": "nenhum dado do Portal da Transparência foi coletado. emendas página 1: HTTP 401  — {\"Erro na API\":\"Chave de API inválida!\"}",
@@ -43,11 +43,11 @@
     "pncp": {
       "titulo": "PNCP (licitações e contratos)",
       "fonteOficial": "PNCP — https://pncp.gov.br/api/consulta",
-      "registrosNaBase": 220,
+      "registrosNaBase": 299,
       "ultimaColeta": {
-        "terminadoEm": "2026-12-27T06:29:30-03:00",
+        "terminadoEm": "2026-12-28T06:51:41-03:00",
         "status": "ok",
-        "qtdRegistros": 110,
+        "qtdRegistros": 79,
         "erro": "",
         "avisos": []
       }
@@ -57,7 +57,7 @@
       "fonteOficial": "Demonstrativo de Gastos Tributários (DGT) — gov.br/receitafederal",
       "registrosNaBase": 1,
       "ultimaColeta": {
-        "terminadoEm": "2026-12-27T06:29:34-03:00",
+        "terminadoEm": "2026-12-28T06:51:48-03:00",
         "status": "ok",
         "qtdRegistros": 1,
         "erro": "",
@@ -69,7 +69,7 @@
       "fonteOficial": "Dados Abertos do TSE — https://dadosabertos.tse.jus.br",
       "registrosNaBase": 20989,
       "ultimaColeta": {
-        "terminadoEm": "2026-12-27T06:29:35-03:00",
+        "terminadoEm": "2026-12-28T06:51:49-03:00",
         "status": "ok",
         "qtdRegistros": 21017,
         "erro": "",
@@ -95,8 +95,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668572"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -109,8 +109,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668571"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -123,8 +123,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668570"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -137,8 +137,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668569"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -151,8 +151,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668568"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -165,8 +165,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668567"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -179,8 +179,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668566"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -193,8 +193,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668565"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -207,8 +207,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668564"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -221,8 +221,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668563"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -235,8 +235,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668562"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -249,8 +249,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668561"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -263,8 +263,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668560"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -277,8 +277,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668559"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -291,8 +291,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668558"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -305,8 +305,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668557"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -319,8 +319,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668556"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -333,8 +333,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668555"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -347,8 +347,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668554"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -361,8 +361,8 @@
             "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668553"
           },
           "fonte": "camara",
-          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-28&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         }
       ]
     },
@@ -398,7 +398,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -429,7 +429,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -460,7 +460,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -489,7 +489,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -518,7 +518,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -549,7 +549,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -578,7 +578,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -607,7 +607,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -636,7 +636,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -665,7 +665,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -694,7 +694,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -723,7 +723,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -752,7 +752,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -781,7 +781,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -810,7 +810,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -839,7 +839,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -868,7 +868,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -897,7 +897,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -926,7 +926,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -955,7 +955,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         }
       ]
     }
@@ -977,7 +977,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -992,7 +992,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -1007,7 +1007,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -1022,7 +1022,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -1037,7 +1037,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -1052,7 +1052,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -1067,7 +1067,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -1082,7 +1082,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -1097,7 +1097,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -1112,7 +1112,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -1127,7 +1127,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -1142,7 +1142,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -1157,7 +1157,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -1172,7 +1172,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -1188,7 +1188,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -1204,7 +1204,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -1220,7 +1220,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -1236,7 +1236,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -1251,7 +1251,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         },
         {
           "dados": {
@@ -1266,7 +1266,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-27T06:29:14-03:00"
+          "coletadoEm": "2026-12-28T06:51:23-03:00"
         }
       ]
     },
@@ -2241,8 +2241,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -3215,8 +3215,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -4173,8 +4173,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -5134,8 +5134,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -6088,8 +6088,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -7043,8 +7043,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -7999,8 +7999,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -8953,8 +8953,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -9906,8 +9906,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -10859,8 +10859,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -11815,8 +11815,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -12774,8 +12774,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -13738,8 +13738,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -14705,8 +14705,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -15660,8 +15660,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -16607,8 +16607,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -17556,8 +17556,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -18506,8 +18506,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -19457,8 +19457,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         },
         {
           "dados": {
@@ -20406,8 +20406,8 @@
             }
           },
           "fonte": "senado",
-          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261028/20261227",
-          "coletadoEm": "2026-12-27T06:29:25-03:00"
+          "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
+          "coletadoEm": "2026-12-28T06:51:35-03:00"
         }
       ]
     }
@@ -20423,393 +20423,573 @@
     "aviso": "sem emendas coletadas — a fonte exige a chave gratuita do Portal da Transparência (ver README)"
   },
   "licitacoesPncp": {
-    "totalNaBase": 200,
+    "totalNaBase": 269,
     "itens": [
       {
         "dados": {
-          "numeroControlePNCP": "95595120000195-1-000101/2026",
-          "objetoCompra": "contratação a aquisição de 01 (uma) VAN/minibus com capacidade para 10 (dez) passageiros e 01 (um) motorista, totalizando 11 (onze) lugares, e 01 (uma) ambulância de suporte básico – Tipo B, ambas novas, zero quilômetro, destinadas ao atendimento das necessidades da Secretaria Municipal de Saúde de Diamante do Sul/PR.",
-          "valorTotalEstimado": 619720.0,
+          "numeroControlePNCP": "95591764000105-1-000003/2027",
+          "objetoCompra": "Registro de preços para aquisição de materiais de eletrônicos para o CTISM da Universidade Federal de Santa Maria – UFSM.",
+          "valorTotalEstimado": 184004.15,
           "modalidadeNome": "Pregão - Eletrônico",
           "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T00:00:06",
-          "dataAberturaProposta": "2026-12-01T16:00:01",
-          "orgao": "MUNICIPIO DE DIAMANTE DO SUL",
-          "orgaoCnpj": "95595120000195",
-          "municipio": "Diamante do Sul",
-          "uf": "PR",
-          "linkSistemaOrigem": null
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "95595120000195-1-000100/2026",
-          "objetoCompra": "Registro de Preços para futura e eventual aquisição de cestas natalinas destinadas aos alunos da Rede Municipal de Ensino e aos servidores públicos municipais de Diamante do Sul/PR.",
-          "valorTotalEstimado": 183267.2,
-          "modalidadeNome": "Pregão - Eletrônico",
-          "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T00:00:04",
-          "dataAberturaProposta": "2026-10-22T08:00:01",
-          "orgao": "MUNICIPIO DE DIAMANTE DO SUL",
-          "orgaoCnpj": "95595120000195",
-          "municipio": "Diamante do Sul",
-          "uf": "PR",
-          "linkSistemaOrigem": null
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "94444122000110-1-000144/2026",
-          "objetoCompra": "[Portal de Compras Públicas] - CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS DE MANUTENÇÃO CORRETIVA E ASSISTÊNCIA TÉCNICA EM APARELHOS DE AR-CONDICIONADO, COM FORNECIMENTO DE MATERIAIS, CONFORME DEMANDA, PARA ATENDIMENTO ÀS NECESSIDADES DO CENTRO ADMINISTRATIVO, SECRETARIAS MUNICIPAIS E ESCOLAS DO MUNICÍPIO DE QUEVEDOS/RS.",
-          "valorTotalEstimado": 94879.79,
-          "modalidadeNome": "Pregão - Eletrônico",
-          "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T08:47:29",
-          "dataAberturaProposta": "2026-12-24T10:00:00",
-          "orgao": "MUNICIPIO DE QUEVEDOS",
-          "orgaoCnpj": "94444122000110",
-          "municipio": "Quevedos",
+          "dataPublicacaoPncp": "2026-12-28T04:00:01",
+          "dataAberturaProposta": "2026-12-28T08:00:00",
+          "orgao": "UNIVERSIDADE FEDERAL DE SANTA MARIA",
+          "orgaoCnpj": "95591764000105",
+          "municipio": "Santa Maria",
           "uf": "RS",
-          "linkSistemaOrigem": "https://www.portaldecompraspublicas.com.br/processos/RS/Prefeitura-Municipal-de-Quevedos-5081/RPE-58-2026-2026-533806"
+          "linkSistemaOrigem": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=15316405002022027"
         },
         "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
       },
       {
         "dados": {
-          "numeroControlePNCP": "93802833000157-1-000126/2026",
-          "objetoCompra": "Contratação de serviço de engenharia para reforma e manutenção no prédio das Promotorias de Justiça de Três Passos, com área total de 254,61m², situado na Rua General Osório, nº 153, em Três Passos, RS.",
-          "valorTotalEstimado": 364483.53,
+          "numeroControlePNCP": "89522437000107-1-000129/2026",
+          "objetoCompra": "Aquisição de persianas horizontais em alumínio e de cortinas tipo rolô blackout sem bandô, confeccionadas sob medida, com acionamento manual por corrente e tensionador de segurança, com o respectivo serviço de instalação, para ambientes do Palácio Aloísio Filho, sede da Câmara Municipal de Porto Alegre, em 2 (dois) lotes, conforme especificações do Termo de Referência – Anexo 1.",
+          "valorTotalEstimado": 149172.18,
           "modalidadeNome": "Pregão - Eletrônico",
           "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T03:00:08",
-          "dataAberturaProposta": "2026-11-25T08:30:00",
-          "orgao": "RIO GRANDE DO SUL PROCURADORIA GERAL DE JUSTICA",
-          "orgaoCnpj": "93802833000157",
+          "dataPublicacaoPncp": "2026-12-28T00:50:32",
+          "dataAberturaProposta": "2026-12-28T09:00:00",
+          "orgao": "CAMARA MUNICIPAL DE PORTO ALEGRE",
+          "orgaoCnpj": "89522437000107",
           "municipio": "Porto Alegre",
           "uf": "RS",
-          "linkSistemaOrigem": null
+          "linkSistemaOrigem": "https://pregaobanrisul.com.br/editais/0044_2026/360996"
         },
         "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
       },
       {
         "dados": {
-          "numeroControlePNCP": "92465210000173-1-000231/2026",
-          "objetoCompra": "Aquisição de materiais para materiais para manutenção da secretaria e revitalização de passeios públicos e meio fio. O processo Licitatório é exclusivo às Empresas beneficiárias da LC Nº 123/2006.",
-          "valorTotalEstimado": 0.0,
+          "numeroControlePNCP": "88496468000160-1-000224/2026",
+          "objetoCompra": "AQUISIÇÃO DE MATERIAL DE CONSTRUÇÃO",
+          "valorTotalEstimado": 7641976.0,
           "modalidadeNome": "Pregão - Eletrônico",
           "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T08:26:16",
+          "dataPublicacaoPncp": "2026-12-28T00:10:35",
           "dataAberturaProposta": "2026-12-28T08:00:00",
-          "orgao": "MUNICIPIO DE DOUTOR MAURICIO CARDOSO",
-          "orgaoCnpj": "92465210000173",
-          "municipio": "Doutor Maurício Cardoso",
+          "orgao": "MUNICIPIO DE SANTA BARBARA DO SUL",
+          "orgaoCnpj": "88496468000160",
+          "municipio": "Santa Bárbara do Sul",
+          "uf": "RS",
+          "linkSistemaOrigem": "https://pregaobanrisul.com.br/editais/0064_2026/360992"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "88073291000199-1-000401/2026",
+          "objetoCompra": "Registro de preços para futura aquisição de recompositor de pista (massa asfáltica), tipo CAUQ, destinado à manutenção de pavimentos mediante aplicação a frio.",
+          "valorTotalEstimado": 378000.0,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-26T13:51:13",
+          "dataAberturaProposta": "2027-01-05T09:30:00",
+          "orgao": "MUNICIPIO DE BAGE",
+          "orgaoCnpj": "88073291000199",
+          "municipio": "Bagé",
+          "uf": "RS",
+          "linkSistemaOrigem": null
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "87612990000105-1-000009/2026",
+          "objetoCompra": "Constitui objeto da presente licitação de Registro de Preços, à participação EXCLUSIVA de Micro Empresa (ME) ou Empresa de Pequeno Porte (EPP), para eventuais e futuras aquisições de de brinquedos e playgrounds, cujas descrições qualitativas, quantitativas e condições de entrega estão detalhadas neste Edital.",
+          "valorTotalEstimado": 101151.08,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-27T03:06:08",
+          "dataAberturaProposta": "2026-09-29T09:00:00",
+          "orgao": "MUNICIPIO DE CERRO LARGO",
+          "orgaoCnpj": "87612990000105",
+          "municipio": "Cerro Largo",
           "uf": "RS",
           "linkSistemaOrigem": ""
         },
         "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
       },
       {
         "dados": {
-          "numeroControlePNCP": "92465210000173-1-000230/2026",
-          "objetoCompra": "Aquisição de gêneros alimentícios para alimentação escolar dos alunos da EMEF Professor Otalísio Hartemink e para oficinas do CRAS. O processo licitatório é exclusivo às empresas beneficiárias da LC Nº 123/2006. ",
+          "numeroControlePNCP": "87455531000157-1-000484/2026",
+          "objetoCompra": "[Portal de Compras Públicas] - AQUISIÇÃO DE QUADROS BRANCOS, APAGADORES, APONTADORES E PRANCHETAS - SME E OUTROS",
+          "valorTotalEstimado": 150794.11,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-27T22:34:11",
+          "dataAberturaProposta": "2026-12-29T08:00:00",
+          "orgao": "MUNICIPIO DE PELOTAS",
+          "orgaoCnpj": "87455531000157",
+          "municipio": "Pelotas",
+          "uf": "RS",
+          "linkSistemaOrigem": "https://www.portaldecompraspublicas.com.br/processos/RS/Prefeitura-Municipal-de-Pelotas-54/RPE-174-2026-2026-533862"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "83899526000182-1-000003/2027",
+          "objetoCompra": "Registro de preços para a eventual aquisição de material de proteção e segurança – proteção individual (EPI) e uniformes – para atender à Universidade Federal de Santa Catarina (UFSC)",
+          "valorTotalEstimado": 314345.71,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-28T04:00:02",
+          "dataAberturaProposta": "2026-12-28T08:00:00",
+          "orgao": "UNIVERSIDADE FEDERAL DE SANTA CATARINA",
+          "orgaoCnpj": "83899526000182",
+          "municipio": "Florianópolis",
+          "uf": "SC",
+          "linkSistemaOrigem": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=15316305000802027"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "75095679000149-1-000722/2026",
+          "objetoCompra": "Aquisição de materiais de consumo hospitalar (parte 1) para atender às necessidades de diversas Unidades da Universidade Federal do Paraná.\n ",
+          "valorTotalEstimado": 1698873.5,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-28T04:00:01",
+          "dataAberturaProposta": "2026-12-28T08:00:00",
+          "orgao": "UNIVERSIDADE FEDERAL DO PARANA",
+          "orgaoCnpj": "75095679000149",
+          "municipio": "Curitiba",
+          "uf": "PR",
+          "linkSistemaOrigem": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=15307905000102026"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "57602096000185-1-000035/2026",
+          "objetoCompra": "Aquisição de equipamentos de infraestrutura de rede local e segurança de dados, compreendendo pontos de acesso sem fio (Access Points), switch de acesso gerenciável e solução de firewall de próxima geração (NGFW), incluindo o fornecimento de licenças, subscrições de segurança e serviços de implantação, instalação e configuração, para atender às necessidades do Instituto de Previdência de Santo André.",
+          "valorTotalEstimado": 85010.67,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-28T00:02:37",
+          "dataAberturaProposta": "2026-11-12T08:30:00",
+          "orgao": "INSTITUTO DE PREVIDENCIA DE SANTO ANDRE",
+          "orgaoCnpj": "57602096000185",
+          "municipio": "Santo André",
+          "uf": "SP",
+          "linkSistemaOrigem": null
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "41522145000130-1-000017/2026",
+          "objetoCompra": "O objeto da presente licitação é a escolha da proposta mais vantajosa para celebrar Ata de Registro de Preços para futura e eventual corretiva das instalações elétricas dos prédios públicos e da iluminação pública visando atender às necessidades do município de São Braz do Piauí – PI, conforme condições, quantidades e exigências estabelecidas neste Edital e seus anexos.",
+          "valorTotalEstimado": 188973.2,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-27T16:17:19",
+          "dataAberturaProposta": "2026-12-28T00:00:00",
+          "orgao": "MUNICIPIO DE SAO BRAZ DO PIAUI",
+          "orgaoCnpj": "41522145000130",
+          "municipio": "São Braz do Piauí",
+          "uf": "PI",
+          "linkSistemaOrigem": "https://bnccompras.com/Process/ProcessView?param1=[gkz]eBJJ1G_BgWe/y3X75qax8p0BNip0nU6_FaFA0xfdHbfxmxiHVO3D5WAjlyGqGRD9HLxrp2o7b79urEB87RwtHTdPDyKb_DlDsqhG_Si8PEU="
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "40893646000160-1-000057/2026",
+          "objetoCompra": "Contratação de empresa especializada na prestação de serviços de locação de veículos com motorista, com manutenção preventiva e corretiva por conta da contratada, destinados ao atendimento das necessidades das Secretarias Municipais de Infraestrutura e de Administração do Município de Vertente do Lério/PE.",
+          "valorTotalEstimado": 777939.84,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-26T17:28:08",
+          "dataAberturaProposta": "2026-12-23T08:00:00",
+          "orgao": "MUNICIPIO DE VERTENTE DO LERIO",
+          "orgaoCnpj": "40893646000160",
+          "municipio": "Vertente do Lério",
+          "uf": "PE",
+          "linkSistemaOrigem": "https://bnccompras.com/Process/ProcessView?param1=[gkz]mtocdj7wd/00cyUxYu/gjYY5cGVfcEc47ubLLG6wzRVljHQeZcdhreA/BrBRbTPk57rzNsb7bYpgAXCmXj2nhj2rfUh2nvObe8_xb_mz2ws="
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "40176679000199-1-000166/2026",
+          "objetoCompra": "Materiais de pedreiro para auxiliar a execução dos serviços de manutenção predial visando a conservação das unidades administrativas da FBN.",
+          "valorTotalEstimado": 32095.69,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-28T04:00:01",
+          "dataAberturaProposta": "2026-12-28T08:00:00",
+          "orgao": "FUNDACAO BIBLIOTECA NACIONAL",
+          "orgaoCnpj": "40176679000199",
+          "municipio": "Rio de Janeiro",
+          "uf": "RJ",
+          "linkSistemaOrigem": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=34404205001992026"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "33787094000140-1-000779/2026",
+          "objetoCompra": "Contratação de serviço continuado de limpeza, conservação e higienização predial, com fornecimento de mão1.1.\nde obra, materiais, utensílios e equipamentos, com dedicação exclusiva de mão de obra (DEMO – equipe mínima\nde 7 serventes), dimensionado por área física em metros quadrados (m²), para atender às necessidades da\nSuperintendência Estadual do IBGE no Ceará, conforme condições, quantidades, exigências e estimativas\nestabelecidas neste Edital e em seus anexos:",
+          "valorTotalEstimado": 54155.86,
+          "modalidadeNome": "Pregão - Eletrônico",
+          "situacaoCompraNome": "Divulgada no PNCP",
+          "dataPublicacaoPncp": "2026-12-28T04:00:01",
+          "dataAberturaProposta": "2026-12-28T08:00:00",
+          "orgao": "FUNDACAO INSTIT BRAS DE GEOGRAFIA E ESTATISTICA IBGE",
+          "orgaoCnpj": "33787094000140",
+          "municipio": "Fortaleza",
+          "uf": "CE",
+          "linkSistemaOrigem": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=11461005000902026"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "33781055000135-1-002247/2026",
+          "objetoCompra": "Aquisição de mobiliário hospitalar para o IFF",
           "valorTotalEstimado": 0.0,
           "modalidadeNome": "Pregão - Eletrônico",
           "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T08:25:21",
+          "dataPublicacaoPncp": "2026-12-28T04:00:04",
           "dataAberturaProposta": "2026-12-28T08:00:00",
-          "orgao": "MUNICIPIO DE DOUTOR MAURICIO CARDOSO",
-          "orgaoCnpj": "92465210000173",
-          "municipio": "Doutor Maurício Cardoso",
-          "uf": "RS",
-          "linkSistemaOrigem": ""
+          "orgao": "FUNDACAO OSWALDO CRUZ",
+          "orgaoCnpj": "33781055000135",
+          "municipio": "Rio de Janeiro",
+          "uf": "RJ",
+          "linkSistemaOrigem": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=25444705002522026"
         },
         "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
       },
       {
         "dados": {
-          "numeroControlePNCP": "92465210000173-1-000229/2026",
-          "objetoCompra": "Aquisição de medicamentos (diabéticos, hipertensos, saúde mental, farmácia, pacientes autorizados), materiais para UBS, odontológicos e fraldas. O processo licitatório é exclusivo às empresas beneficiárias da LC Nº 123/2006.",
-          "valorTotalEstimado": 0.0,
+          "numeroControlePNCP": "32243347000151-1-000005/2027",
+          "objetoCompra": "Aquisição, através de Sistema de Registro de Preços, de cartuchos de toner originais destinados às impressoras HP LaserJet Pro 4303fdw e de cartuchos de toner originais ou compatíveis destinados às impressoras HP LaserJet Pro 408dn, conforme especificações estipuladas no Termo de Referência - Anexo I deste Edital.",
+          "valorTotalEstimado": 113154.72,
           "modalidadeNome": "Pregão - Eletrônico",
           "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T08:17:05",
+          "dataPublicacaoPncp": "2026-12-28T04:00:01",
           "dataAberturaProposta": "2026-12-28T08:00:00",
-          "orgao": "MUNICIPIO DE DOUTOR MAURICIO CARDOSO",
-          "orgaoCnpj": "92465210000173",
-          "municipio": "Doutor Maurício Cardoso",
-          "uf": "RS",
-          "linkSistemaOrigem": ""
+          "orgao": "TRIBUNAL REGIONAL FEDERAL DA 2 REGIAO",
+          "orgaoCnpj": "32243347000151",
+          "municipio": "Rio de Janeiro",
+          "uf": "RJ",
+          "linkSistemaOrigem": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=09002805000072027"
         },
         "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
       },
       {
         "dados": {
-          "numeroControlePNCP": "91984492000152-1-000248/2025",
-          "objetoCompra": "MANUTENÇÃO E REPARO DE VEÍCULOS",
-          "valorTotalEstimado": 893340.0,
+          "numeroControlePNCP": "29979036000140-1-000209/2026",
+          "objetoCompra": "Contratação de serviços de engenharia contínuos de manutenção preventiva e corretiva de equipamentos de transporte vertical (elevadores e plataformas elevatórias), com cobertura de risco, contemplando todas as peças e materiais necessárias para o funcionamento dos equipamentos, inclusive o resgate de pessoas que venham a ficar presas no interior dos equipamentos quando da sua parada inesperada, a serem executados na Superintendência Regional Sudeste I do Instituto Nacional do Seguro Social - INSS e unidades vinculadas, sem dedicação exclusiva de mão de obra, conforme condições e exigências estabelecidas neste Edital e seus anexos.",
+          "valorTotalEstimado": 1542080.0,
           "modalidadeNome": "Pregão - Eletrônico",
           "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T08:06:47",
-          "dataAberturaProposta": "2025-11-19T09:00:00",
-          "orgao": "MUNICIPIO DE SAO VENDELINO",
-          "orgaoCnpj": "91984492000152",
-          "municipio": "São Vendelino",
-          "uf": "RS",
-          "linkSistemaOrigem": null
+          "dataPublicacaoPncp": "2026-12-28T04:00:01",
+          "dataAberturaProposta": "2026-12-28T08:00:00",
+          "orgao": "INSTITUTO NACIONAL DO SEGURO SOCIAL",
+          "orgaoCnpj": "29979036000140",
+          "municipio": "São Paulo",
+          "uf": "SP",
+          "linkSistemaOrigem": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=51017805001352026"
         },
         "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
       },
       {
         "dados": {
-          "numeroControlePNCP": "91984492000152-1-000119/2026",
-          "objetoCompra": "SERVIÇO TÉCNICO PROFISSIONAL",
-          "valorTotalEstimado": 271127.68,
+          "numeroControlePNCP": "27277041000186-1-000004/2026",
+          "objetoCompra": "O presente pregão tem por objeto, REGISTRO DE PREÇOS PARA FUTURA E EVENTUAL CONTRATAÇÃO DE EMPRESA OPERADORA DE SISTEMA DE CARTÕES PARA A PRESTAÇÃO DE SERVIÇOS DE ADMINISTRAÇÃO E GERENCIAMENTO DA AQUISIÇÃO DE COMBUSTÍVEIS (GASOLINA COMUM, ÓLEO DIESEL S10 E ÓLEO DIESEL S500), MEDIANTE SISTEMA INFORMATIZADO DE GESTÃO DE ABASTECIMENTO E REDE DE ESTABELECIMENTOS CREDENCIADOS, DESTINADOS A ATENDER ÀS DEMANDAS DO FUNDO MUNICIPAL DE EDUCAÇÃO DE LAJEADO – TO, COM FORNECIMENTO CONTÍNUO E FRACIONADO, PELO",
+          "valorTotalEstimado": 717450.0,
           "modalidadeNome": "Pregão - Eletrônico",
           "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T09:17:44",
-          "dataAberturaProposta": "2026-09-01T09:00:00",
-          "orgao": "MUNICIPIO DE SAO VENDELINO",
-          "orgaoCnpj": "91984492000152",
-          "municipio": "São Vendelino",
-          "uf": "RS",
-          "linkSistemaOrigem": null
+          "dataPublicacaoPncp": "2026-12-27T20:31:37",
+          "dataAberturaProposta": "2026-12-27T21:00:00",
+          "orgao": "FUNDO MUNICIPAL DE EDUCACAO FME",
+          "orgaoCnpj": "27277041000186",
+          "municipio": "Lajeado",
+          "uf": "TO",
+          "linkSistemaOrigem": "https://bnccompras.com/Process/ProcessView?param1=[gkz]J0H7SX4F12Dh1YDMbNxWOAYGcGZ6ZLc8pfaJgF72ARBeOSArYaySKz2pbTm6jX4xGdZPYSLpJONUOXRrVyg8EwmbdEetwO3YPyCIj5jI9xU="
         },
         "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
       },
       {
         "dados": {
-          "numeroControlePNCP": "91984492000152-1-000118/2026",
-          "objetoCompra": "MANUTENÇÃO E REPARO DE VEÍCULOS",
-          "valorTotalEstimado": 1870000.0,
+          "numeroControlePNCP": "26989715000102-1-000017/2027",
+          "objetoCompra": "Registro de Preços para eventual aquisição de bombas hidráulicas.",
+          "valorTotalEstimado": 499154.62,
           "modalidadeNome": "Pregão - Eletrônico",
           "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T09:14:29",
-          "dataAberturaProposta": "2026-09-02T09:00:00",
-          "orgao": "MUNICIPIO DE SAO VENDELINO",
-          "orgaoCnpj": "91984492000152",
-          "municipio": "São Vendelino",
-          "uf": "RS",
-          "linkSistemaOrigem": null
+          "dataPublicacaoPncp": "2026-12-28T04:00:02",
+          "dataAberturaProposta": "2026-12-28T08:00:00",
+          "orgao": "MINISTERIO PUBLICO DA UNIAO",
+          "orgaoCnpj": "26989715000102",
+          "municipio": "Brasília",
+          "uf": "DF",
+          "linkSistemaOrigem": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=20000905000032027"
         },
         "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
       },
       {
         "dados": {
-          "numeroControlePNCP": "91984492000152-1-000117/2026",
-          "objetoCompra": "EQUIPAMENTO/MATERIAL PERMANENTE",
-          "valorTotalEstimado": 199640.5,
+          "numeroControlePNCP": "26474056000171-1-000005/2027",
+          "objetoCompra": "Contratação de serviços contínuos de vigilância armada e segurança patrimonial, nos períodos diurno e noturno, para a Sede do IPHAN em Aracaju/SE e para o Escritório Técnico de São Cristóvão/SE, a serem executados com regime de dedicação exclusiva de mão de obra",
+          "valorTotalEstimado": 1421105.52,
           "modalidadeNome": "Pregão - Eletrônico",
           "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T09:03:51",
-          "dataAberturaProposta": "2026-09-03T08:00:00",
-          "orgao": "MUNICIPIO DE SAO VENDELINO",
-          "orgaoCnpj": "91984492000152",
-          "municipio": "São Vendelino",
-          "uf": "RS",
-          "linkSistemaOrigem": null
+          "dataPublicacaoPncp": "2026-12-28T04:00:01",
+          "dataAberturaProposta": "2026-12-28T08:00:00",
+          "orgao": "INSTITUTO DO PATRIMONIO HISTORICO E ARTISTICO NACIONAL",
+          "orgaoCnpj": "26474056000171",
+          "municipio": "Aracaju",
+          "uf": "SE",
+          "linkSistemaOrigem": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=34300805000262027"
         },
         "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
       },
       {
         "dados": {
-          "numeroControlePNCP": "91984492000152-1-000116/2026",
-          "objetoCompra": "EQUIPAMENTO/MATERIAL PERMANENTE",
-          "valorTotalEstimado": 59633.33,
+          "numeroControlePNCP": "20572350000130-1-000036/2026",
+          "objetoCompra": "contratação de empresa especializada para o licenciamento de uso, instalação, implantação e locação de sistemas informatizados e integrados de tecnologia da informação, em ambiente de computação em nuvem (data center), voltados à gestão pública municipal para a Câmara Municipal de Corinto/MG.",
+          "valorTotalEstimado": 134589.81,
           "modalidadeNome": "Pregão - Eletrônico",
           "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T09:01:53",
-          "dataAberturaProposta": "2026-02-26T09:00:00",
-          "orgao": "MUNICIPIO DE SAO VENDELINO",
-          "orgaoCnpj": "91984492000152",
-          "municipio": "São Vendelino",
-          "uf": "RS",
-          "linkSistemaOrigem": null
+          "dataPublicacaoPncp": "2026-12-25T16:29:45",
+          "dataAberturaProposta": "2026-12-14T00:00:00",
+          "orgao": "CAMARA MUNICIPAL DE CORINTO",
+          "orgaoCnpj": "20572350000130",
+          "municipio": "Corinto",
+          "uf": "MG",
+          "linkSistemaOrigem": "https://app2.licitardigital.com.br/pesquisa/121855"
         },
         "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "91984492000152-1-000115/2026",
-          "objetoCompra": "PLANO DE ASSISTÊNCIA À SAÚDE",
-          "valorTotalEstimado": 1291552.2,
-          "modalidadeNome": "Pregão - Eletrônico",
-          "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T08:59:43",
-          "dataAberturaProposta": "2026-09-10T08:00:00",
-          "orgao": "MUNICIPIO DE SAO VENDELINO",
-          "orgaoCnpj": "91984492000152",
-          "municipio": "São Vendelino",
-          "uf": "RS",
-          "linkSistemaOrigem": null
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "91984492000152-1-000114/2026",
-          "objetoCompra": "SERVIÇO TÉCNICO PROFISSIONAL",
-          "valorTotalEstimado": 119072.62,
-          "modalidadeNome": "Pregão - Eletrônico",
-          "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T08:55:10",
-          "dataAberturaProposta": "2026-09-10T09:00:00",
-          "orgao": "MUNICIPIO DE SAO VENDELINO",
-          "orgaoCnpj": "91984492000152",
-          "municipio": "São Vendelino",
-          "uf": "RS",
-          "linkSistemaOrigem": null
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "91984492000152-1-000113/2026",
-          "objetoCompra": "EQUIPAMENTO/MATERIAL PERMANENTE",
-          "valorTotalEstimado": 6279.0,
-          "modalidadeNome": "Pregão - Eletrônico",
-          "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T08:49:53",
-          "dataAberturaProposta": "2026-10-14T08:30:00",
-          "orgao": "MUNICIPIO DE SAO VENDELINO",
-          "orgaoCnpj": "91984492000152",
-          "municipio": "São Vendelino",
-          "uf": "RS",
-          "linkSistemaOrigem": null
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "91984492000152-1-000112/2026",
-          "objetoCompra": "MANUTENÇÃO E REPARO DE VEÍCULOS",
-          "valorTotalEstimado": 851312.53,
-          "modalidadeNome": "Pregão - Eletrônico",
-          "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T08:40:49",
-          "dataAberturaProposta": "2026-10-14T09:00:00",
-          "orgao": "MUNICIPIO DE SAO VENDELINO",
-          "orgaoCnpj": "91984492000152",
-          "municipio": "São Vendelino",
-          "uf": "RS",
-          "linkSistemaOrigem": null
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "91984492000152-1-000111/2026",
-          "objetoCompra": "EQUIPAMENTO/MATERIAL PERMANENTE",
-          "valorTotalEstimado": 57200.0,
-          "modalidadeNome": "Pregão - Eletrônico",
-          "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T08:26:57",
-          "dataAberturaProposta": "2026-10-22T09:00:00",
-          "orgao": "MUNICIPIO DE SAO VENDELINO",
-          "orgaoCnpj": "91984492000152",
-          "municipio": "São Vendelino",
-          "uf": "RS",
-          "linkSistemaOrigem": null
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "91984492000152-1-000110/2026",
-          "objetoCompra": "EQUIPAMENTO/MATERIAL PERMANENTE",
-          "valorTotalEstimado": 160000.0,
-          "modalidadeNome": "Pregão - Eletrônico",
-          "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T08:25:58",
-          "dataAberturaProposta": "2026-02-26T09:00:00",
-          "orgao": "MUNICIPIO DE SAO VENDELINO",
-          "orgaoCnpj": "91984492000152",
-          "municipio": "São Vendelino",
-          "uf": "RS",
-          "linkSistemaOrigem": null
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "91984492000152-1-000109/2026",
-          "objetoCompra": "MANUTENÇÃO E REPARO DE VEÍCULOS",
-          "valorTotalEstimado": 496855.52,
-          "modalidadeNome": "Pregão - Eletrônico",
-          "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T08:19:05",
-          "dataAberturaProposta": "2026-02-13T08:59:00",
-          "orgao": "MUNICIPIO DE SAO VENDELINO",
-          "orgaoCnpj": "91984492000152",
-          "municipio": "São Vendelino",
-          "uf": "RS",
-          "linkSistemaOrigem": null
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "91984492000152-1-000108/2026",
-          "objetoCompra": "SERVIÇO TÉCNICO PROFISSIONAL",
-          "valorTotalEstimado": 183679.92,
-          "modalidadeNome": "Pregão - Eletrônico",
-          "situacaoCompraNome": "Divulgada no PNCP",
-          "dataPublicacaoPncp": "2026-12-24T08:18:15",
-          "dataAberturaProposta": "2026-11-09T08:30:00",
-          "orgao": "MUNICIPIO DE SAO VENDELINO",
-          "orgaoCnpj": "91984492000152",
-          "municipio": "São Vendelino",
-          "uf": "RS",
-          "linkSistemaOrigem": null
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261224&dataFinal=20261227&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-27T06:29:30-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
       }
     ]
   },
   "contratosPncp": {
-    "totalNaBase": 20,
+    "totalNaBase": 30,
     "itens": [
+      {
+        "dados": {
+          "numeroControlePNCP": "90936956000192-2-000091/2026",
+          "objetoContrato": "aquisição de lanches e cucas destinados aos encontros, atividades e ações desenvolvidas com os grupos de idosos atendidos pelo Serviço de Convivência e Fortalecimento de Vínculos - SCFV, com recursos oriundos do convenio FUNEPI 1649/2026",
+          "valorInicial": 36104.3,
+          "valorGlobal": 36104.3,
+          "nomeRazaoSocialFornecedor": "DOIS ZÉ INDÚSTRIA DE PANIFICAÇÃO LTDA - EPP",
+          "niFornecedor": "94846078000175",
+          "dataAssinatura": "2026-12-23",
+          "dataVigenciaInicio": "2026-12-23",
+          "dataVigenciaFim": "2027-12-22",
+          "orgao": "MUNICIPIO DE ROLANTE",
+          "orgaoCnpj": "90936956000192"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "90936956000192-2-000090/2026",
+          "objetoContrato": "contratação de empresa especializada para prestação de serviços de transporte de passageiros, destinados aos usuários dos grupos do Serviço de Convivência e Fortalecimento de Vínculos - SCFV, vinculados ao Centro de Referência de Assistência Social - CRAS do Município de Rolante/RS, com recursos oriundos do convenio FUNEPI 1649/2026",
+          "valorInicial": 37650.08,
+          "valorGlobal": 37650.08,
+          "nomeRazaoSocialFornecedor": "ATEXARA TECNOLOGIA E SOLUCOES LTDA",
+          "niFornecedor": "24925253000134",
+          "dataAssinatura": "2026-12-21",
+          "dataVigenciaInicio": "2026-12-21",
+          "dataVigenciaFim": "2027-12-20",
+          "orgao": "MUNICIPIO DE ROLANTE",
+          "orgaoCnpj": "90936956000192"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "87612982000150-2-000085/2024",
+          "objetoContrato": "AQUISIÇÃO DE EQUIPAMENTOS MUSICAIS PARA APAE.",
+          "valorInicial": 3149.0,
+          "valorGlobal": 3149.0,
+          "nomeRazaoSocialFornecedor": "MOACIR KARLEC ME",
+          "niFornecedor": "07923559000132",
+          "dataAssinatura": "2024-06-18",
+          "dataVigenciaInicio": "2024-06-18",
+          "dataVigenciaFim": "2024-09-16",
+          "orgao": "MUNICIPIO DE ROQUE GONZALES",
+          "orgaoCnpj": "87612982000150"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "87612792000133-2-000134/2026",
+          "objetoContrato": "CHAMAMENTO PÚBLICO PARA CREDENCIAMENTO Nº 01/2026 - CREDENCIAMENTO DE LEILOEIROS(AS) PÚBLICOS(AS) OFICIAIS.",
+          "valorInicial": 0.0,
+          "valorGlobal": 0.0,
+          "nomeRazaoSocialFornecedor": "Carmen Gomes Pietoso",
+          "niFornecedor": "33548293034",
+          "dataAssinatura": "2026-12-03",
+          "dataVigenciaInicio": "2026-12-03",
+          "dataVigenciaFim": "2027-12-03",
+          "orgao": "MUNICIPIO DE TUCUNDUVA",
+          "orgaoCnpj": "87612792000133"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "87612792000133-2-000133/2026",
+          "objetoContrato": "Dispensa de Licitação nº 46/2026 - Aquisição de bebedouro/purificadores de água para os prédios públicos municipais, nos termos do artigo 75, inciso II, da Lei 14.133/2026",
+          "valorInicial": 15188.0,
+          "valorGlobal": 15188.0,
+          "nomeRazaoSocialFornecedor": "LINO EDUARDO THIELE - ME",
+          "niFornecedor": "02700042000160",
+          "dataAssinatura": "2026-11-27",
+          "dataVigenciaInicio": "2026-11-27",
+          "dataVigenciaFim": "2026-12-31",
+          "orgao": "MUNICIPIO DE TUCUNDUVA",
+          "orgaoCnpj": "87612792000133"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "87612792000133-2-000132/2026",
+          "objetoContrato": "Dispensa de Licitação nº 47/2026 - Contratação de empresa para organização de corrida de rua (rústica) incluindo o serviço de organização e cronometragem, nos termos do artigo 75, inciso II, da Lei 14.133/2021.",
+          "valorInicial": 11690.0,
+          "valorGlobal": 11690.0,
+          "nomeRazaoSocialFornecedor": "HERTER DE MOURA EMPREENDIMENTOS LTDA",
+          "niFornecedor": "60175880000169",
+          "dataAssinatura": "2026-11-19",
+          "dataVigenciaInicio": "2026-11-19",
+          "dataVigenciaFim": "2026-12-31",
+          "orgao": "MUNICIPIO DE TUCUNDUVA",
+          "orgaoCnpj": "87612792000133"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "87612792000133-2-000131/2026",
+          "objetoContrato": "PREGÃO ELETRÔNICO Nº 27/2026 - AQUISIÇÃO DE MESAS GINECOLÓGICAS ELÉTRICAS.",
+          "valorInicial": 33800.0,
+          "valorGlobal": 33800.0,
+          "nomeRazaoSocialFornecedor": "G.P. VEZONO LTDA",
+          "niFornecedor": "30778749000125",
+          "dataAssinatura": "2026-11-18",
+          "dataVigenciaInicio": "2026-11-18",
+          "dataVigenciaFim": "2026-12-31",
+          "orgao": "MUNICIPIO DE TUCUNDUVA",
+          "orgaoCnpj": "87612792000133"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "87612792000133-2-000130/2026",
+          "objetoContrato": "Dispensa de Licitação nº 42/2026 - Contratação de empresa especializada para prestação de serviço de transporte rodoviário de passageiros destinado ao deslocamento de usuários dos serviços socioassistenciais desenvolvidos pelo CRAS do Município de Tucunduva/RS, nos termos do artigo 75, inciso II, da Lei 14.133/2021.",
+          "valorInicial": 9500.0,
+          "valorGlobal": 9500.0,
+          "nomeRazaoSocialFornecedor": "LASCH TRANSPORTES LTDA",
+          "niFornecedor": "07518101000106",
+          "dataAssinatura": "2026-11-13",
+          "dataVigenciaInicio": "2026-11-16",
+          "dataVigenciaFim": "2026-12-31",
+          "orgao": "MUNICIPIO DE TUCUNDUVA",
+          "orgaoCnpj": "87612792000133"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "04213779000184-2-000035/2026",
+          "objetoContrato": "CESSÃO ONEROSA DO DIREITO DE PAGAMENTO DA FOLHA DE SERVIDORES DO PODER EXECUTIVO, LEGISLATIVO E RPPS DO MUNICÍPIO",
+          "valorInicial": 310000.0,
+          "valorGlobal": 310000.0,
+          "nomeRazaoSocialFornecedor": "BANCO DO ESTADO DO RIO GRANDE DO SUL SA",
+          "niFornecedor": "92702067000196",
+          "dataAssinatura": "2026-11-09",
+          "dataVigenciaInicio": "2026-11-09",
+          "dataVigenciaFim": "2031-12-17",
+          "orgao": "MUNICIPIO DE CAPAO DO CIPO",
+          "orgaoCnpj": "04213779000184"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
+      {
+        "dados": {
+          "numeroControlePNCP": "00394460005887-2-007894/2026",
+          "objetoContrato": "Alienação de mercadorias apreendidas pela Receita Federal",
+          "valorInicial": 185000.0,
+          "valorGlobal": 185000.0,
+          "nomeRazaoSocialFornecedor": "GLOBAL COMERCIO, SERVICOS E DISTRIBUIDORA DE ARTIGOS LTDA",
+          "niFornecedor": "24927099000130",
+          "dataAssinatura": "2026-12-25",
+          "dataVigenciaInicio": "2026-12-25",
+          "dataVigenciaFim": "2027-01-24",
+          "orgao": "MINISTERIO DA ECONOMIA",
+          "orgaoCnpj": "00394460005887"
+        },
+        "fonte": "pncp",
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
+        "coletadoEm": "2026-12-28T06:51:41-03:00"
+      },
       {
         "dados": {
           "numeroControlePNCP": "46523239000147-2-001502/2026",
@@ -20989,186 +21169,6 @@
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261225&dataFinal=20261227&pagina=1&tamanhoPagina=10",
         "coletadoEm": "2026-12-27T06:29:30-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "83102277000152-2-001130/2026",
-          "objetoContrato": "Prestação de serviços especializados de assessoria técnica e capacitação em gestão condominial e patrimonial para os síndicos e moradores do Loteamento São Francisco, localizado na Rua Euclides Alberto Melies e Rua Bruno Vicente da Luz, Santa Regina Itajaí- SC",
-          "valorInicial": 9600.0,
-          "valorGlobal": 9600.0,
-          "nomeRazaoSocialFornecedor": "DIRECTA GOVERNANCA LTDA",
-          "niFornecedor": "49911976000105",
-          "dataAssinatura": "2026-12-23",
-          "dataVigenciaInicio": "2026-12-23",
-          "dataVigenciaFim": "2027-03-23",
-          "orgao": "MUNICIPIO DE ITAJAI",
-          "orgaoCnpj": "83102277000152"
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261224&dataFinal=20261226&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-26T17:57:28-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "09159666000161-2-000605/2026",
-          "objetoContrato": "CONTRATAÇÃO DA EMPRESA M DE B LIMA PRODUÇÕES E EVENTOS, REFERENTE AO SHOW ARTÍSTICO “CLAUDIANO GERAÇÃO” PARA AS FESTIVIDADES DE FINAL DE ANO - 2026, NO MUNICÍPIO DE  SANTA RITA - PB.",
-          "valorInicial": 15000.0,
-          "valorGlobal": 15000.0,
-          "nomeRazaoSocialFornecedor": "M DE B LIMA PRODUCOES",
-          "niFornecedor": "39663394000101",
-          "dataAssinatura": "2026-12-22",
-          "dataVigenciaInicio": "2026-12-22",
-          "dataVigenciaFim": "2027-03-22",
-          "orgao": "MUNICIPIO DE SANTA RITA",
-          "orgaoCnpj": "09159666000161"
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261224&dataFinal=20261226&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-26T17:57:28-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "09012493000154-2-000180/2026",
-          "objetoContrato": "Contratação emergencial de empresa especializada para execução dos serviços de limpeza urbana, manejo de resíduos sólidos urbanos, conservação de logradouros públicos, limpeza da faixa de areia das praias, manutenção de áreas verdes e serviços de paisagismo no Município de Cabedelo/PB, compreendendo o fornecimento de mão de obra, veículos, máquinas, equipamentos, ferramentas, materiais, combustíveis, insumos e demais recursos necessários à perfeita execução do objeto",
-          "valorInicial": 25035262.08,
-          "valorGlobal": 25035262.08,
-          "nomeRazaoSocialFornecedor": "PLANO A SERVICOS LTDA",
-          "niFornecedor": "23249596000163",
-          "dataAssinatura": "2026-10-02",
-          "dataVigenciaInicio": "2026-10-02",
-          "dataVigenciaFim": "2027-08-20",
-          "orgao": "MUNICIPIO DE CABEDELO",
-          "orgaoCnpj": "09012493000154"
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261224&dataFinal=20261226&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-26T17:57:28-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "05472936000139-2-000059/2026",
-          "objetoContrato": "Solicito a Contratação de empresa empresa especializada para fornecimento, instalação, comissionamento, operação assistida e execução de instalações complementares do sistema de desidratação de lodo da Estação de Tratamento de Lodo (ETL). Processo de origem: 2025-SAN-100204.",
-          "valorInicial": 6800000.0,
-          "valorGlobal": 6800000.0,
-          "nomeRazaoSocialFornecedor": "BIO G SISTEMAS DE SANEAMENTO LTDA",
-          "niFornecedor": "79841904000108",
-          "dataAssinatura": "2026-12-23",
-          "dataVigenciaInicio": "2026-12-23",
-          "dataVigenciaFim": "2027-12-23",
-          "orgao": "SERVICO MUNICIPAL DE AGUA, SANEAMENTO BASICO E INFRA-ESTRUTURA",
-          "orgaoCnpj": "05472936000139"
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261224&dataFinal=20261226&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-26T17:57:28-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "02362976000130-2-000329/2026",
-          "objetoContrato": "O presente contrato tem por objeto a contratação de prestadores de serviços artístico-culturais, artistas, grupos, coletivos culturais, ações literárias, artesãos e seus produtos e atividades classificadas como patrimônios imateriais para a realização de intervenções artísticas e apresentação de espetáculos no município de Itajaí, visando fomentar a produção artística; diversificar a programação cultural do município de Itajaí; democratizar o acesso à cultura; valorizar os artistas e grupos culturais da região e promover a ocupação dos espaços culturais da cidade. A contratação decorrente deste contrato ocorrerá conforme a necessidade e conveniência da Administração Pública, não gerando ao credenciado direito subjetivo à convocação ou contratação, observados os critérios estabelecidos no edital. O extrato do presente contrato será publicado no Diário Oficial do Município, na forma da legislação vigente. Parágrafo Único – Integram e completam o presente Termo Contratual, para todos os fins de direito, obrigando as partes em todos os seus termos, as condições expressas no edital Nº 013/2026/FCI - CREDENCIAMENTO DE PRESTADORES DE SERVIÇOS ARTÍSTICO-CULTURAIS PARA O MUNICÍPIO DE ITAJAÍ/SC, juntamente com seus anexos e a proposta da CONTRATADA.",
-          "valorInicial": 40000.0,
-          "valorGlobal": 40000.0,
-          "nomeRazaoSocialFornecedor": "40.545.024 DANIELA MARIA MAFRA DE FREITAS",
-          "niFornecedor": "40545024000140",
-          "dataAssinatura": "2026-12-23",
-          "dataVigenciaInicio": "2026-12-23",
-          "dataVigenciaFim": "2027-12-23",
-          "orgao": "FUNDACAO CULTURAL DE ITAJAI",
-          "orgaoCnpj": "02362976000130"
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261224&dataFinal=20261226&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-26T17:57:28-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "02362976000130-2-000328/2026",
-          "objetoContrato": "O presente instrumento tem por objeto a apresentação artística do Grupo Os Originais do Samba, com duração mínima de 100 (cem) minutos (1h40min), em 05/02/2027, às 21h, ao lado do Centreventos, no Complexo Portuário (Centro Comercial Portuário – CCP, Av. Paulo Bauer), Itajaí/SC, integrando a programação do Carnaval Papa-Siri 2027 de Itajaí, visando atender às demandas da Fundação Cultural de Itajaí – FCI.",
-          "valorInicial": 90000.0,
-          "valorGlobal": 90000.0,
-          "nomeRazaoSocialFornecedor": "EPRATA MUSIC PRODUCOES ARTISTICAS LIMITADA",
-          "niFornecedor": "33352321000104",
-          "dataAssinatura": "2026-12-17",
-          "dataVigenciaInicio": "2026-12-17",
-          "dataVigenciaFim": "2027-12-17",
-          "orgao": "FUNDACAO CULTURAL DE ITAJAI",
-          "orgaoCnpj": "02362976000130"
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261224&dataFinal=20261226&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-26T17:57:28-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "00394460005887-2-007882/2026",
-          "objetoContrato": "Alienação de mercadorias apreendidas pela Receita Federal",
-          "valorInicial": 1648.0,
-          "valorGlobal": 1648.0,
-          "nomeRazaoSocialFornecedor": "R A OLIVEIRA MERCADINHO",
-          "niFornecedor": "46986285000182",
-          "dataAssinatura": "2026-12-23",
-          "dataVigenciaInicio": "2026-12-23",
-          "dataVigenciaFim": "2027-01-22",
-          "orgao": "MINISTERIO DA ECONOMIA",
-          "orgaoCnpj": "00394460005887"
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261224&dataFinal=20261226&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-26T17:57:28-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "00394460005887-2-007881/2026",
-          "objetoContrato": "Alienação de mercadorias apreendidas pela Receita Federal",
-          "valorInicial": 677300.0,
-          "valorGlobal": 677300.0,
-          "nomeRazaoSocialFornecedor": "SM DISTRIBUIDORA E COMERCIO LTDA",
-          "niFornecedor": "49607753000159",
-          "dataAssinatura": "2026-12-23",
-          "dataVigenciaInicio": "2026-12-23",
-          "dataVigenciaFim": "2027-01-22",
-          "orgao": "MINISTERIO DA ECONOMIA",
-          "orgaoCnpj": "00394460005887"
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261224&dataFinal=20261226&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-26T17:57:28-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "00332702000172-2-000010/2026",
-          "objetoContrato": "CONTRATAÇÃO DE EMPRESA ESPECIALIZADA PARA PRESTAÇÃO DE SERVIÇOS DE CAPACITAÇÃO E DESENVOLVIMENTO INSTITUCIONAL DOS SERVIDORES E AGENTES PÚBLICOS DA CÂMARA MUNICIPAL DE SÃO JOÃO DO JAGUARIBE-CE, COMPREENDENDO A REALIZAÇÃO DE TREINAMENTOS, OFICINAS, ORIENTAÇÕES TÉCNICAS E ATUALIZAÇÃO QUANTO ÀS BOAS PRÁTICAS DA ADMINISTRAÇÃO PÚBLICA, VISANDO O APRIMORAMENTO CONTÍNUO DAS ATIVIDADES DESEMPENHADAS.",
-          "valorInicial": 59400.0,
-          "valorGlobal": 59400.0,
-          "nomeRazaoSocialFornecedor": "PRESTIGE DESTINOS LTDA",
-          "niFornecedor": "47348952000164",
-          "dataAssinatura": "2026-04-27",
-          "dataVigenciaInicio": "2026-04-27",
-          "dataVigenciaFim": "2027-04-27",
-          "orgao": "MUNICIPIO DE SAO J. DO JAGUARIBE - CAMARA MUNICIPAL",
-          "orgaoCnpj": "00332702000172"
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261224&dataFinal=20261226&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-26T17:57:28-03:00"
-      },
-      {
-        "dados": {
-          "numeroControlePNCP": "00332702000172-2-000009/2026",
-          "objetoContrato": "CONTRATAÇÃO DE EMPRESA PARA PRESTAÇÃO DE SERVIÇOS DE ASSESSORIA EM TRANSPARÊNCIA PÚBLICA, VISANDO ATENDER AOS CRITÉRIOS DO RADAR DA TRANSPARÊNCIA PÚBLICA DO TRIBUNAL DE CONTAS E DA ATRICON, ABRANGENDO A IDENTIFICAÇÃO E CORREÇÃO DE LACUNAS DE INFORMAÇÕES, APOIO AOS SETORES PARA INSERÇÃO DE DADOS, ACOMPANHAMENTO CONTÍNUO DO SISTEMA DE TRANSPARÊNCIA, PADRONIZAÇÃO E ATUALIZAÇÃO DAS INFORMAÇÕES DISPONIBILIZADAS NO PORTAL, BEM COMO IMPLANTAÇÃO DE SOLUÇÕES QUE FORTALEÇAM O CONTROLE SOCIAL E A PRESTAÇÃO DE CONTAS DO PODER LEGISLATIVO",
-          "valorInicial": 57300.03,
-          "valorGlobal": 57300.03,
-          "nomeRazaoSocialFornecedor": "LH SOLUÇÕES INTELIGENTES LTDA",
-          "niFornecedor": "60796704000144",
-          "dataAssinatura": "2026-04-14",
-          "dataVigenciaInicio": "2026-04-14",
-          "dataVigenciaFim": "2027-04-14",
-          "orgao": "MUNICIPIO DE SAO J. DO JAGUARIBE - CAMARA MUNICIPAL",
-          "orgaoCnpj": "00332702000172"
-        },
-        "fonte": "pncp",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261224&dataFinal=20261226&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-26T17:57:28-03:00"
       }
     ]
   },
@@ -21176,7 +21176,7 @@
     "ano": 2026,
     "fonte": "receita",
     "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/renuncia/gastos-tributarios-ploa/dgt-previsao-ploa-2026-quadros.xlsx/@@download/file",
-    "coletadoEm": "2026-12-27T06:29:34-03:00",
+    "coletadoEm": "2026-12-28T06:51:48-03:00",
     "observacao": "Estimativas oficiais da Receita Federal (projeção do PLOA), não é dinheiro pago; é imposto que o governo deixa de cobrar.",
     "totaisPorFuncao": [
       {
