@@ -88,6 +88,24 @@ function normalizarEsfera(v) {
     municipal: "municipal", cidade: "municipal", minha_cidade: "municipal",
     municipio: "municipal" }[e] || null;
 }
+// Nome do estado p/ o `local` estruturado das pautas: pauta estadual
+// de SP sai como São Paulo, nunca presumida de outra UF.
+const NOME_ESTADO = { AC:"Acre", AL:"Alagoas", AP:"Amapá", AM:"Amazonas",
+  BA:"Bahia", CE:"Ceará", DF:"Distrito Federal", ES:"Espírito Santo",
+  GO:"Goiás", MA:"Maranhão", MT:"Mato Grosso", MS:"Mato Grosso do Sul",
+  MG:"Minas Gerais", PA:"Pará", PB:"Paraíba", PR:"Paraná", PE:"Pernambuco",
+  PI:"Piauí", RJ:"Rio de Janeiro", RN:"Rio Grande do Norte",
+  RS:"Rio Grande do Sul", RO:"Rondônia", RR:"Roraima", SC:"Santa Catarina",
+  SP:"São Paulo", SE:"Sergipe", TO:"Tocantins" };
+function nivelLocalPauta(p) {
+  const nivel = normalizarEsfera(p.esfera) ||
+    (/MINHA CIDADE|MUNICIPAL/i.test(p.esfera || "") ? "municipal"
+     : /MEU ESTADO|ESTADUAL/i.test(p.esfera || "") ? "estadual" : "federal");
+  const local = nivel === "municipal" ? (p.municipio || null)
+    : nivel === "estadual" ? (NOME_ESTADO[p.uf] || p.uf || null)
+    : "Brasil";
+  return { nivel, local };
+}
 // Fontes oficiais de onde o robô pode importar gasto de prefeitura.
 // Declaradas mesmo com a tabela vazia, p/ a tela não prometer o que
 // ainda não chegou.
@@ -554,7 +572,9 @@ async function api(req, env, url) {
       }
     }
     const pautas = linhas.map(p => {
-      const item = { id: p.id, esfera: p.esfera, titulo: p.titulo, texto: p.texto,
+      const { nivel, local } = nivelLocalPauta(p);
+      const item = { id: p.id, esfera: p.esfera, nivel, local,
+        titulo: p.titulo, texto: p.texto,
         fonte: p.fonte, data_fonte: p.data_fonte, prazo: p.prazo,
         uf: p.uf ?? null, municipio: p.municipio ?? null, tema: p.tema ?? null,
         fonte_url: p.fonte_url ?? null, data_prevista: p.data_prevista ?? null,
@@ -600,6 +620,30 @@ async function api(req, env, url) {
       offset: deslocamento, tem_mais: deslocamento + linhas.length < totalLinha.n,
       fontes: fontesLinhas.map(x => x.fonte), fontes_previstas: FONTES_OBSERVATORIO,
       atualizado_em: totalLinha.atualizado });
+  }
+  if (metodo === "GET" && caminho === "/api/dinheiro") {
+    // Agregados da tela Dinheiro importados pelo robô federal da
+    // fonte oficial (emendas; ranking de empresas por contratos,
+    // emendas e renúncias). Sem importação: null honesto por bloco,
+    // nunca número inventado.
+    const vazio = { emendas: null, empresas: null, atualizado_em: null,
+      mensagem: "Ainda não há dado de dinheiro público importado aqui. Quando o robô trouxer da fonte oficial, aparece com fonte e data." };
+    let linhas;
+    try {
+      linhas = await qAll(env,
+        "SELECT chave, conteudo, atualizado_em FROM dados_publicos WHERE chave IN ('emendas','empresas')");
+    } catch (e) {
+      if (/no such table/i.test(String(e && e.message || e))) return responder(200, vazio);
+      throw e;
+    }
+    if (!linhas.length) return responder(200, vazio);
+    const saida = { emendas: null, empresas: null, atualizado_em: null };
+    for (const linha of linhas) {
+      try { saida[linha.chave] = JSON.parse(linha.conteudo); } catch {}
+      if (!saida.atualizado_em || linha.atualizado_em > saida.atualizado_em)
+        saida.atualizado_em = linha.atualizado_em;
+    }
+    return responder(200, saida);
   }
   if (metodo === "GET" && partes.length === 4 && partes[0] === "api" && partes[1] === "pautas" && partes[3] === "placar") {
     if (!await q1(env, "SELECT 1 AS x FROM pautas WHERE id=? AND ativa=1", partes[2]))
@@ -999,6 +1043,41 @@ async function api(req, env, url) {
       }
     }
     return responder(200, { mensagem: "Pautas importadas.", inseridas, atualizadas });
+  }
+
+  // Importação dos agregados da tela Dinheiro pelo robô federal (só
+  // ADMIN_SECRET). Chave fechada e conteúdo objeto com fonte/data
+  // dentro; upsert por chave substitui o agregado anterior inteiro.
+  if (metodo === "POST" && caminho === "/api/admin/dados") {
+    if (!await segredoConfere(req.headers.get("x-admin-secret") || "", env.ADMIN_SECRET))
+      throw new ErroApi(403, "Não autorizado.", "nao_autorizado");
+    const dados = await corpoJson(req, 1000000);
+    const itens = dados.itens;
+    if (!Array.isArray(itens) || !itens.length || itens.length > 10)
+      throw new ErroApi(400, "Mande de 1 a 10 blocos por vez, em {itens:[{chave,conteudo}]}.", "lote_invalido");
+    const limpos = itens.map((item, i) => {
+      const chave = String((item && item.chave) || "").trim();
+      if (!["emendas", "empresas"].includes(chave) ||
+          !item.conteudo || typeof item.conteudo !== "object" ||
+          Array.isArray(item.conteudo))
+        throw new ErroApi(400, `Bloco ${i + 1} inválido: chave precisa ser emendas ou empresas, com conteudo objeto.`, "bloco_invalido");
+      const conteudo = JSON.stringify(item.conteudo);
+      if (conteudo.length > 200000)
+        throw new ErroApi(400, `Bloco ${i + 1} grande demais para agregado.`, "bloco_invalido");
+      return { chave, conteudo };
+    });
+    try {
+      for (const item of limpos)
+        await run(env,
+          "INSERT INTO dados_publicos (chave, conteudo, atualizado_em) VALUES (?,?,?) ON CONFLICT(chave) DO UPDATE SET conteudo=excluded.conteudo, atualizado_em=excluded.atualizado_em",
+          item.chave, item.conteudo, iso(agora()));
+    } catch (e) {
+      if (/no such table/i.test(String(e && e.message || e)))
+        throw new ErroApi(503, "Banco ainda sem a migração da tela Dinheiro. Rode migracao-dinheiro.sql antes de importar.", "migracao_pendente");
+      throw e;
+    }
+    return responder(200, { mensagem: "Dinheiro público atualizado.",
+      blocos: limpos.map(i => i.chave) });
   }
 
   throw new ErroApi(404, "Não achei isso aqui.", "nao_achado");
