@@ -13,8 +13,9 @@ compatibilidade — este módulo não muda o worker):
   fonte_url (https) opcionais. Upsert por chave_externa.
 
 - POST /api/admin/dados        {itens: [{chave, conteudo}]} idem
-  agregados públicos da tela Dinheiro (chaves "emendas" e "empresas"),
-  só com dado coletado e fonte/data dentro do conteúdo.
+  agregados públicos da tela Dinheiro e das fichas dos políticos
+  exibidos (chaves "emendas", "empresas" e "fichas"), só com dado
+  coletado e fonte/data dentro do conteúdo.
 
 Quem importa o quê:
 - robô federal   -> pautas federais + agregados da tela Dinheiro
@@ -41,6 +42,7 @@ import urllib.request
 from .base import USER_AGENT, Banco, numero_br
 from .esferas import UFS_BRASIL, municipios_cadastrados, status_assembleias
 from .pautas import gerar_pautas
+from .fichas import agregar_fichas
 from .resumo import _emendas_agregadas, _empresas_ranking
 
 TAMANHO_LOTE = 100  # endpoint aceita até 500; 100 mantém o corpo < 1 MB
@@ -175,8 +177,10 @@ def payload_observatorio(banco: Banco):
 def payload_dinheiro(banco: Banco):
     """Agregados da tela Dinheiro para POST /api/admin/dados (robô
     federal): emendas (total, maiores autores/emendas, fonte/data) e
-    ranking de empresas por fonte. Só entra bloco com dado coletado —
-    sem coleta, nada é enviado e o app mostra o vazio honesto."""
+    ranking de empresas por fonte e fichas dos políticos exibidos
+    (emendas do autor, votos/cota da Câmara, situação TSE). Só entra
+    bloco com dado coletado — sem coleta, nada é enviado e o app
+    mostra o vazio honesto."""
     itens = []
     emendas = _emendas_agregadas(banco)
     if emendas.get("totalNaBase"):
@@ -196,6 +200,11 @@ def payload_dinheiro(banco: Banco):
            for bloco in ("contratosPncp", "emendasFavorecido",
                          "renunciasFiscais")):
         itens.append({"chave": "empresas", "conteudo": empresas})
+    fichas = agregar_fichas(banco)
+    if any(f["emendas"].get("localizadas") or f["votosCamara"].get("coletados")
+           or f["cota"].get("documentos") or f["tse"].get("consultada")
+           for f in fichas["fichas"].values()):
+        itens.append({"chave": "fichas", "conteudo": fichas})
     return itens
 
 

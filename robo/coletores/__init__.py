@@ -8,6 +8,7 @@ COLETORES continua sendo todos, para rodar tudo localmente sem filtro.
 from .alep import ColetorAlep
 from .camara import ColetorCamara
 from .dinheiro import ColetorDinheiro
+from .fichas import ColetorFichas
 from .esferas import (ESFERAS, ESFERA_DA_FONTE, FONTES_POR_ESFERA,
                       fontes_da_esfera)
 from .maringa import ColetorMaringa
@@ -28,6 +29,7 @@ COLETORES = [
     ColetorPaicandu(),
     ColetorTransparencia(),
     ColetorDinheiro(),
+    ColetorFichas(),
     ColetorPncp(),
     ColetorObservatorio(),
     ColetorReceita(),

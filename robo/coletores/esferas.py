@@ -37,8 +37,8 @@ ESFERAS = ("federal", "estadual", "municipal")
 # - Municipal: Câmaras municipais cadastradas + Observatório das
 #   prefeituras (PNCP por CNPJ da prefeitura).
 FONTES_POR_ESFERA = {
-    "federal": ["camara", "senado", "transparencia", "dinheiro", "pncp",
-                "receita", "tse"],
+    "federal": ["camara", "senado", "transparencia", "dinheiro", "fichas",
+                "pncp", "receita", "tse"],
     "estadual": ["alep"],
     "municipal": ["maringa", "paicandu", "observatorio"],
 }

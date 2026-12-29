@@ -22,6 +22,7 @@ from pathlib import Path
 
 from .base import Banco, agora_iso, numero_br
 from .esferas import status_assembleias, status_municipios
+from .fichas import agregar_fichas
 from .observatorio import LIMITACOES as LIMITACOES_OBSERVATORIO
 from .observatorio import PREFEITURAS, agregar_observatorio
 from .pautas import (TAMANHO_PAGINA, escrever_pautas, gerar_pautas,
@@ -479,6 +480,7 @@ def gerar_resumo(banco: Banco, coletores, esfera: str = None, env=None) -> dict:
     if quer("federal"):
         resumo["emendasAgregadas"] = _emendas_agregadas(banco)
         resumo["empresas"] = _empresas_ranking(banco)
+        resumo["fichasPoliticos"] = agregar_fichas(banco)
         resumo["licitacoesPncp"] = _secao(banco, "pncp", "licitacao_pncp")
         resumo["contratosPncp"] = _secao(banco, "pncp", "contrato_pncp")
         resumo["renunciasFiscais"] = _renuncias(banco)

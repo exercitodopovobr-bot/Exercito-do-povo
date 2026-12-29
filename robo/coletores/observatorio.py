@@ -50,7 +50,14 @@ Limitações honestas (pesquisa web em 28/12/2026):
   (a busca devolveu o portal estadual transparencia.pr.gov.br, que é
   do Governo do Paraná, não das prefeituras). Nada é raspado de HTML.
 
+PNCP é lento (medido em 28/12/2026: página de contratos de Maringá
+levou ~20-30 s; janela de 365 dias estourou 30 s): este coletor pede
+timeout de 60 s por chamada e tenta de novo uma vez — com o timeout
+geral de 20 s a coleta municipal voltava vazia ("sem_itens") mesmo
+havendo 377 contratos de Maringá e 6 de Paiçandu em 90 dias.
+
 Ajustes por ambiente:
+    OBSERVATORIO_TIMEOUT      segundos por chamada ao PNCP (padrão 60)
     OBSERVATORIO_DIAS         janela em dias (padrão 90, teto 365)
     OBSERVATORIO_PAGINAS      páginas de 50 por prefeitura/tipo (padrão 5)
     OBSERVATORIO_MODALIDADES  modalidades de licitação (padrão "6,8,9")
@@ -286,6 +293,15 @@ def agregar_observatorio(dados_lista):
     }
 
 
+def _baixar_pncp(ctx, url, timeout):
+    """PNCP lento: timeout próprio e uma nova tentativa antes de
+    declarar falha (a falha continua registrada, nunca escondida)."""
+    try:
+        return ctx.baixar_json(url, timeout=timeout)
+    except ErroFonte:
+        return ctx.baixar_json(url, timeout=timeout)
+
+
 class ColetorObservatorio(Coletor):
     nome = "observatorio"
     titulo = "Observatório de gastos das prefeituras (Maringá e Paiçandu)"
@@ -301,6 +317,7 @@ class ColetorObservatorio(Coletor):
                        (ctx.env.get("OBSERVATORIO_MODALIDADES") or "6,8,9").split(",")
                        if m.strip()]
         coletar_licitacoes = ctx.env.get("OBSERVATORIO_LICITACOES", "1") != "0"
+        timeout = float(ctx.env.get("OBSERVATORIO_TIMEOUT") or 60)
         fim = hoje_brasilia()
         inicio = fim - timedelta(days=dias)
         coletado_em = agora_iso()
@@ -324,7 +341,7 @@ class ColetorObservatorio(Coletor):
                        f"&pagina={pagina}&tamanhoPagina=50")
                 resultado.urls_consultadas.append(url)
                 try:
-                    resposta, _ = ctx.baixar_json(url)
+                    resposta, _ = _baixar_pncp(ctx, url, timeout)
                     novos = parse_contratos_prefeitura(
                         resposta, url, prefeitura, coletado_em)
                     brutos = len(_itens(resposta, url))
@@ -352,7 +369,7 @@ class ColetorObservatorio(Coletor):
                            f"&pagina={pagina}&tamanhoPagina=50")
                     resultado.urls_consultadas.append(url)
                     try:
-                        resposta, _ = ctx.baixar_json(url)
+                        resposta, _ = _baixar_pncp(ctx, url, timeout)
                         novos = parse_licitacoes_prefeitura(
                             resposta, url, prefeitura, coletado_em)
                         brutos = len(_itens(resposta, url))
