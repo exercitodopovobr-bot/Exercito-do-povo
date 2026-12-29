@@ -1,0 +1,116 @@
+# Robô estadual (Assembleias Legislativas) — Exército do Povo, roda todo dia no GitHub (grátis).
+# Um robô por esfera: federal 6h, estadual 6h20, municipal 6h40
+# (America/Sao_Paulo). A falha de um não derruba os outros: workflow,
+# cache, resumo e importação são próprios de cada esfera.
+#
+# ONDE SUBIR: no repositório real este arquivo fica em
+# .github/workflows/robo-estadual.yml (raiz), com a pasta robo/ também
+# na raiz. Neste pacote ele fica em cloudflare/github/.github/workflows/
+# só como espelho. Ao subir os três, APAGAR .github/workflows/robo-diario.yml
+# do repositório para o robô antigo não rodar duplicado (ver
+# robo/PUBLICACAO-tres-robos.md).
+name: Robô estadual (Assembleias Legislativas)
+
+on:
+  schedule:
+    - cron: "20 9 * * *"   # 09:20 UTC = 06:20 de Brasília
+  workflow_dispatch: {}    # botão "Run workflow" para rodar na mão
+
+permissions:
+  contents: write          # para commitar resumo-estadual.json atualizado
+
+concurrency:
+  group: robo-estadual     # duas rodadas da mesma esfera não se atropelam
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # A base do robô (robo.db) não vai para o repositório; o cache
+      # guarda a base DESTA esfera entre uma rodada e outra. O segundo
+      # restore-key semeia a primeira rodada a partir do cache do robô
+      # diário antigo (robo-dados-), se ele ainda existir.
+      - name: Restaurar base do robô estadual (cache)
+        uses: actions/cache@v4
+        with:
+          path: |
+            robo/dados/robo.db
+          key: robo-estadual-dados-${{ github.run_id }}
+          restore-keys: |
+            robo-estadual-dados-
+            robo-dados-
+
+      - name: Rodar o robô estadual (Assembleias Legislativas cadastradas (hoje ALEP/PR; UF sem fonte = sem_fonte honesto) (+ pautas estaduais))
+        id: robo
+        continue-on-error: true   # fonte que falhar não apaga dado anterior nem para as outras
+        env:
+          # UFs cadastradas no app, separadas por vírgula. UF sem fonte
+          # oficial coletável cadastrada em robo/coletores/esferas.py
+          # aparece como sem_fonte no resumo — nada é inventado.
+          ROBO_UFS_CADASTRADAS: ${{ vars.ROBO_UFS_CADASTRADAS || 'PR' }}
+        run: python3 robo/robo.py estadual
+
+      - name: Mostrar status da coleta estadual
+        if: always()
+        env:
+          ROBO_UFS_CADASTRADAS: ${{ vars.ROBO_UFS_CADASTRADAS || 'PR' }}
+        run: python3 robo/robo.py status estadual
+
+      - name: Commitar resumo-estadual.json e pautas-estadual.json se mudaram
+        if: always()
+        run: |
+          git config user.name "robo-exercito-do-povo"
+          git config user.email "exercitodopovobr@gmail.com"
+          for arquivo in robo/dados/resumo-estadual.json robo/dados/pautas-estadual.json; do
+            if [ -f "$arquivo" ]; then git add "$arquivo"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "resumo-estadual.json/pautas-estadual.json não mudaram; nada para commitar."
+          else
+            git commit -m "Robô estadual: dados oficiais atualizados ($(date -u +%F))"
+            # Outro robô de esfera pode ter commitado no meio: rebasa e
+            # tenta de novo (cada um commita só os arquivos da sua esfera).
+            enviado=0
+            for tentativa in 1 2 3; do
+              if git pull --rebase origin "${GITHUB_REF_NAME}" && git push; then
+                enviado=1
+                break
+              fi
+              echo "push falhou (tentativa $tentativa); tentando de novo..."
+              sleep 10
+            done
+            if [ "$enviado" != "1" ]; then
+              echo "::error::Não consegui commitar o resumo depois de 3 tentativas; a próxima rodada tenta de novo."
+              exit 1
+            fi
+          fi
+
+      # Importação própria desta esfera: pautas estaduais para POST /api/admin/pautas.
+      # ADMIN_SECRET só via secret do GitHub (nunca valor no código);
+      # a base da API pode ser trocada na variável EXERCITO_API_BASE_URL.
+      # Sem o secret, o passo avisa e não envia nada; coleta e resumo
+      # acima já ficaram prontos do mesmo jeito.
+      - name: Importar dados estadual para a API (admin)
+        id: importar
+        if: always()
+        continue-on-error: true
+        env:
+          ADMIN_SECRET: ${{ secrets.ADMIN_SECRET }}
+          ROBO_UFS_CADASTRADAS: ${{ vars.ROBO_UFS_CADASTRADAS || 'PR' }}
+          EXERCITO_API_BASE_URL: ${{ vars.EXERCITO_API_BASE_URL || 'https://exercito-do-povo.exercitodopovobr.workers.dev' }}
+        run: python3 robo/robo.py importar estadual
+
+      - name: Avisar se alguma fonte ou a importação falhou
+        if: steps.robo.outcome == 'failure' || steps.importar.outcome == 'failure'
+        run: |
+          echo "::warning::Robô estadual: alguma fonte oficial ou a importação falhou nesta rodada. O dado anterior foi mantido; veja o status acima. Os robôs das outras esferas não são afetados."

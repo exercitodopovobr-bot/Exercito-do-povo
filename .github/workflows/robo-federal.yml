@@ -1,0 +1,119 @@
+# Robô federal (Câmara, Senado, emendas, empresas, PNCP, Receita, TSE) — Exército do Povo, roda todo dia no GitHub (grátis).
+# Um robô por esfera: federal 6h, estadual 6h20, municipal 6h40
+# (America/Sao_Paulo). A falha de um não derruba os outros: workflow,
+# cache, resumo e importação são próprios de cada esfera.
+#
+# ONDE SUBIR: no repositório real este arquivo fica em
+# .github/workflows/robo-federal.yml (raiz), com a pasta robo/ também
+# na raiz. Neste pacote ele fica em cloudflare/github/.github/workflows/
+# só como espelho. Ao subir os três, APAGAR .github/workflows/robo-diario.yml
+# do repositório para o robô antigo não rodar duplicado (ver
+# robo/PUBLICACAO-tres-robos.md).
+name: Robô federal (Câmara, Senado, emendas, empresas, PNCP, Receita, TSE)
+
+on:
+  schedule:
+    - cron: "0 9 * * *"   # 09:00 UTC = 06:00 de Brasília
+  workflow_dispatch: {}    # botão "Run workflow" para rodar na mão
+
+permissions:
+  contents: write          # para commitar resumo-federal.json atualizado
+
+concurrency:
+  group: robo-federal     # duas rodadas da mesma esfera não se atropelam
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # A base do robô (robo.db) não vai para o repositório; o cache
+      # guarda a base DESTA esfera entre uma rodada e outra. O segundo
+      # restore-key semeia a primeira rodada a partir do cache do robô
+      # diário antigo (robo-dados-), se ele ainda existir.
+      - name: Restaurar base do robô federal (cache)
+        uses: actions/cache@v4
+        with:
+          path: |
+            robo/dados/robo.db
+            robo/dados/receita
+            robo/dados/transparencia
+            robo/dados/dinheiro
+          key: robo-federal-dados-${{ github.run_id }}
+          restore-keys: |
+            robo-federal-dados-
+            robo-dados-
+
+      - name: Rodar o robô federal (Câmara, Senado, Portal da Transparência/emendas, empresas que mais recebem, PNCP federal, Receita e TSE (+ pautas federais))
+        id: robo
+        continue-on-error: true   # fonte que falhar não apaga dado anterior nem para as outras
+        env:
+          # Segredo do Portal da Transparência (só o robô federal usa).
+          # Nome exato, com N: PORTAL_TRANSPARENCIA_API_KEY, cadastrado em
+          # Settings > Secrets and variables > Actions. A chave é o
+          # caminho preferencial; sem ela (ou se o Portal recusar, 401),
+          # o robô cai para o download oficial sem chave (plano B,
+          # 28/12/2026) e rotula a fonte no resumo — nenhum valor aqui.
+          TRANSPARENCIA_API_KEY: ${{ secrets.PORTAL_TRANSPARENCIA_API_KEY }}
+        run: python3 robo/robo.py federal
+
+      - name: Mostrar status da coleta federal
+        if: always()
+        run: python3 robo/robo.py status federal
+
+      - name: Commitar resumo-federal.json e pautas-federal.json se mudaram
+        if: always()
+        run: |
+          git config user.name "robo-exercito-do-povo"
+          git config user.email "exercitodopovobr@gmail.com"
+          for arquivo in robo/dados/resumo-federal.json robo/dados/pautas-federal.json; do
+            if [ -f "$arquivo" ]; then git add "$arquivo"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "resumo-federal.json/pautas-federal.json não mudaram; nada para commitar."
+          else
+            git commit -m "Robô federal: dados oficiais atualizados ($(date -u +%F))"
+            # Outro robô de esfera pode ter commitado no meio: rebasa e
+            # tenta de novo (cada um commita só os arquivos da sua esfera).
+            enviado=0
+            for tentativa in 1 2 3; do
+              if git pull --rebase origin "${GITHUB_REF_NAME}" && git push; then
+                enviado=1
+                break
+              fi
+              echo "push falhou (tentativa $tentativa); tentando de novo..."
+              sleep 10
+            done
+            if [ "$enviado" != "1" ]; then
+              echo "::error::Não consegui commitar o resumo depois de 3 tentativas; a próxima rodada tenta de novo."
+              exit 1
+            fi
+          fi
+
+      # Importação própria desta esfera: pautas federais para POST /api/admin/pautas.
+      # ADMIN_SECRET só via secret do GitHub (nunca valor no código);
+      # a base da API pode ser trocada na variável EXERCITO_API_BASE_URL.
+      # Sem o secret, o passo avisa e não envia nada; coleta e resumo
+      # acima já ficaram prontos do mesmo jeito.
+      - name: Importar dados federal para a API (admin)
+        id: importar
+        if: always()
+        continue-on-error: true
+        env:
+          ADMIN_SECRET: ${{ secrets.ADMIN_SECRET }}
+          EXERCITO_API_BASE_URL: ${{ vars.EXERCITO_API_BASE_URL || 'https://exercito-do-povo.exercitodopovobr.workers.dev' }}
+        run: python3 robo/robo.py importar federal
+
+      - name: Avisar se alguma fonte ou a importação falhou
+        if: steps.robo.outcome == 'failure' || steps.importar.outcome == 'failure'
+        run: |
+          echo "::warning::Robô federal: alguma fonte oficial ou a importação falhou nesta rodada. O dado anterior foi mantido; veja o status acima. Os robôs das outras esferas não são afetados."
