@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-28T23:56:04-03:00",
+  "geradoEm": "2026-12-29T07:36:57-03:00",
   "esfera": "municipal",
   "regra": "Pauta só de proposição/agenda oficial coletada, com fonte, link e data de coleta. Data de votação prevista só quando a agenda oficial dá. Esfera vazia = sem coleta/sem fonte, nunca pauta inventada.",
   "total": 50,
@@ -46,7 +46,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63886",
@@ -65,7 +65,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63885",
@@ -84,7 +84,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63884",
@@ -103,7 +103,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63883",
@@ -122,7 +122,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63882",
@@ -141,7 +141,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63881",
@@ -160,7 +160,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63880",
@@ -179,7 +179,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63879",
@@ -198,7 +198,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63878",
@@ -217,7 +217,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63877",
@@ -236,7 +236,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63874",
@@ -255,7 +255,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63872",
@@ -274,7 +274,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63871",
@@ -293,7 +293,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63869",
@@ -312,7 +312,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63868",
@@ -331,7 +331,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63866",
@@ -350,7 +350,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63865",
@@ -369,7 +369,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63864",
@@ -388,7 +388,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63862",
@@ -407,7 +407,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63861",
@@ -426,7 +426,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63859",
@@ -445,7 +445,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63857",
@@ -464,7 +464,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63855",
@@ -483,7 +483,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63854",
@@ -502,7 +502,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63852",
@@ -521,7 +521,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63851",
@@ -540,7 +540,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63850",
@@ -559,7 +559,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63849",
@@ -578,7 +578,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63848",
@@ -597,7 +597,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63847",
@@ -616,7 +616,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63846",
@@ -635,7 +635,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63845",
@@ -654,7 +654,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63844",
@@ -673,7 +673,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63843",
@@ -692,7 +692,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63842",
@@ -711,7 +711,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63841",
@@ -730,7 +730,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63840",
@@ -749,7 +749,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63839",
@@ -768,7 +768,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63838",
@@ -787,7 +787,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63818",
@@ -806,7 +806,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63813",
@@ -825,7 +825,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63812",
@@ -844,7 +844,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63811",
@@ -863,7 +863,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63810",
@@ -882,7 +882,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63808",
@@ -901,7 +901,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63807",
@@ -920,7 +920,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63806",
@@ -939,7 +939,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63805",
@@ -958,7 +958,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     },
     {
       "id": "maringa:63803",
@@ -977,7 +977,7 @@
       "fonte": "maringa",
       "linkOficial": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
       "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=50",
-      "coletadoEm": "2026-12-28T23:52:47-03:00"
+      "coletadoEm": "2026-12-29T07:27:04-03:00"
     }
   ]
 }
