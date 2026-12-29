@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-28T21:19:46-03:00",
+  "geradoEm": "2026-12-28T23:15:55-03:00",
   "esfera": "federal",
   "regra": "Só dado oficial com fonte e data. Sinal para olhar, nunca acusação. Seção vazia = ainda não coletado, não é zero.",
   "fontes": {
@@ -8,7 +8,7 @@
       "fonteOficial": "Dados Abertos da Câmara — https://dadosabertos.camara.leg.br/api/v2",
       "registrosNaBase": 1564,
       "ultimaColeta": {
-        "terminadoEm": "2026-12-28T21:19:08-03:00",
+        "terminadoEm": "2026-12-28T23:15:10-03:00",
         "status": "ok",
         "qtdRegistros": 1564,
         "erro": "",
@@ -22,7 +22,7 @@
       "fonteOficial": "Dados Abertos do Senado — https://legis.senado.leg.br/dadosabertos",
       "registrosNaBase": 5107,
       "ultimaColeta": {
-        "terminadoEm": "2026-12-28T21:19:26-03:00",
+        "terminadoEm": "2026-12-28T23:15:31-03:00",
         "status": "ok",
         "qtdRegistros": 5107,
         "erro": "",
@@ -38,13 +38,13 @@
       "fonteOficial": "API do Portal da Transparência — https://api.portaldatransparencia.gov.br; download oficial sem chave — https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares",
       "registrosNaBase": 12556,
       "ultimaColeta": {
-        "terminadoEm": "2026-12-28T21:19:29-03:00",
+        "terminadoEm": "2026-12-28T23:15:33-03:00",
         "status": "ok",
         "qtdRegistros": 12556,
         "erro": "",
         "avisos": [
           "fonte usada: download oficial sem chave (plano B) — API: nenhum dado do Portal da Transparência foi coletado. emendas página 1: HTTP 401  — {\"Erro na API\":\"Chave de API inválida!\"}",
-          "Portal da Transparência — download oficial: 12556 emendas dos anos 2025 e 2026 somadas do arquivo gerado pelo Portal em 2026-12-17 (95239 linhas no arquivo inteiro). É fotografia do arquivo, não o dado do dia da API."
+          "Portal da Transparência — download oficial: 12556 emendas dos anos 2025 e 2026 somadas do arquivo gerado pelo Portal em 2026-12-17 (95239 linhas no arquivo inteiro, zip reaproveitado do cache local). É fotografia do arquivo, não o dado do dia da API."
         ]
       }
     },
@@ -53,12 +53,12 @@
       "fonteOficial": "Portal da Transparência (CGU) — download oficial sem chave: renúncias fiscais por beneficiário (https://portaldatransparencia.gov.br/download-de-dados/renuncias) e emendas por favorecido",
       "registrosNaBase": 101,
       "ultimaColeta": {
-        "terminadoEm": "2026-12-28T21:19:34-03:00",
+        "terminadoEm": "2026-12-28T23:15:39-03:00",
         "status": "ok",
         "qtdRegistros": 101,
         "erro": "",
         "avisos": [
-          "renúncias fiscais por empresa: ano-calendário 2024 (arquivo mais recente publicado; gerado pelo Portal em 2024-11-28), 11732 beneficiários no arquivo. Dado anual com defasagem — não é o ano corrente.",
+          "renúncias fiscais por empresa: ano-calendário 2024 (arquivo mais recente publicado; gerado pelo Portal em 2024-11-28), 11732 beneficiários no arquivo, zip do cache local. Dado anual com defasagem — não é o ano corrente.",
           "emendas por favorecido: empresas (natureza empresarial privada) que mais receberam em 2025 e 2026, somadas do arquivo gerado pelo Portal em 2026-12-17, zip reaproveitado do cache. Fundo público, município e pessoa física fora do ranking de empresas.",
           "parte não coletada — renúncias 2026: HTTP 403 Forbidden — <?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>",
           "parte não coletada — renúncias 2025: HTTP 403 Forbidden — <?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>"
@@ -70,7 +70,7 @@
       "fonteOficial": "PNCP — https://pncp.gov.br/api/consulta",
       "registrosNaBase": 110,
       "ultimaColeta": {
-        "terminadoEm": "2026-12-28T21:19:41-03:00",
+        "terminadoEm": "2026-12-28T23:15:50-03:00",
         "status": "ok",
         "qtdRegistros": 110,
         "erro": "",
@@ -82,7 +82,7 @@
       "fonteOficial": "Demonstrativo de Gastos Tributários (DGT) — gov.br/receitafederal",
       "registrosNaBase": 1,
       "ultimaColeta": {
-        "terminadoEm": "2026-12-28T21:19:45-03:00",
+        "terminadoEm": "2026-12-28T23:15:54-03:00",
         "status": "ok",
         "qtdRegistros": 1,
         "erro": "",
@@ -94,7 +94,7 @@
       "fonteOficial": "Dados Abertos do TSE — https://dadosabertos.tse.jus.br",
       "registrosNaBase": 20989,
       "ultimaColeta": {
-        "terminadoEm": "2026-12-28T21:19:46-03:00",
+        "terminadoEm": "2026-12-28T23:15:55-03:00",
         "status": "ok",
         "qtdRegistros": 21017,
         "erro": "",
@@ -123,7 +123,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -139,7 +139,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -155,7 +155,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -171,7 +171,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -187,7 +187,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -203,7 +203,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -219,7 +219,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -235,7 +235,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -251,7 +251,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -267,7 +267,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -283,7 +283,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -299,7 +299,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -315,7 +315,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -331,7 +331,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -347,7 +347,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -363,7 +363,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -379,7 +379,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -395,7 +395,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -411,7 +411,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -427,7 +427,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         }
       ]
     },
@@ -463,7 +463,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -494,7 +494,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -525,7 +525,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -554,7 +554,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -583,7 +583,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -614,7 +614,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -643,7 +643,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -672,7 +672,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -701,7 +701,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -730,7 +730,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -759,7 +759,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -788,7 +788,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -817,7 +817,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -846,7 +846,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -875,7 +875,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -904,7 +904,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -933,7 +933,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -962,7 +962,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -991,7 +991,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -1020,7 +1020,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/materia/tramitando",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         }
       ]
     }
@@ -1049,7 +1049,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1064,7 +1064,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1079,7 +1079,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1094,7 +1094,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1109,7 +1109,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1124,7 +1124,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1139,7 +1139,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1154,7 +1154,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1169,7 +1169,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1184,7 +1184,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1199,7 +1199,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1214,7 +1214,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1229,7 +1229,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1244,7 +1244,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1260,7 +1260,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1276,7 +1276,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1292,7 +1292,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1308,7 +1308,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1323,7 +1323,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         },
         {
           "dados": {
@@ -1338,7 +1338,7 @@
           },
           "fonte": "camara",
           "url": "https://dadosabertos.camara.leg.br/api/v2/votacoes?itens=50&ordem=DESC&ordenarPor=dataHoraRegistro",
-          "coletadoEm": "2026-12-28T21:19:08-03:00"
+          "coletadoEm": "2026-12-28T23:15:10-03:00"
         }
       ]
     },
@@ -2314,7 +2314,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -3288,7 +3288,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -4246,7 +4246,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -5207,7 +5207,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -6161,7 +6161,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -7116,7 +7116,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -8072,7 +8072,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -9026,7 +9026,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -9979,7 +9979,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -10932,7 +10932,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -11888,7 +11888,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -12847,7 +12847,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -13811,7 +13811,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -14778,7 +14778,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -15733,7 +15733,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -16680,7 +16680,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -17629,7 +17629,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -18579,7 +18579,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -19530,7 +19530,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         },
         {
           "dados": {
@@ -20479,7 +20479,7 @@
           },
           "fonte": "senado",
           "url": "https://legis.senado.leg.br/dadosabertos/plenario/lista/votacao/20261029/20261228",
-          "coletadoEm": "2026-12-28T21:19:26-03:00"
+          "coletadoEm": "2026-12-28T23:15:31-03:00"
         }
       ]
     }
@@ -20526,7 +20526,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668573",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668572",
@@ -20545,7 +20545,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668572",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668571",
@@ -20564,7 +20564,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668571",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668570",
@@ -20583,7 +20583,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668570",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668569",
@@ -20602,7 +20602,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668569",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668568",
@@ -20621,7 +20621,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668568",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668567",
@@ -20640,7 +20640,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668567",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668563",
@@ -20659,7 +20659,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668563",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668560",
@@ -20678,7 +20678,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668560",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668558",
@@ -20697,7 +20697,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668558",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668562",
@@ -20716,7 +20716,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668562",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668559",
@@ -20735,7 +20735,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668559",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668557",
@@ -20754,7 +20754,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668557",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668556",
@@ -20773,7 +20773,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668556",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668554",
@@ -20792,7 +20792,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668554",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668555",
@@ -20811,7 +20811,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668555",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668553",
@@ -20830,7 +20830,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668553",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668566",
@@ -20849,7 +20849,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668566",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668565",
@@ -20868,7 +20868,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668565",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668552",
@@ -20887,7 +20887,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668552",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668551",
@@ -20906,7 +20906,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668551",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668550",
@@ -20925,7 +20925,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668550",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668549",
@@ -20944,7 +20944,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668549",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668548",
@@ -20963,7 +20963,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668548",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668547",
@@ -20982,7 +20982,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668547",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668546",
@@ -21001,7 +21001,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668546",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668545",
@@ -21020,7 +21020,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668545",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668544",
@@ -21039,7 +21039,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668544",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668543",
@@ -21058,7 +21058,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668543",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668542",
@@ -21077,7 +21077,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668542",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668540",
@@ -21096,7 +21096,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668540",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668539",
@@ -21115,7 +21115,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668539",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668538",
@@ -21134,7 +21134,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668538",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668537",
@@ -21153,7 +21153,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668537",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668535",
@@ -21172,7 +21172,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668535",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668534",
@@ -21191,7 +21191,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668534",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668533",
@@ -21210,7 +21210,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668533",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668532",
@@ -21229,7 +21229,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668532",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668531",
@@ -21248,7 +21248,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668531",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668530",
@@ -21267,7 +21267,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668530",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668529",
@@ -21286,7 +21286,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668529",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668528",
@@ -21305,7 +21305,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668528",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668527",
@@ -21324,7 +21324,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668527",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668526",
@@ -21343,7 +21343,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668526",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668525",
@@ -21362,7 +21362,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668525",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668524",
@@ -21381,7 +21381,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668524",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668523",
@@ -21400,7 +21400,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668523",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668522",
@@ -21419,7 +21419,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668522",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668521",
@@ -21438,7 +21438,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668521",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       },
       {
         "id": "camara:2668520",
@@ -21457,7 +21457,7 @@
         "fonte": "camara",
         "linkOficial": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2668520",
         "urlConsultada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?dataApresentacaoInicio=2026-10-29&itens=100&ordem=DESC&ordenarPor=id",
-        "coletadoEm": "2026-12-28T21:19:08-03:00"
+        "coletadoEm": "2026-12-28T23:15:10-03:00"
       }
     ]
   },
@@ -21575,7 +21575,7 @@
       "2025": 6310,
       "2026": 6246
     },
-    "coletadoEm": "2026-12-28T21:19:29-03:00",
+    "coletadoEm": "2026-12-28T23:15:33-03:00",
     "observacao": "Soma apenas das emendas já coletadas nesta base (coleta pode estar parcial — ver status). Por município só entra emenda com cidade única identificada no dado oficial; a maior parte do arquivo é \"Múltiplo\" ou \"Sem informação\" e não é atribuída a cidade nenhuma.",
     "porAutor": [
       {
@@ -22478,7 +22478,7 @@
     "contratosPncp": {
       "periodo": "contratos assinados de 2024-06-18 a 2026-12-25",
       "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-      "coletadoEm": "2026-12-28T21:19:41-03:00",
+      "coletadoEm": "2026-12-28T23:15:50-03:00",
       "observacao": "Amostra: soma só dos contratos federais publicados no PNCP que o robô já coletou (janela curta, coleta diária; o PNCP não ordena por valor) — não é ranking nacional nem o total que a empresa recebeu do governo. Valor global do contrato publicado, não necessariamente já pago.",
       "itens": [
         {
@@ -22546,7 +22546,7 @@
     "emendasFavorecido": {
       "periodo": "valor recebido em 2025 e 2026",
       "fonte": "Portal da Transparência — download oficial (emendas por favorecido)",
-      "coletadoEm": "2026-12-28T21:19:34-03:00",
+      "coletadoEm": "2026-12-28T23:15:39-03:00",
       "observacao": "Só empresas de natureza empresarial privada; fundo público, município, órgão e pessoa física ficam fora deste ranking. Receber emenda não é crime — número oficial para olhar.",
       "itens": [
         {
@@ -22562,7 +22562,7 @@
             2026
           ],
           "arquivoGeradoEm": "2026-12-17",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         },
         {
           "valor": 272528725.84,
@@ -22577,7 +22577,7 @@
             2026
           ],
           "arquivoGeradoEm": "2026-12-17",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         },
         {
           "valor": 175317167.59,
@@ -22592,7 +22592,7 @@
             2026
           ],
           "arquivoGeradoEm": "2026-12-17",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         },
         {
           "valor": 150078962.68,
@@ -22607,7 +22607,7 @@
             2026
           ],
           "arquivoGeradoEm": "2026-12-17",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         },
         {
           "valor": 138253169.45,
@@ -22622,7 +22622,7 @@
             2026
           ],
           "arquivoGeradoEm": "2026-12-17",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         },
         {
           "valor": 116537000.19,
@@ -22637,7 +22637,7 @@
             2026
           ],
           "arquivoGeradoEm": "2026-12-17",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         },
         {
           "valor": 72733482.63,
@@ -22652,7 +22652,7 @@
             2026
           ],
           "arquivoGeradoEm": "2026-12-17",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         },
         {
           "valor": 72081414.87,
@@ -22667,7 +22667,7 @@
             2026
           ],
           "arquivoGeradoEm": "2026-12-17",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         },
         {
           "valor": 57447937.62,
@@ -22682,7 +22682,7 @@
             2026
           ],
           "arquivoGeradoEm": "2026-12-17",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         },
         {
           "valor": 51220973.22,
@@ -22697,14 +22697,14 @@
             2026
           ],
           "arquivoGeradoEm": "2026-12-17",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         }
       ]
     },
     "renunciasFiscais": {
       "periodo": "ano-calendário 2024",
       "fonte": "Portal da Transparência — download oficial (renúncias fiscais por beneficiário, dados da Receita Federal)",
-      "coletadoEm": "2026-12-28T21:19:34-03:00",
+      "coletadoEm": "2026-12-28T23:15:39-03:00",
       "observacao": "Isenção/benefício fiscal declarado à Receita no ano — imposto que a empresa deixou de pagar por benefício previsto em lei, não dinheiro recebido. Arquivo anual com defasagem: o ano mostrado é o mais recente publicado pelo Portal.",
       "itens": [
         {
@@ -22715,7 +22715,7 @@
           "valor": 2559674226.0,
           "anoCalendario": 2024,
           "arquivoGeradoEm": "2024-11-28",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         },
         {
           "empresa": "MISC SERVICOS DE PETROLEO DO BRASIL LTDA.",
@@ -22725,7 +22725,7 @@
           "valor": 2050046937.0,
           "anoCalendario": 2024,
           "arquivoGeradoEm": "2024-11-28",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         },
         {
           "empresa": "TAM LINHAS AEREAS S/A.",
@@ -22735,7 +22735,7 @@
           "valor": 1620096934.0,
           "anoCalendario": 2024,
           "arquivoGeradoEm": "2024-11-28",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         },
         {
           "empresa": "SAMSUNG ELETRONICA DA AMAZONIA LTDA",
@@ -22745,7 +22745,7 @@
           "valor": 1292854454.0,
           "anoCalendario": 2024,
           "arquivoGeradoEm": "2024-11-28",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         },
         {
           "empresa": "STELLANTIS AUTOMOVEIS BRASIL LTDA.",
@@ -22755,7 +22755,7 @@
           "valor": 1102803243.0,
           "anoCalendario": 2024,
           "arquivoGeradoEm": "2024-11-28",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         },
         {
           "empresa": "GE CELMA LTDA.",
@@ -22765,7 +22765,7 @@
           "valor": 1066448085.0,
           "anoCalendario": 2024,
           "arquivoGeradoEm": "2024-11-28",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         },
         {
           "empresa": "COMEXPORT TRADING COMERCIO EXTERIOR LTDA",
@@ -22775,7 +22775,7 @@
           "valor": 1013925378.0,
           "anoCalendario": 2024,
           "arquivoGeradoEm": "2024-11-28",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         },
         {
           "empresa": "TRANSOCEAN BRASIL LTDA",
@@ -22785,7 +22785,7 @@
           "valor": 953957372.0,
           "anoCalendario": 2024,
           "arquivoGeradoEm": "2024-11-28",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         },
         {
           "empresa": "PETROLEO BRASILEIRO S A PETROBRAS",
@@ -22795,7 +22795,7 @@
           "valor": 815531763.0,
           "anoCalendario": 2024,
           "arquivoGeradoEm": "2024-11-28",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         },
         {
           "empresa": "CATERPILLAR BRASIL LTDA",
@@ -22805,7 +22805,7 @@
           "valor": 705704251.0,
           "anoCalendario": 2024,
           "arquivoGeradoEm": "2024-11-28",
-          "coletadoEm": "2026-12-28T21:19:34-03:00"
+          "coletadoEm": "2026-12-28T23:15:39-03:00"
         }
       ],
       "universo": {
@@ -22836,7 +22836,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -22855,7 +22855,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -22874,7 +22874,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -22893,7 +22893,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -22912,7 +22912,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -22931,7 +22931,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -22950,7 +22950,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -22969,7 +22969,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -22988,7 +22988,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23007,7 +23007,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23026,7 +23026,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23045,7 +23045,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23064,7 +23064,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23083,7 +23083,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23102,7 +23102,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23121,7 +23121,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23140,7 +23140,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23159,7 +23159,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23178,7 +23178,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23197,7 +23197,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261225&dataFinal=20261228&codigoModalidadeContratacao=6&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       }
     ]
   },
@@ -23220,7 +23220,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23238,7 +23238,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23256,7 +23256,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23274,7 +23274,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23292,7 +23292,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23310,7 +23310,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23328,7 +23328,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23346,7 +23346,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23364,7 +23364,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       },
       {
         "dados": {
@@ -23382,7 +23382,7 @@
         },
         "fonte": "pncp",
         "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261226&dataFinal=20261228&pagina=1&tamanhoPagina=10",
-        "coletadoEm": "2026-12-28T21:19:41-03:00"
+        "coletadoEm": "2026-12-28T23:15:50-03:00"
       }
     ]
   },
@@ -23390,7 +23390,7 @@
     "ano": 2026,
     "fonte": "receita",
     "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/relatorios/renuncia/gastos-tributarios-ploa/dgt-previsao-ploa-2026-quadros.xlsx/@@download/file",
-    "coletadoEm": "2026-12-28T21:19:45-03:00",
+    "coletadoEm": "2026-12-28T23:15:54-03:00",
     "observacao": "Estimativas oficiais da Receita Federal (projeção do PLOA), não é dinheiro pago; é imposto que o governo deixa de cobrar.",
     "totaisPorFuncao": [
       {
