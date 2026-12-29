@@ -380,6 +380,16 @@ const verificado = () => S.emailOk;
    é apagado na abertura. */
 try{ localStorage.removeItem("edp-token"); }catch(e){}
 let ONLINE = false;
+/* Estado da conexão p/ rótulo: "verificando" até /api/saude responder
+   — nunca afirmar "fora do ar" antes de conferir (29/12/2026 o
+   rodapé dizia fora do ar com a API respondendo). */
+let CONEXAO = "verificando";   // verificando | online | offline
+function textoConexao(){
+  return CONEXAO === "online" ? "Servidor conectado."
+    : CONEXAO === "offline"
+      ? "Servidor fora do ar: leitura liberada, cadastro e voto indisponíveis."
+      : "Verificando conexão com o servidor…";
+}
 let conta = null;          // {email, celularMascarado, emailOk, celularOk, podeVotar, uf, municipio}
 let placares = {};         // pautaId -> {favor, contra, total}
 let pautasOnline = null;   // pautas vindas de /api/pautas (null = ainda não buscou)
@@ -398,6 +408,9 @@ async function api(caminho, metodo, corpo){
   });
   let dados = {};
   try{ dados = await r.json(); }catch(e){}
+  /* Resposta do servidor (mesmo erro de regra, ex. 401) prova que ele
+     está no ar: o rótulo nunca fica "fora do ar" com dado chegando. */
+  if(CONEXAO !== "online"){ ONLINE = true; CONEXAO = "online"; }
   if(!r.ok){
     const e = new Error(dados.mensagem || dados.erro || "Algo não deu certo. Tente de novo.");
     e.status = r.status;
@@ -656,15 +669,26 @@ const TEXTO_GUARDADO = "Guardamos só e-mail, celular, região e o CPF como hash
    da conexão e o que guardamos viram linha no rodapé legal. */
 function pintarBanner(){ /* mantido p/ chamadas antigas; sem faixa */ }
 async function detectarBackend(){
-  if(!location.protocol.startsWith("http")){ pintarBanner(); return; } // arquivo isolado: fora do ar
-  try{
-    const ctrl = new AbortController();
-    const t = setTimeout(()=>ctrl.abort(), 2500);
-    const r = await fetch("/api/saude", {signal: ctrl.signal, credentials:"same-origin"});
-    clearTimeout(t);
-    if(r.ok){ ONLINE = true; }
-  }catch(e){ ONLINE = false; }
+  if(!location.protocol.startsWith("http")){
+    CONEXAO = "offline"; pintarBanner(); return; // arquivo isolado
+  }
+  /* Duas tentativas com folga: servidor frio/lento não vira "fora do
+     ar" para sempre. Assim que a saúde responde, redesenha já — o
+     rótulo não espera conta/pautas/votos carregarem. */
+  for(let tentativa = 0; tentativa < 2 && !ONLINE; tentativa++){
+    try{
+      const ctrl = new AbortController();
+      const t = setTimeout(()=>ctrl.abort(), 6000);
+      const r = await fetch("/api/saude", {signal: ctrl.signal, credentials:"same-origin"});
+      clearTimeout(t);
+      if(r.ok){ ONLINE = true; }
+    }catch(e){ /* tenta de novo antes de declarar fora do ar */ }
+    if(!ONLINE && tentativa === 0)
+      await new Promise(res => setTimeout(res, 800));
+  }
+  CONEXAO = ONLINE ? "online" : "offline";
   pintarBanner();
+  redesenharAtual();
   if(ONLINE){
     /* Conta primeiro (região manda nos escopos); o resto em paralelo. */
     await carregarConta();
@@ -1068,8 +1092,7 @@ function rodapeLegal(){
     <button onclick="ir('termos')">Termos de uso</button>
     <button onclick="ir('metodologia')">Metodologia e correção</button>
   </nav>
-  <p class="fonte" style="text-align:center">${ONLINE
-    ? "Servidor conectado." : "Servidor fora do ar: leitura liberada, cadastro e voto indisponíveis."}
+  <p class="fonte" style="text-align:center">${textoConexao()}
     ${TEXTO_GUARDADO}</p>`;
 }
 function travaVoto(){
@@ -1431,9 +1454,9 @@ TELAS.abertura = () => {
     ${naoPartidoHTML()}
     <button class="btn block" onclick="entrar()">Entrar e olhar</button>
     <p class="small muted" style="text-align:center;margin-top:14px">
-      ${ONLINE
-        ? "Só vota quem tem o <b>e-mail confirmado</b>. Seu voto é secreto."
-        : "Servidor fora do ar: leitura liberada, cadastro e voto indisponíveis."}</p>
+      ${CONEXAO === "offline"
+        ? "Servidor fora do ar: leitura liberada, cadastro e voto indisponíveis."
+        : "Só vota quem tem o <b>e-mail confirmado</b>. Seu voto é secreto."}</p>
     ${rodapeLegal()}`;
 };
 function entrar(){ S.entrou = true; salvar(); ir("votar"); }
