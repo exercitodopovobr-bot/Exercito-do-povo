@@ -106,6 +106,43 @@ function nivelLocalPauta(p) {
     : "Brasil";
   return { nivel, local };
 }
+// Explicação em linguagem simples da pauta (29/12/2026): o robô
+// importa título comum + explicação estruturada dentro do campo
+// texto já existente, com marcador, sem migração. Aqui o marcador é
+// separado: texto volta a ser a ementa oficial completa e a
+// explicação sai em campos próprios. Pauta antiga sem marcador
+// segue como estava (o app gera a explicação de reserva).
+const MARCADOR_EXPLICACAO = "EDP_EXPLICACAO_V1:";
+function separarExplicacao(textoBruto) {
+  const texto = String(textoBruto || "");
+  if (!texto.startsWith(MARCADOR_EXPLICACAO))
+    return { texto, explicacao: null, codigo_oficial: null, autor: null };
+  try {
+    const explicacao = JSON.parse(texto.slice(MARCADOR_EXPLICACAO.length));
+    if (!explicacao || typeof explicacao !== "object")
+      return { texto, explicacao: null, codigo_oficial: null, autor: null };
+    return {
+      texto: String(explicacao.ementaOficial || ""),
+      explicacao,
+      codigo_oficial: explicacao.codigoOficial || null,
+      autor: explicacao.autor || null };
+  } catch {
+    return { texto, explicacao: null, codigo_oficial: null, autor: null };
+  }
+}
+function pautaPublica(p, placarPauta) {
+  const { nivel, local } = nivelLocalPauta(p);
+  const sep = separarExplicacao(p.texto);
+  return { id: p.id, esfera: p.esfera, nivel, local,
+    titulo: p.titulo, texto: sep.texto, explicacao: sep.explicacao,
+    codigo_oficial: sep.codigo_oficial, autor: sep.autor,
+    fonte: p.fonte, data_fonte: p.data_fonte, prazo: p.prazo,
+    uf: p.uf ?? null, municipio: p.municipio ?? null, tema: p.tema ?? null,
+    fonte_url: p.fonte_url ?? null, data_prevista: p.data_prevista ?? null,
+    situacao: p.situacao ?? (p.ativa ? "aberta" : "encerrada"),
+    id_oficial: p.id_oficial ?? null, placar: placarPauta };
+}
+
 // Fontes oficiais de onde o robô pode importar gasto de prefeitura.
 // Declaradas mesmo com a tabela vazia, p/ a tela não prometer o que
 // ainda não chegou.
@@ -114,6 +151,59 @@ const FONTES_OBSERVATORIO = [
   "Portal da Transparência do município",
   "Tribunal de Contas do Estado (TCE)"
 ];
+
+// Área do contrato do Observatório (filtro da tela, pedido 29/12/2026).
+// Mesma regra transparente do robô e do app, sem chute:
+//   1. unidade/órgão comprador do PNCP, quando indica área específica;
+//   2. categoria do processo do PNCP, quando temática;
+//   3. palavras do objeto; 4. unidade de gestão -> Administração;
+//   5. sem segurança -> "outras" (Outras / não classificada).
+// Registro antigo, importado antes das áreas, é classificado aqui na
+// leitura a partir de órgão+objeto — a tela não quebra e nada precisa
+// ser reimportado para o filtro funcionar. A migração opcional
+// migracao-observatorio-areas.sql guarda unidade/categoria/area; sem
+// ela, a unidade importada fica junto do órgão e a área é calculada.
+const AREAS_OBSERVATORIO = [["saude", "Saúde"], ["educacao", "Educação"], ["obras", "Obras e infraestrutura"], ["transporte", "Transporte e mobilidade"], ["tecnologia", "Tecnologia"], ["assistencia", "Assistência social"], ["cultura", "Cultura e esporte"], ["meioambiente", "Meio ambiente"], ["seguranca", "Segurança"], ["administracao", "Administração"], ["outras", "Outras / não classificada"]];
+const AREA_ROTULOS = Object.fromEntries(AREAS_OBSERVATORIO);
+const PRIORIDADE_AREA = ["saude", "educacao", "assistencia", "seguranca", "meioambiente", "cultura", "transporte", "tecnologia", "obras", "administracao"];
+const PALAVRAS_AREA = {"saude": ["saude", "hospital", "upa", "ubs", "unidade basica", "pronto atendimento", "pronto socorro", "samu", "ambulator", "clinic", "medicament", "farmacia", "vacina", "enfermagem", "medic", "odontolog", "caps", "fisioterapia", "hemocentro", "vigilancia sanitaria", "epidemiolog", "zoonoses", "exames laboratoriais", "atencao basica", "saude mental"], "educacao": ["educacao", "escola", "escolar", "ensino", "creche", "cmei", "aluno", "merenda", "professor", "pedagog", "alfabetiza", "transporte escolar", "biblioteca escolar", "material escolar", "uniforme escolar"], "obras": ["obras", "infraestrutura", "paviment", "asfalt", "recape", "calcada", "drenagem", "saneamento", "esgoto", "abastecimento de agua", "construcao", "reforma predial", "edificacao", "ponte", "viaduto", "iluminacao publica", "urbanismo", "habitacao", "moradia", "engenharia", "arquitetura", "terraplenagem", "galeria pluvial", "meio fio", "tapa buraco", "manutencao predial", "servicos de engenharia"], "transporte": ["transporte", "mobilidade", "transito", "onibus", "frota", "veiculo", "combustivel", "semaforo", "sinalizacao viaria", "ciclovia", "terminal rodoviario", "estacionamento", "locacao de veiculos"], "tecnologia": ["tecnologia", "informatica", "software", "sistema de informacao", "plataforma digital", "smart", "internet", "computador", "notebook", "telefonia", "telecomunicacao", "digitaliza", "licenca de uso", "computacao em nuvem", "terminais inteligentes", "rede de computadores"], "assistencia": ["assistencia social", "cras", "creas", "acolhimento", "idoso", "conselho tutelar", "bolsa familia", "cadunico", "vulnerabilidade", "casa de passagem", "albergue", "situacao de rua", "auxilio funeral", "cesta basica", "banco de alimentos", "seguranca alimentar", "crianca e adolescente"], "cultura": ["cultura", "esporte", "lazer", "teatro", "museu", "festival", "ginasio", "quadra poliesportiva", "turismo", "patrimonio historico", "banda municipal", "orquestra", "biblioteca publica", "evento cultural"], "meioambiente": ["meio ambiente", "ambiental", "parque", "arborizacao", "poda de arvores", "residuos", "coleta de lixo", "reciclagem", "aterro sanitario", "limpeza urbana", "varricao", "agricultura", "agropecuaria", "produtor rural", "protecao animal", "bem estar animal", "nascente", "sustentabilidade"], "seguranca": ["seguranca publica", "guarda municipal", "policia", "defesa civil", "bombeiro", "videomonitoramento", "cameras de seguranca", "patrulha", "ordem publica"], "administracao": ["administracao", "fazenda", "financas", "gabinete", "procuradoria", "juridico", "recursos humanos", "gestao de pessoas", "planejamento", "almoxarifado", "contabilidade", "tributos", "arrecadacao", "comunicacao social", "publicidade", "imprensa", "ouvidoria", "controladoria", "previdencia", "folha de pagamento", "material de expediente", "papelaria"]};
+const CATEGORIA_AREA = {"informatica": "tecnologia", "obras": "obras", "servicos de engenharia": "obras", "servicos de saude": "saude"};
+const semAcento = t => String(t || "").normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function pontosArea(texto) {
+  const limpo = " " + semAcento(texto).replace(/[^a-z0-9]+/g, " ") + " ";
+  const pontos = {};
+  for (const [area, palavras] of Object.entries(PALAVRAS_AREA)) {
+    const acertos = palavras.filter(p => limpo.includes(" " + p)).length;
+    if (acertos) pontos[area] = acertos;
+  }
+  return pontos;
+}
+function melhorArea(pontos, excluir = []) {
+  const candidatos = Object.keys(pontos).filter(a => !excluir.includes(a));
+  if (!candidatos.length) return null;
+  return candidatos.sort((a, b) => pontos[b] - pontos[a] ||
+    PRIORIDADE_AREA.indexOf(a) - PRIORIDADE_AREA.indexOf(b))[0];
+}
+function classificarArea(unidade, orgao, categoria, objeto) {
+  const pontosUnidade = pontosArea([unidade, orgao].filter(Boolean).join(" "));
+  const especifica = melhorArea(pontosUnidade, ["administracao"]);
+  if (especifica) return { area: especifica, base: "unidade" };
+  const categoriaLimpa = semAcento(categoria).trim();
+  for (const [chave, area] of Object.entries(CATEGORIA_AREA))
+    if (categoriaLimpa.startsWith(chave)) return { area, base: "categoria" };
+  const doObjeto = melhorArea(pontosArea(objeto), ["administracao"]);
+  if (doObjeto) return { area: doObjeto, base: "objeto" };
+  if (pontosUnidade.administracao || pontosArea(objeto).administracao)
+    return { area: "administracao", base: "gestao" };
+  return { area: "outras", base: "nenhuma" };
+}
+const ORDENS_OBSERVATORIO = {
+  "valor-desc": "valor DESC, data_contrato DESC, id DESC",
+  "valor-asc": "valor ASC, data_contrato DESC, id DESC",
+  "data-desc": "data_contrato DESC, valor DESC, id DESC",
+  "data-asc": "data_contrato ASC, valor DESC, id DESC",
+};
 
 const enc = new TextEncoder();
 
@@ -377,6 +467,25 @@ async function colunasPautas(env) {
   cacheColunasPautas.set(env.DB, { quando: Date.now(), promessa });
   return promessa;
 }
+// Colunas de área do Observatório (migração opcional
+// migracao-observatorio-areas.sql): sem elas, leitura e importação
+// seguem funcionando — a área é calculada de órgão+objeto e a unidade
+// importada fica junto do órgão. Com elas, unidade/categoria/area são
+// guardadas como vieram do robô (área antiga nula continua calculada).
+const cacheColunasObservatorio = new WeakMap();
+async function colunasObservatorio(env) {
+  const c = cacheColunasObservatorio.get(env.DB);
+  if (c && Date.now() - c.quando < 60000) return c.promessa;
+  const promessa = (async () => {
+    try {
+      const cols = await qAll(env, "PRAGMA table_info(observatorio_contratos)");
+      const nomes = new Set(cols.map(x => x.name));
+      return ["unidade", "categoria", "area"].every(n => nomes.has(n));
+    } catch { return false; }
+  })();
+  cacheColunasObservatorio.set(env.DB, { quando: Date.now(), promessa });
+  return promessa;
+}
 // No banco que já está no ar, email/celular antigos são NOT NULL UNIQUE
 // e não dá para gravar NULL neles sem reconstruir a tabela. Depois de
 // cifrar, a coluna antiga guarda só este marcador (o hash, que já fica
@@ -572,14 +681,7 @@ async function api(req, env, url) {
       }
     }
     const pautas = linhas.map(p => {
-      const { nivel, local } = nivelLocalPauta(p);
-      const item = { id: p.id, esfera: p.esfera, nivel, local,
-        titulo: p.titulo, texto: p.texto,
-        fonte: p.fonte, data_fonte: p.data_fonte, prazo: p.prazo,
-        uf: p.uf ?? null, municipio: p.municipio ?? null, tema: p.tema ?? null,
-        fonte_url: p.fonte_url ?? null, data_prevista: p.data_prevista ?? null,
-        situacao: p.situacao ?? (p.ativa ? "aberta" : "encerrada"),
-        id_oficial: p.id_oficial ?? null, placar: placares.get(p.id) };
+      const item = pautaPublica(p, placares.get(p.id));
       if (votadas) item.ja_votei = votadas.has(p.id);
       return item;
     });
@@ -590,36 +692,102 @@ async function api(req, env, url) {
     // Gasto de prefeitura só com dado importado da fonte oficial pelo
     // robô. Sem dado: lista vazia honesta, com as fontes declaradas —
     // nunca número inventado nem estimativa disfarçada.
+    // Filtro por área (?area=saude|educacao|...|todas) e ordenação
+    // (?ordem=valor-desc|valor-asc|data-desc|data-asc; padrão maiores
+    // valores). A área de cada contrato vem guardada (migração de
+    // áreas) ou é calculada aqui de unidade/órgão/categoria/objeto —
+    // registro antigo aparece classificado sem reimportação.
     const q = url.searchParams;
     const limite = Math.min(200, Math.max(1, parseInt(q.get("limit") || "50", 10) || 50));
     const deslocamento = Math.max(0, parseInt(q.get("offset") || "0", 10) || 0);
+    const areaFiltro = (q.get("area") || "todas").trim().toLowerCase();
+    if (areaFiltro !== "todas" && !AREA_ROTULOS[areaFiltro])
+      throw new ErroApi(400, "Essa área não confere.", "area_invalida");
+    const ordem = (q.get("ordem") || "valor-desc").trim().toLowerCase();
+    if (!ORDENS_OBSERVATORIO[ordem])
+      throw new ErroApi(400, "Essa ordem não confere. Use valor-desc, valor-asc, data-desc ou data-asc.", "ordem_invalida");
     const onde = [], binds = [];
     const ufFiltro = ufNorm(q.get("uf"));
     if (q.get("uf") && !ufFiltro) throw new ErroApi(400, "Essa UF não confere.", "uf_invalida");
     if (ufFiltro) { onde.push("uf=?"); binds.push(ufFiltro); }
     if (q.get("municipio")) { onde.push("municipio=? COLLATE NOCASE"); binds.push(q.get("municipio").trim()); }
     const filtro = onde.length ? " WHERE " + onde.join(" AND ") : "";
-    const vazio = { contratos: [], total: 0, limit: limite, offset: deslocamento,
+    const regraArea = "Área pela unidade/órgão comprador do PNCP; sem indicação nela, pela categoria do processo; depois pelas palavras do objeto; sem segurança, Outras / não classificada. Classificação nossa, não oficial da prefeitura.";
+    const vazio = { contratos: [], total: 0, total_sem_filtro_area: 0,
+      uf: ufFiltro, municipio: q.get("municipio") ? q.get("municipio").trim() : null,
+      total_valor_filtro: 0, areas: [], area_filtro: areaFiltro, ordem,
+      regra_area: regraArea, limit: limite, offset: deslocamento,
       tem_mais: false, fontes: [], fontes_previstas: FONTES_OBSERVATORIO,
       atualizado_em: null,
       mensagem: "Ainda não há gasto de prefeitura importado aqui. Quando o robô trouxer dado da fonte oficial, ele aparece nesta lista com fonte e data." };
-    let totalLinha, linhas, fontesLinhas;
+    let linhas, fontesLinhas;
     try {
-      totalLinha = await q1(env, "SELECT COUNT(*) AS n, MAX(atualizado_em) AS atualizado FROM observatorio_contratos" + filtro, ...binds);
+      const comAreas = await colunasObservatorio(env);
+      const colunas = "id, municipio, uf, orgao, fornecedor, objeto, valor, data_contrato, fonte, fonte_url, data_fonte, atualizado_em" +
+        (comAreas ? ", unidade, categoria, area" : "");
+      // Classificar/filtrar/ordenar exige olhar os contratos da cidade
+      // inteira (janela de coleta municipal: centenas). Teto de leitura
+      // alto e declarado; a página devolvida continua limitada.
       linhas = await qAll(env,
-        `SELECT id, municipio, uf, orgao, fornecedor, objeto, valor, data_contrato, fonte, fonte_url, data_fonte, atualizado_em FROM observatorio_contratos${filtro} ORDER BY data_contrato DESC, id DESC LIMIT ? OFFSET ?`,
-        ...binds, limite, deslocamento);
+        `SELECT ${colunas} FROM observatorio_contratos${filtro} ORDER BY id DESC LIMIT 10000`,
+        ...binds);
       fontesLinhas = await qAll(env,
         "SELECT DISTINCT fonte FROM observatorio_contratos" + filtro + " ORDER BY fonte", ...binds);
     } catch (e) {
       if (/no such table/i.test(String(e && e.message || e))) return responder(200, vazio);
       throw e;
     }
-    if (!totalLinha.n) return responder(200, vazio);
-    return responder(200, { contratos: linhas, total: totalLinha.n, limit: limite,
-      offset: deslocamento, tem_mais: deslocamento + linhas.length < totalLinha.n,
+    if (!linhas.length) return responder(200, vazio);
+    const classificados = linhas.map(c => {
+      const guardada = AREA_ROTULOS[c.area] ? c.area : null;
+      const calculada = guardada ? null :
+        classificarArea(c.unidade, c.orgao, c.categoria, c.objeto);
+      const area = guardada || calculada.area;
+      return { ...c, unidade: c.unidade ?? null, categoria: c.categoria ?? null,
+        area, area_rotulo: AREA_ROTULOS[area],
+        area_base: guardada ? "importada" : calculada.base };
+    });
+    const porArea = new Map();
+    for (const c of classificados) {
+      const a = porArea.get(c.area) || { area: c.area, rotulo: c.area_rotulo,
+        contratos: 0, total: 0 };
+      a.contratos++; a.total = Math.round((a.total + (Number(c.valor) || 0)) * 100) / 100;
+      porArea.set(c.area, a);
+    }
+    const areas = [...porArea.values()].sort((a, b) =>
+      (a.area === "outras") - (b.area === "outras") ||
+      b.contratos - a.contratos || a.rotulo.localeCompare(b.rotulo, "pt-BR"));
+    const filtrados = areaFiltro === "todas" ? classificados
+      : classificados.filter(c => c.area === areaFiltro);
+    const dataDe = c => String(c.data_contrato || "");
+    // Contrato sem data vai para o fim nas duas ordens de data.
+    const cmpData = (a, b, crescente) => {
+      if (!dataDe(a) && !dataDe(b)) return 0;
+      if (!dataDe(a)) return 1;
+      if (!dataDe(b)) return -1;
+      return crescente ? dataDe(a).localeCompare(dataDe(b))
+        : dataDe(b).localeCompare(dataDe(a));
+    };
+    const ordenados = [...filtrados].sort((a, b) => {
+      if (ordem === "valor-asc") return a.valor - b.valor || cmpData(a, b, false) || b.id - a.id;
+      if (ordem === "data-desc") return cmpData(a, b, false) || b.valor - a.valor || b.id - a.id;
+      if (ordem === "data-asc") return cmpData(a, b, true) || b.valor - a.valor || b.id - a.id;
+      return b.valor - a.valor || cmpData(a, b, false) || b.id - a.id;
+    });
+    const pagina = ordenados.slice(deslocamento, deslocamento + limite);
+    return responder(200, { contratos: pagina, total: filtrados.length,
+      uf: ufFiltro, municipio: q.get("municipio") ? q.get("municipio").trim() : null,
+      total_sem_filtro_area: classificados.length,
+      total_valor_filtro: Math.round(
+        filtrados.reduce((soma, c) => soma + (Number(c.valor) || 0), 0) * 100) / 100,
+      areas, area_filtro: areaFiltro, ordem, regra_area: regraArea,
+      limit: limite, offset: deslocamento,
+      tem_mais: deslocamento + pagina.length < filtrados.length,
       fontes: fontesLinhas.map(x => x.fonte), fontes_previstas: FONTES_OBSERVATORIO,
-      atualizado_em: totalLinha.atualizado });
+      atualizado_em: classificados.reduce(
+        (mx, c) => c.atualizado_em > (mx || "") ? c.atualizado_em : mx, null),
+      ...(filtrados.length ? {} : { mensagem:
+        "Nenhum contrato coletado nesta área. As outras áreas continuam nos filtros acima." }) });
   }
   if (metodo === "GET" && caminho === "/api/dinheiro") {
     // Agregados da tela Dinheiro importados pelo robô federal da
@@ -667,6 +835,93 @@ async function api(req, env, url) {
     try { conteudo = JSON.parse(linha.conteudo); } catch {}
     return responder(200, { fichas: conteudo ? conteudo.fichas : null,
       atualizado_em: linha.atualizado_em });
+  }
+  if (metodo === "GET" && caminho === "/api/meus-votos") {
+    // Pautas em que a conta votou, nas três esferas, para o Espelho
+    // nunca perder voto registrado. participacoes prova QUE votou,
+    // sem a escolha — a escolha continua secreta e só aparece no
+    // aparelho onde a pessoa votou (comprovante local).
+    const usuario = await usuarioDaSessao(env, req);
+    const linhas = await qAll(env,
+      `SELECT p.*, pa.criado_em AS participacao_em
+         FROM participacoes pa JOIN pautas p ON p.id=pa.pauta_id
+        WHERE pa.usuario_id=? ORDER BY pa.criado_em DESC, p.id`,
+      usuario.id);
+    const placares = new Map(linhas.map(p =>
+      [p.id, { pauta_id: p.id, favor: 0, contra: 0, total: 0 }]));
+    if (linhas.length) {
+      const marcadores = linhas.map(() => "?").join(",");
+      for (const v of await qAll(env,
+        `SELECT pauta_id, escolha, COUNT(*) AS n FROM votos
+          WHERE pauta_id IN (${marcadores}) GROUP BY pauta_id, escolha`,
+        ...linhas.map(p => p.id))) {
+        const pl = placares.get(v.pauta_id);
+        if (pl) { pl[v.escolha] = v.n; pl.total += v.n; }
+      }
+    }
+    const pautas = linhas.map(p => ({
+      ...pautaPublica(p, placares.get(p.id)),
+      ja_votei: true, participacao_em: p.participacao_em }));
+    const porEsfera = { federal: 0, estadual: 0, municipal: 0 };
+    for (const pauta of pautas)
+      if (porEsfera[pauta.nivel] != null) porEsfera[pauta.nivel]++;
+    return responder(200, { pautas, total: pautas.length,
+      por_esfera: porEsfera,
+      mensagem: "A escolha de cada voto não volta do servidor: " +
+        "participação e escolha ficam separadas para o voto " +
+        "continuar secreto." });
+  }
+  if (metodo === "GET" && caminho === "/api/votos-politicos") {
+    // Votos nominais de deputados estaduais / vereadores importados
+    // pelo robô da esfera (dados_publicos, sem migração). A região
+    // pedida precisa conferir com a do bloco: dado do Paraná/
+    // Maringá nunca aparece como se fosse de outro lugar.
+    const q = url.searchParams;
+    const esfera = normalizarEsfera(q.get("esfera"));
+    if (!esfera || esfera === "federal")
+      throw new ErroApi(400,
+        "Esfera não confere. Use estadual ou municipal.",
+        "esfera_invalida");
+    const uf = ufNorm(q.get("uf"));
+    if (q.get("uf") && !uf)
+      throw new ErroApi(400, "Essa UF não confere.", "uf_invalida");
+    const municipio = municipioNorm(q.get("municipio"));
+    if (q.get("municipio") && municipio === undefined)
+      throw new ErroApi(400, "Esse município não parece certo.",
+        "municipio_invalido");
+    if (esfera === "estadual" && !uf)
+      throw new ErroApi(400, "Diga a UF do estado.", "regiao_incompleta");
+    if (esfera === "municipal" && (!uf || !municipio))
+      throw new ErroApi(400, "Diga UF e município da cidade.",
+        "regiao_incompleta");
+    const chave = esfera === "estadual" ? "votos-estadual"
+                                        : "votos-municipal";
+    const vazio = { esfera, uf, municipio: municipio || null,
+      bloco: null, atualizado_em: null,
+      mensagem: "Ainda não há voto nominal coletado para esta " +
+        "região. Quando o robô trouxer da fonte oficial, aparece " +
+        "com fonte e data — dado de outro lugar não entra aqui." };
+    let linha;
+    try {
+      linha = await q1(env,
+        "SELECT chave, conteudo, atualizado_em FROM dados_publicos " +
+        "WHERE chave=?", chave);
+    } catch (e) {
+      if (/no such table/i.test(String(e && e.message || e)))
+        return responder(200, vazio);
+      throw e;
+    }
+    if (!linha) return responder(200, vazio);
+    let bloco = null;
+    try { bloco = JSON.parse(linha.conteudo); } catch {}
+    const mesmaRegiao = bloco && bloco.esfera === esfera &&
+      String(bloco.uf || "").toUpperCase() === uf &&
+      (esfera === "estadual" ||
+       chaveMunicipio(uf, String(bloco.municipio || "")) ===
+         chaveMunicipio(uf, municipio));
+    if (!mesmaRegiao) return responder(200, vazio);
+    return responder(200, { esfera, uf, municipio: municipio || null,
+      bloco, atualizado_em: linha.atualizado_em });
   }
   if (metodo === "GET" && partes.length === 4 && partes[0] === "api" && partes[1] === "pautas" && partes[3] === "placar") {
     if (!await q1(env, "SELECT 1 AS x FROM pautas WHERE id=? AND ativa=1", partes[2]))
@@ -970,29 +1225,52 @@ async function api(req, env, url) {
       const fonteUrl = c.fonte_url ? String(c.fonte_url).trim().slice(0, 500) : null;
       if (fonteUrl && !/^https:\/\//.test(fonteUrl))
         throw new ErroApi(400, `Contrato ${i + 1}: fonte_url precisa ser https.`, "contrato_invalido");
+      const area = c.area ? String(c.area).trim().toLowerCase() : null;
+      if (area && !AREA_ROTULOS[area])
+        throw new ErroApi(400, `Contrato ${i + 1}: área não confere.`, "area_invalida");
       return { chave_externa: c.chave_externa ? String(c.chave_externa).trim().slice(0, 200) : null,
         municipio: regiao.municipio, uf: regiao.uf,
         orgao: c.orgao ? String(c.orgao).trim().slice(0, 200) : null,
+        unidade: c.unidade ? String(c.unidade).trim().slice(0, 200) : null,
+        categoria: c.categoria ? String(c.categoria).trim().slice(0, 100) : null,
+        // Sem área do robô, classifica aqui pela mesma regra.
+        area: area || classificarArea(c.unidade, c.orgao, c.categoria, objeto).area,
         fornecedor: c.fornecedor ? String(c.fornecedor).trim().slice(0, 200) : null,
         objeto, valor,
         data_contrato: c.data_contrato ? String(c.data_contrato).trim().slice(0, 30) : null,
         fonte, fonte_url: fonteUrl, data_fonte: dataFonte };
     });
+    const comAreas = await colunasObservatorio(env);
     let inseridos = 0, atualizados = 0;
     for (const c of limpos) {
+      // Sem as colunas de área, a unidade fica junto do órgão para a
+      // classificação na leitura não perder a secretaria compradora.
+      const orgaoGuardado = comAreas || !c.unidade ? c.orgao
+        : (c.orgao && c.orgao.includes(c.unidade) ? c.orgao
+           : [c.unidade, c.orgao].filter(Boolean).join(" · ").slice(0, 200));
       const existente = c.chave_externa
         ? await q1(env, "SELECT id FROM observatorio_contratos WHERE chave_externa=?", c.chave_externa)
         : null;
       if (existente) {
-        await run(env,
+        if (comAreas) await run(env,
+          "UPDATE observatorio_contratos SET municipio=?, uf=?, orgao=?, unidade=?, categoria=?, area=?, fornecedor=?, objeto=?, valor=?, data_contrato=?, fonte=?, fonte_url=?, data_fonte=?, atualizado_em=? WHERE id=?",
+          c.municipio, c.uf, orgaoGuardado, c.unidade, c.categoria, c.area,
+          c.fornecedor, c.objeto, c.valor, c.data_contrato,
+          c.fonte, c.fonte_url, c.data_fonte, iso(agora()), existente.id);
+        else await run(env,
           "UPDATE observatorio_contratos SET municipio=?, uf=?, orgao=?, fornecedor=?, objeto=?, valor=?, data_contrato=?, fonte=?, fonte_url=?, data_fonte=?, atualizado_em=? WHERE id=?",
-          c.municipio, c.uf, c.orgao, c.fornecedor, c.objeto, c.valor, c.data_contrato,
+          c.municipio, c.uf, orgaoGuardado, c.fornecedor, c.objeto, c.valor, c.data_contrato,
           c.fonte, c.fonte_url, c.data_fonte, iso(agora()), existente.id);
         atualizados++;
       } else {
-        await run(env,
+        if (comAreas) await run(env,
+          "INSERT INTO observatorio_contratos (chave_externa, municipio, uf, orgao, unidade, categoria, area, fornecedor, objeto, valor, data_contrato, fonte, fonte_url, data_fonte, criado_em, atualizado_em) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+          c.chave_externa, c.municipio, c.uf, orgaoGuardado, c.unidade, c.categoria, c.area,
+          c.fornecedor, c.objeto, c.valor,
+          c.data_contrato, c.fonte, c.fonte_url, c.data_fonte, iso(agora()), iso(agora()));
+        else await run(env,
           "INSERT INTO observatorio_contratos (chave_externa, municipio, uf, orgao, fornecedor, objeto, valor, data_contrato, fonte, fonte_url, data_fonte, criado_em, atualizado_em) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
-          c.chave_externa, c.municipio, c.uf, c.orgao, c.fornecedor, c.objeto, c.valor,
+          c.chave_externa, c.municipio, c.uf, orgaoGuardado, c.fornecedor, c.objeto, c.valor,
           c.data_contrato, c.fonte, c.fonte_url, c.data_fonte, iso(agora()), iso(agora()));
         inseridos++;
       }
@@ -1068,9 +1346,11 @@ async function api(req, env, url) {
     return responder(200, { mensagem: "Pautas importadas.", inseridas, atualizadas });
   }
 
-  // Importação dos agregados da tela Dinheiro e das fichas pelo robô federal (só
+  // Importação dos agregados da tela Dinheiro, das fichas e dos
+  // votos nominais estadual/municipal pelos robôs de esfera (só
   // ADMIN_SECRET). Chave fechada e conteúdo objeto com fonte/data
   // dentro; upsert por chave substitui o agregado anterior inteiro.
+  // Sem migração: dados_publicos já existe (migracao-dinheiro.sql).
   if (metodo === "POST" && caminho === "/api/admin/dados") {
     if (!await segredoConfere(req.headers.get("x-admin-secret") || "", env.ADMIN_SECRET))
       throw new ErroApi(403, "Não autorizado.", "nao_autorizado");
@@ -1080,12 +1360,14 @@ async function api(req, env, url) {
       throw new ErroApi(400, "Mande de 1 a 10 blocos por vez, em {itens:[{chave,conteudo}]}.", "lote_invalido");
     const limpos = itens.map((item, i) => {
       const chave = String((item && item.chave) || "").trim();
-      if (!["emendas", "empresas", "fichas"].includes(chave) ||
+      if (!["emendas", "empresas", "fichas", "votos-estadual",
+            "votos-municipal"].includes(chave) ||
           !item.conteudo || typeof item.conteudo !== "object" ||
           Array.isArray(item.conteudo))
-        throw new ErroApi(400, `Bloco ${i + 1} inválido: chave precisa ser emendas, empresas ou fichas, com conteudo objeto.`, "bloco_invalido");
+        throw new ErroApi(400, `Bloco ${i + 1} inválido: chave precisa ser emendas, empresas, fichas, votos-estadual ou votos-municipal, com conteudo objeto.`, "bloco_invalido");
       const conteudo = JSON.stringify(item.conteudo);
-      if (conteudo.length > 200000)
+      const limiteBloco = chave.startsWith("votos-") ? 600000 : 200000;
+      if (conteudo.length > limiteBloco)
         throw new ErroApi(400, `Bloco ${i + 1} grande demais para agregado.`, "bloco_invalido");
       return { chave, conteudo };
     });
@@ -1099,7 +1381,7 @@ async function api(req, env, url) {
         throw new ErroApi(503, "Banco ainda sem a migração da tela Dinheiro. Rode migracao-dinheiro.sql antes de importar.", "migracao_pendente");
       throw e;
     }
-    return responder(200, { mensagem: "Dinheiro público atualizado.",
+    return responder(200, { mensagem: "Dados públicos atualizados.",
       blocos: limpos.map(i => i.chave) });
   }
 
