@@ -33,7 +33,7 @@ from coletores.maringa import (ColetorMaringa, parse_materias_sapl,
                                parse_ordem_dia_sapl, parse_parlamentares_sapl,
                                parse_sessoes_sapl)
 from coletores.observatorio import (PREFEITURAS, ColetorObservatorio,
-                                    agregar_observatorio,
+                                    agregar_observatorio, classificar_area,
                                     parse_contratos_prefeitura,
                                     parse_licitacoes_prefeitura)
 from coletores.esferas import (fontes_da_esfera, status_assembleias,
@@ -42,14 +42,19 @@ from coletores.dinheiro import (parse_emendas_favorecido,
                                 parse_renuncias_download)
 from coletores.fichas import agregar_fichas, parse_despesas
 from coletores.importacao import (importar_esfera, payload_dinheiro,
-                                  payload_observatorio, payload_pautas)
+                                  payload_observatorio, payload_pautas,
+                                  payload_votos_politicos)
+from coletores.linguagem import explicar_pauta
+from coletores.votos_politicos import (agregar_votos_estadual,
+                                       agregar_votos_municipal)
 from coletores.paicandu import ColetorPaicandu
 from coletores.pautas import escrever_pautas, gerar_pautas
 from coletores.pncp import parse_licitacoes
 from coletores.receita import (achar_demonstrativo_mais_recente,
                                extrair_totais_csv, extrair_totais_por_funcao,
                                ler_xlsx)
-from coletores.resumo import escrever_resumo, gerar_resumo
+from coletores.resumo import (classificar_tipo_autor, escrever_resumo,
+                              gerar_resumo)
 from coletores.senado import ColetorSenado, parse_agenda, parse_materias
 from coletores.transparencia import (ColetorTransparencia, limpar_chave,
                                      parse_emendas, parse_emendas_download)
@@ -342,6 +347,95 @@ class TesteBancoEResumo(unittest.TestCase):
 
 
 
+def _xlsx_votacao_fixture(linhas):
+    """XLSX mínimo (inlineStr) p/ testar o parser da ALEP offline."""
+    def celula(coluna, linha, texto):
+        letra = chr(65 + coluna)
+        seguro = (str(texto).replace("&", "&amp;").replace("<", "&lt;")
+                  .replace(">", "&gt;"))
+        return (f'<c r="{letra}{linha}" t="inlineStr"><is>'
+                f'<t>{seguro}</t></is></c>')
+    corpo = "".join(
+        f'<row r="{i + 1}">' + "".join(
+            celula(j, i + 1, valor) for j, valor in enumerate(linha))
+        + "</row>"
+        for i, linha in enumerate(linhas))
+    folha = ('<?xml version="1.0" encoding="UTF-8"?>'
+             '<worksheet xmlns="http://schemas.openxmlformats.org/'
+             'spreadsheetml/2006/main"><sheetData>' + corpo +
+             '</sheetData></worksheet>')
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as pacote:
+        pacote.writestr("xl/worksheets/sheet1.xml", folha)
+    return buffer.getvalue()
+
+
+def _zip_alep_fixture():
+    planilha = _xlsx_votacao_fixture([
+        ["Sessão: 1ª Sessão Ordinária (fixture)"],
+        ["Data: 01/04/2026 09:30"],
+        ["Proposição: Projeto de Lei nº 1/2026"],
+        ["Autor: Deputada Estadual Fictícia"],
+        ["Ementa: Dispõe sobre a saúde pública estadual (fixture)."],
+        ["Resultado da votação: Aprovado"],
+        ["PARLAMENTAR", "PARTIDO", "VOTO"],
+        ["Deputada Estadual Fictícia", "PF", "SIM"],
+        ["Deputado Estadual Fictício", "PF", "NÃO VOTOU"],
+    ])
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as pacote:
+        pacote.writestr("ITEM-1-999-Projeto de Lei.xlsx", planilha)
+    return buffer.getvalue()
+
+
+def _sapl_fixture(url):
+    """Respostas SAPL por endpoint (fixture rotulada, sem rede)."""
+    vazio = {"count": 0, "next": None, "previous": None, "results": []}
+    if "tipomaterialegislativa" in url:
+        return {"count": 1, "next": None, "previous": None, "results": [
+            {"id": 1, "sigla": "PLO",
+             "descricao": "Projeto de Lei Ordinária"}]}
+    if "materialegislativa" in url:
+        return fixture_json("maringa_materias.json")
+    if "votoparlamentar" in url:
+        return {"count": 1, "next": None, "previous": None, "results": [
+            {"id": 1, "votacao": 9001, "parlamentar": 555101,
+             "voto": "Sim",
+             "data_hora": "2026-12-15T09:00:00-03:00"}]}
+    if "parlamentar/?" in url or "parlamentar?" in url:
+        return fixture_json("maringa_parlamentares.json")
+    if "autoria" in url:
+        return {"count": 1, "next": None, "previous": None, "results": [
+            {"id": 1, "autor": 1, "materia": 555001,
+             "primeiro_autor": True,
+             "__str__": "Autoria: Vereadora Fictícia - Projeto de Lei "
+                        "Ordinária nº 1/2026"}]}
+    if "registrovotacao" in url:
+        return {"count": 1, "next": None, "previous": None, "results": [
+            {"id": 9001, "data_hora": "2026-12-15T09:00:00-03:00",
+             "materia": 555001, "ordem": 7001,
+             "tipo_resultado_votacao": 3,
+             "numero_votos_sim": 1, "numero_votos_nao": 0,
+             "numero_abstencoes": 0}]}
+    if "tiporesultadovotacao" in url:
+        return {"count": 1, "next": None, "previous": None, "results": [
+            {"id": 3, "nome": "Aprovado"}]}
+    if "ordemdia/7001" in url:
+        return {"id": 7001, "sessao_plenaria": 8001, "materia": 555001,
+                "data_ordem": "2026-12-15"}
+    if "sessaoplenariapresenca" in url:
+        return {"count": 1, "next": None, "previous": None, "results": [
+            {"id": 1, "sessao_plenaria": 8001, "parlamentar": 555101}]}
+    if "partido" in url:
+        return {"count": 1, "next": None, "previous": None, "results": [
+            {"id": 1, "sigla": "PF", "nome": "Partido Fictício"}]}
+    if "filiacao" in url:
+        return {"count": 1, "next": None, "previous": None, "results": [
+            {"id": 1, "parlamentar": 555101, "partido": 1,
+             "data": "2025-01-01", "data_desfiliacao": None}]}
+    return vazio
+
+
 class TesteEsferasEstadualMunicipal(unittest.TestCase):
     """ALEP (Paraná), Maringá (SAPL) e Paiçandu (sem fonte) — offline."""
 
@@ -354,9 +448,11 @@ class TesteEsferasEstadualMunicipal(unittest.TestCase):
         self.banco.fechar()
         self.tmp.cleanup()
 
-    def _ctx(self, baixar_json, env=None):
+    def _ctx(self, baixar_json, env=None, baixar=None,
+             baixar_json_post=None):
         return Contexto(dados_dir=self.pasta, env=env or {},
-                        baixar_json=baixar_json)
+                        baixar_json=baixar_json, baixar=baixar,
+                        baixar_json_post=baixar_json_post)
 
     def test_alep_parse_envelope_sucesso_valor(self):
         props = parse_proposicoes_alep(fixture_json("alep_proposicoes.json"), "url-teste")
@@ -375,23 +471,62 @@ class TesteEsferasEstadualMunicipal(unittest.TestCase):
         with self.assertRaises(ErroFonte):
             parse_proposicoes_alep({"sucesso": False, "valor": "erro fixture"}, "url-teste")
 
-    def test_alep_tenta_candidatos_ate_achar_e_registra(self):
+    def test_alep_coleta_proposicoes_e_voto_nominal(self):
+        def baixar(url, headers=None, timeout=None, max_bytes=None):
+            return _zip_alep_fixture(), url, "application/zip"
+
+        def baixar_json_post(url, corpo, headers=None, timeout=None):
+            return {"sucesso": True, "lista": [{
+                "codigo": 777001, "numero": 1, "ano": corpo["ano"],
+                "autor": "Deputada Estadual Fictícia",
+                "ementa": "Dispõe sobre a saúde pública estadual "
+                          "(fixture).",
+                "status": "TRAMITANDO", "localAtual": "Plenário",
+                "tipoProposicao": "Projeto de Lei",
+                "assunto": "Saúde",
+                "dataRecebimento": "2026-03-01"}]}, url
+
         def baixar_json(url, headers=None, timeout=None):
-            if url.endswith("/api/proposicoes"):
-                raise ErroFonte("HTTP 404 Not Found (fixture)", url)
-            if "proposicoes" in url:
-                return fixture_json("alep_proposicoes.json"), url
-            return fixture_json("alep_parlamentares.json"), url
-        resultado = executar_coletor(self.banco, ColetorAlep(), self._ctx(baixar_json))
+            raise AssertionError("ALEP não usa GET JSON neste coletor")
+
+        resultado = executar_coletor(
+            self.banco, ColetorAlep(),
+            self._ctx(baixar_json, baixar=baixar,
+                      baixar_json_post=baixar_json_post))
         self.assertEqual(resultado["status"], "ok")
         self.assertEqual(self.banco.contar("alep", "proposicao_estadual"), 1)
-        self.assertEqual(self.banco.contar("alep", "deputado_estadual"), 1)
-        self.assertTrue(any("404" in a for a in resultado["avisos"]))
+        self.assertEqual(self.banco.contar("alep", "votacao_estadual"), 1)
+        self.assertEqual(self.banco.contar("alep", "voto_estadual"), 2)
+        self.assertEqual(self.banco.contar("alep", "deputado_estadual"), 2)
+        self.assertTrue(any("não expõe listagem estruturada" in a
+                            for a in resultado["avisos"]))
+        bloco = agregar_votos_estadual(self.banco)
+        self.assertEqual((bloco["uf"], bloco["municipio"]), ("PR", None))
+        self.assertEqual(bloco["votacoes"][0]["pautaId"],
+                         "estadual-alep-777001")
+        self.assertEqual(bloco["votacoes"][0]["contagem"],
+                         {"SIM": 1, "NÃO VOTOU": 1})
+        self.assertIn("saúde pública estadual",
+                      bloco["votacoes"][0]["tituloComum"])
+        deputado = bloco["politicos"][0]
+        self.assertFalse(deputado["presenca"]["coletada"])
+        self.assertIn("Não votou", deputado["presenca"]["aviso"])
+        self.assertFalse(deputado["emendas"]["coletadas"])
 
     def test_alep_nenhum_endpoint_responde_erro_com_evidencia(self):
+        def baixar(url, headers=None, timeout=None, max_bytes=None):
+            raise ErroFonte("HTTP 404 Not Found (fixture)", url)
+
+        def baixar_json_post(url, corpo, headers=None, timeout=None):
+            raise ErroFonte("HTTP 404 Not Found (fixture)", url)
+
         def baixar_json(url, headers=None, timeout=None):
             raise ErroFonte("HTTP 404 Not Found (fixture)", url)
-        resultado = executar_coletor(self.banco, ColetorAlep(), self._ctx(baixar_json))
+
+        resultado = executar_coletor(
+            self.banco, ColetorAlep(),
+            self._ctx(baixar_json, baixar=baixar,
+                      baixar_json_post=baixar_json_post))
         self.assertEqual(resultado["status"], "erro")
         self.assertIn("dados-abertos", resultado["erro"])
         self.assertEqual(self.banco.contar("alep"), 0)
@@ -411,13 +546,28 @@ class TesteEsferasEstadualMunicipal(unittest.TestCase):
 
     def test_maringa_coleta_materias_e_vereadores(self):
         def baixar_json(url, headers=None, timeout=None):
-            if "materialegislativa" in url:
-                return fixture_json("maringa_materias.json"), url
-            return fixture_json("maringa_parlamentares.json"), url
+            return _sapl_fixture(url), url
         resultado = executar_coletor(self.banco, ColetorMaringa(), self._ctx(baixar_json))
         self.assertEqual(resultado["status"], "ok")
         self.assertEqual(self.banco.contar("maringa", "materia_municipal"), 1)
         self.assertEqual(self.banco.contar("maringa", "vereador"), 1)
+        self.assertEqual(self.banco.contar("maringa", "votacao_municipal"), 1)
+        self.assertEqual(self.banco.contar("maringa", "voto_municipal"), 1)
+        bloco = agregar_votos_municipal(self.banco)
+        self.assertEqual((bloco["uf"], bloco["municipio"]),
+                         ("PR", "Maringá"))
+        self.assertEqual(bloco["votacoes"][0]["pautaId"],
+                         "municipal-maringa-555001")
+        vereador = bloco["politicos"][0]
+        self.assertEqual(vereador["partido"], "PF")
+        self.assertEqual(vereador["contagem"], {"Sim": 1})
+        self.assertEqual(vereador["presenca"]["presente"], 1)
+        pautas = gerar_pautas(self.banco, "municipal")["itens"]
+        self.assertEqual(pautas[0]["autor"], "Vereadora Fictícia")
+        self.assertEqual(pautas[0]["resultadoOficial"], "Aprovado")
+        self.assertIn("projeto de lei",
+                      pautas[0]["explicacao"]["oQueE"].lower())
+        self.assertEqual(pautas[0]["codigoOficial"], "PLO nº 1/2026")
 
     def test_maringa_api_fora_do_formato_erro_sem_inventar(self):
         def baixar_json(url, headers=None, timeout=None):
@@ -441,9 +591,7 @@ class TesteEsferasEstadualMunicipal(unittest.TestCase):
 
     def test_paicandu_com_sapl_definido_coleta_igual_maringa(self):
         def baixar_json(url, headers=None, timeout=None):
-            if "materialegislativa" in url:
-                return fixture_json("maringa_materias.json"), url
-            return fixture_json("maringa_parlamentares.json"), url
+            return _sapl_fixture(url), url
         ctx = self._ctx(baixar_json,
                         env={"PAICANDU_SAPL_BASE": "https://exemplo.invalid"})
         resultado = executar_coletor(self.banco, ColetorPaicandu(), ctx)
@@ -609,6 +757,94 @@ class TesteObservatorio(unittest.TestCase):
         self.assertTrue(any("não significa gasto zero" in a
                             for a in resultado["avisos"]))
 
+
+
+class TesteAreaObservatorio(unittest.TestCase):
+    """Filtro por áreas (29/12/2026): unidade > categoria > objeto >
+    gestão > outras. Mesmos casos no worker e no app."""
+
+    def test_regra_de_area_transparente(self):
+        casos = [
+            # unidade específica manda, mesmo com categoria/objeto de TI
+            (("Secretaria Municipal de Saúde", "Prefeitura de Maringá",
+              "Informática (TIC)", "Licença de software"),
+             ("saude", "unidade")),
+            # sem unidade: categoria temática do PNCP
+            ((None, "Prefeitura de Maringá", "Obras", "Serviços diversos"),
+             ("obras", "categoria")),
+            ((None, "Prefeitura", "Serviços de Saúde", "Contratação"),
+             ("saude", "categoria")),
+            # categoria genérica não diz área: cai para o objeto
+            ((None, "Prefeitura", "Compras",
+              "Aquisição de medicamentos para a rede"),
+             ("saude", "objeto")),
+            # objeto do print da Sabrina: plataforma digital
+            ((None, "Prefeitura Municipal de Maringá", None,
+              "Implantação de rede de Terminais Inteligentes (Smart "
+              "Lockers) integrada à plataforma digital"),
+             ("tecnologia", "objeto")),
+            (("Secretaria de Educação", None, None,
+              "Transporte escolar de alunos"),
+             ("educacao", "unidade")),
+            ((None, "Fundo Municipal de Assistência Social", None,
+              "Cestas básicas"), ("assistencia", "unidade")),
+            ((None, "Prefeitura", None, "Pavimentação asfáltica e drenagem"),
+             ("obras", "objeto")),
+            ((None, "Prefeitura", None, "Coleta de lixo e limpeza urbana"),
+             ("meioambiente", "objeto")),
+            # unidade de gestão sem área específica no objeto
+            (("Secretaria Municipal de Fazenda", None, None,
+              "Material de expediente"), ("administracao", "gestao")),
+            # sem segurança: outras, nunca chute
+            ((None, "Prefeitura Municipal de Maringá", None,
+              "Objeto fictício um"), ("outras", "nenhuma")),
+        ]
+        for entrada, (area, base) in casos:
+            resultado = classificar_area(*entrada)
+            self.assertEqual((resultado[0], resultado[2]), (area, base),
+                             entrada)
+
+    def test_parse_e_agregado_por_area(self):
+        maringa, _ = PREFEITURAS
+        registros = parse_contratos_prefeitura(
+            fixture_json("observatorio_contratos.json"), "url", maringa)
+        self.assertEqual(registros[0].dados["area"], "saude")
+        self.assertEqual(registros[0].dados["areaBase"], "unidade")
+        self.assertEqual(registros[0].dados["categoria"],
+                         "Informática (TIC)")
+        self.assertEqual(registros[0].dados["unidade"],
+                         "Secretaria Municipal de Saúde")
+        self.assertEqual(registros[1].dados["area"], "obras")
+        self.assertEqual(registros[1].dados["areaBase"], "categoria")
+        agregado = agregar_observatorio([r.dados for r in registros])
+        por_area = {a["area"]: a for a in agregado["porArea"]}
+        self.assertEqual(por_area["saude"]["contratos"], 1)
+        self.assertEqual(por_area["saude"]["totalContratado"], 120000.0)
+        self.assertEqual(por_area["obras"]["totalContratado"], 50000.0)
+        self.assertEqual(agregado["porArea"][-1]["area"], "outras")
+        self.assertIn("unidade", agregado["regraArea"])
+
+    def test_payload_leva_unidade_categoria_e_area(self):
+        tmp = tempfile.TemporaryDirectory()
+        banco = Banco(Path(tmp.name) / "robo.db")
+        try:
+            maringa, _ = PREFEITURAS
+            banco.gravar_registros(
+                "observatorio",
+                parse_contratos_prefeitura(
+                    fixture_json("observatorio_contratos.json"),
+                    "url", maringa),
+                "2026-12-29T00:00:00-03:00")
+            itens, pulados = payload_observatorio(banco)
+            self.assertEqual(pulados, 0)
+            saude = [i for i in itens if i["area"] == "saude"]
+            self.assertEqual(len(saude), 1)
+            self.assertEqual(saude[0]["unidade"],
+                             "Secretaria Municipal de Saúde")
+            self.assertEqual(saude[0]["categoria"], "Informática (TIC)")
+        finally:
+            banco.fechar()
+            tmp.cleanup()
 
 class TestePautasTresEsferas(unittest.TestCase):
     """Pautas automáticas por esfera, agenda oficial e Paiçandu vazio."""
@@ -1120,6 +1356,312 @@ class TesteDinheiroEmpresas(unittest.TestCase):
             itens = payload_dinheiro(banco)
             self.assertIn("fichas", [i["chave"] for i in itens])
             banco.fechar()
+
+
+class TesteEmendasPorTipoAutor(unittest.TestCase):
+    """Dinheiro: político individual separado de comissão/bancada/
+    relator pelo tipo oficial da emenda (29/12/2026) — fixtures
+    rotuladas, sem rede. Comissão gigante não pode esconder político
+    nenhum, e sem tipo confirmado ninguém é chutado para um ranking."""
+
+    def test_classificacao_pelo_tipo_oficial(self):
+        casos = [
+            (("Emenda Individual - Transferências com Finalidade "
+              "Definida", "FULANA DE TAL"), "individual"),
+            (("Individual", "FULANA DE TAL"), "individual"),
+            (("EMENDA INDIVIDUAL", "FULANA DE TAL"), "individual"),
+            (("Emenda de Comissão", "COM. DA SAUDE"), "comissao"),
+            (("emenda de comissao", "COM. DA SAUDE"), "comissao"),
+            (("Emenda de Bancada", "BANCADA DO PARANA"), "bancada"),
+            (("Emenda de Relator", "RELATOR DO ORCAMENTO"), "relator"),
+            # Tipo presente mas desconhecido/ambíguo: "outro", e o
+            # padrão de nome NÃO é consultado (fallback é só sem tipo).
+            (("Emenda de Transferência Especial", "COM. DA SAUDE"),
+             "outro"),
+            (("Emenda Individual de Bancada", "FULANA DE TAL"), "outro"),
+            # Fallback por nome só com tipoEmenda ausente.
+            ((None, "COM. DA SAUDE"), "comissao"),
+            (("", "COMISSÃO DE SAÚDE"), "comissao"),
+            ((None, "BANCADA DO PARANA"), "bancada"),
+            # Sem tipo e sem padrão: outro — nem nome de pessoa vira
+            # "individual" confirmado, nem relator ganha fallback.
+            ((None, "FULANA DE TAL"), "outro"),
+            (("  ", "RELATOR GERAL"), "outro"),
+            ((None, None), "outro"),
+        ]
+        for (tipo, autor), esperado in casos:
+            with self.subTest(tipo=tipo, autor=autor):
+                self.assertEqual(classificar_tipo_autor(tipo, autor),
+                                 esperado)
+
+    def _secao_emendas(self, banco, lista_dados):
+        banco.gravar_registros("transparencia", [
+            Registro("emenda", dados["codigoEmenda"], dados, "url-teste")
+            for dados in lista_dados], "2026-12-29T09:00:00-03:00")
+        return gerar_resumo(banco, [], "federal", {})["emendasAgregadas"]
+
+    def test_rankings_separados_por_tema_e_compatibilidade(self):
+        def emenda(codigo, autor, tipo, pago, empenhado=None, ano=2026,
+                   funcao="Saúde", codigo_autor=None, **extra):
+            dados = {"codigoEmenda": codigo, "ano": ano,
+                     "nomeAutor": autor, "funcao": funcao,
+                     "valorEmpenhado": pago if empenhado is None
+                     else empenhado,
+                     "valorLiquidado": pago, "valorPago": pago,
+                     "origemColeta": "download_oficial",
+                     "arquivoGeradoEm": "2026-12-17", **extra}
+            if tipo is not None:
+                dados["tipoEmenda"] = tipo
+            if codigo_autor is not None:
+                dados["codigoAutor"] = codigo_autor
+            return dados
+
+        individual = ("Emenda Individual - Transferências com "
+                      "Finalidade Definida")
+        with tempfile.TemporaryDirectory() as pasta:
+            banco = Banco(Path(pasta) / "robo.db")
+            secao = self._secao_emendas(banco, [
+                # Comissão gigante: lidera o misturado, fora do político.
+                emenda("c1", "COM. DA SAUDE", "Emenda de Comissão",
+                       6_950_000.0, codigo_autor="9001"),
+                emenda("b1", "BANCADA DO PARANA", "Emenda de Bancada",
+                       3_000_000.0, funcao="Educação"),
+                emenda("r1", "RELATOR DO ORCAMENTO", "Emenda de Relator",
+                       2_000_000.0),
+                # Sem tipo, padrão de nome: comissão pelo fallback.
+                emenda("c2", "COM. DE EDUCACAO", None, 8_000.0,
+                       funcao="Educação"),
+                # Político com dois códigos de autor: codigoAutor None.
+                emenda("p1", "POLITICO DOIS", individual, 2_000.0,
+                       codigo_autor="222", uf="PARANÁ",
+                       municipio="MARINGÁ"),
+                emenda("p2", "POLITICO DOIS", individual, 0.0,
+                       codigo_autor="333"),
+                # Política com temas variados e tema vazio/sem info.
+                emenda("p3", "POLITICA UM", individual, 400.0,
+                       empenhado=500.0, ano=2025, codigo_autor="111"),
+                emenda("p4", "POLITICA UM", individual, 600.0,
+                       empenhado=700.0, funcao="Educação",
+                       codigo_autor="111"),
+                emenda("p5", "POLITICA UM", individual, 100.0,
+                       funcao="", codigo_autor="111"),
+                emenda("p6", "POLITICA UM", individual, 50.0,
+                       funcao="Sem informação", codigo_autor="111"),
+                # Mesmo nome, tipos diferentes: um verbete em cada
+                # ranking, só com a soma do próprio tipo.
+                emenda("m1", "AUTOR MISTO", individual, 300.0),
+                emenda("m2", "AUTOR MISTO", "Emenda de Comissão",
+                       5_000.0),
+                # Sem tipo confirmado: fora dos dois rankings separados.
+                emenda("o1", "AUTOR SEM TIPO", None, 999_999.0),
+            ])
+
+            politicos = secao["porPolitico"]
+            self.assertEqual([p["autor"] for p in politicos],
+                             ["POLITICO DOIS", "POLITICA UM",
+                              "AUTOR MISTO"])
+            self.assertNotIn("COM. DA SAUDE",
+                             [p["autor"] for p in politicos])
+            self.assertNotIn("AUTOR SEM TIPO",
+                             [p["autor"] for p in politicos])
+            self.assertIsNone(politicos[0]["codigoAutor"])
+            self.assertEqual(politicos[1], {
+                "autor": "POLITICA UM", "tipoAutor": "Individual",
+                "codigoAutor": "111", "emendas": 4,
+                "valorEmpenhado": 1350.0, "valorPago": 1150.0,
+                "anos": {"2025": 1, "2026": 3},
+                "porTema": [
+                    {"tema": "Educação", "emendas": 1,
+                     "valorPago": 600.0},
+                    {"tema": "Saúde", "emendas": 1, "valorPago": 400.0},
+                    {"tema": "Tema não informado no arquivo oficial",
+                     "emendas": 2, "valorPago": 150.0},
+                ]})
+            self.assertEqual(politicos[2]["valorPago"], 300.0)
+
+            coletivos = secao["porComissaoBancada"]
+            self.assertEqual(
+                [(c["autor"], c["tipoAutor"], c["valorPago"])
+                 for c in coletivos],
+                [("COM. DA SAUDE", "Comissão", 6_950_000.0),
+                 ("BANCADA DO PARANA", "Bancada", 3_000_000.0),
+                 ("RELATOR DO ORCAMENTO", "Relator", 2_000_000.0),
+                 ("COM. DE EDUCACAO", "Comissão", 8_000.0),
+                 ("AUTOR MISTO", "Comissão", 5_000.0)])
+            self.assertEqual(coletivos[0]["codigoAutor"], "9001")
+            self.assertEqual(coletivos[0]["porTema"],
+                             [{"tema": "Saúde", "emendas": 1,
+                               "valorPago": 6_950_000.0}])
+            self.assertEqual(coletivos[0]["anos"], {"2026": 1})
+
+            # maioresEmendas ganha tipoAutor/funcao, sem perder o resto.
+            maior = secao["maioresEmendas"][0]
+            self.assertEqual(maior["autor"], "COM. DA SAUDE")
+            self.assertEqual(maior["tipo"], "Emenda de Comissão")
+            self.assertEqual(maior["tipoAutor"], "Comissão")
+            self.assertEqual(maior["funcao"], "Saúde")
+            politico_maior = next(m for m in secao["maioresEmendas"]
+                                  if m["codigo"] == "p1")
+            self.assertEqual(politico_maior["tipoAutor"], "Individual")
+            self.assertEqual(politico_maior["funcao"], "Saúde")
+
+            # Compatibilidade: campos antigos intactos e misturados.
+            self.assertEqual(secao["totalNaBase"], 13)
+            self.assertEqual(secao["anosNaBase"],
+                             {"2025": 1, "2026": 12})
+            self.assertIn("download oficial", secao["fonte"])
+            self.assertEqual(secao["porAutor"][0]["autor"],
+                             "COM. DA SAUDE")
+            por_autor = {a["autor"]: a for a in secao["porAutor"]}
+            self.assertEqual(por_autor["AUTOR MISTO"]["emendas"], 2)
+            self.assertEqual(por_autor["AUTOR MISTO"]["valorPago"],
+                             5_300.0)
+            self.assertIn("AUTOR SEM TIPO", por_autor)
+            self.assertEqual(secao["porUf"][0]["uf"], "PARANÁ")
+            self.assertEqual(secao["porMunicipio"][0]["municipio"],
+                             "MARINGÁ (PARANÁ)")
+            banco.fechar()
+
+    def test_maiores_sem_funcao_e_base_vazia(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            banco = Banco(Path(pasta) / "robo.db")
+            vazia = gerar_resumo(banco, [], "federal",
+                                 {})["emendasAgregadas"]
+            self.assertEqual(vazia["porPolitico"], [])
+            self.assertEqual(vazia["porComissaoBancada"], [])
+            self.assertEqual(vazia["porAutor"], [])
+            self.assertIn("aviso", vazia)
+            secao = self._secao_emendas(banco, [{
+                "codigoEmenda": "x1", "ano": 2026,
+                "tipoEmenda": "Emenda Individual",
+                "nomeAutor": "FULANA DE TAL", "funcao": "",
+                "valorEmpenhado": 10.0, "valorPago": 10.0,
+                "origemColeta": "api"}])
+            maior = secao["maioresEmendas"][0]
+            self.assertEqual(maior["tipoAutor"], "Individual")
+            self.assertIsNone(maior["funcao"])
+            self.assertEqual(secao["porPolitico"][0]["porTema"], [{
+                "tema": "Tema não informado no arquivo oficial",
+                "emendas": 1, "valorPago": 10.0}])
+            banco.fechar()
+
+    def test_ficha_por_tema_e_homonimo_continua_sem_atribuir(self):
+        def emenda(codigo, funcao, empenhado, pago, codigo_autor="4066"):
+            return Registro("emenda", codigo, {
+                "codigoEmenda": codigo, "ano": 2026,
+                "tipoEmenda": "Emenda Individual",
+                "nomeAutor": "SARGENTO FAHUR",
+                "codigoAutor": codigo_autor, "funcao": funcao,
+                "valorEmpenhado": empenhado, "valorPago": pago,
+                "origemColeta": "download_oficial",
+                "arquivoGeradoEm": "2026-12-17"}, "url-teste")
+
+        with tempfile.TemporaryDirectory() as pasta:
+            banco = Banco(Path(pasta) / "robo.db")
+            banco.gravar_registros("transparencia", [
+                emenda("f1", "Saúde", 1000.0, 400.0),
+                emenda("f2", "Educação", 500.0, 900.0),
+                emenda("f3", "", 200.0, 100.0),
+                emenda("f4", "Sem informação", 50.0, 50.0),
+            ], "2026-12-29T09:00:00-03:00")
+            fichas = agregar_fichas(banco)["fichas"]
+            fahur = fichas["fahur"]["emendas"]
+            self.assertEqual(fahur["localizadas"], 4)
+            self.assertEqual(fahur["totalPago"], 1450.0)
+            self.assertEqual(fahur["porTema"], [
+                {"tema": "Educação", "emendas": 1,
+                 "valorEmpenhado": 500.0, "valorPago": 900.0},
+                {"tema": "Saúde", "emendas": 1,
+                 "valorEmpenhado": 1000.0, "valorPago": 400.0},
+                {"tema": "Tema não informado no arquivo oficial",
+                 "emendas": 2, "valorEmpenhado": 250.0,
+                 "valorPago": 150.0},
+            ])
+            self.assertEqual(len(fahur["maiores"]), 4)
+            self.assertEqual(fichas["anajulia"]["emendas"]["porTema"],
+                             [])
+            banco.fechar()
+
+        # Homônimo (dois códigos de autor): nada atribuído, porTema [].
+        with tempfile.TemporaryDirectory() as pasta:
+            banco = Banco(Path(pasta) / "robo.db")
+            banco.gravar_registros("transparencia", [
+                emenda("h1", "Saúde", 1000.0, 400.0, codigo_autor="1"),
+                emenda("h2", "Saúde", 1000.0, 400.0, codigo_autor="2"),
+            ], "2026-12-29T09:00:00-03:00")
+            fahur = agregar_fichas(banco)["fichas"]["fahur"]["emendas"]
+            self.assertEqual(fahur["localizadas"], 0)
+            self.assertEqual(fahur["porTema"], [])
+            self.assertIn("códigos de autor diferentes", fahur["aviso"])
+            banco.fechar()
+
+
+class TesteLinguagemSimples(unittest.TestCase):
+    """Pauta em linguagem comum, fiel à ementa (pedido 29/12/2026)."""
+
+    def test_print_prl_ric_sem_jargao_no_titulo(self):
+        e = explicar_pauta(tipo="PRL", numero=1, ano=2026,
+                           ementa="Parecer exarado no RIC 3344/2026")
+        self.assertEqual(
+            e["tituloComum"],
+            "Parecer do relator sobre requerimento de informações "
+            "nº 3344/2026")
+        self.assertEqual(e["codigoOficial"], "PRL nº 1/2026")
+        self.assertIn("não detalha o impacto", e["comoImpacta"])
+        self.assertIn("ementa oficial", e["rotulo"])
+
+    def test_exemplos_tres_esferas(self):
+        estadual = explicar_pauta(
+            tipo="Projeto de Resolução", numero=4, ano=2026,
+            ementa="ALTERA A RESOLUÇÃO Nº 6, DE 19 DE AGOSTO DE 2025.",
+            autor="COMISSÃO EXECUTIVA", situacao_oficial="Arquivada")
+        self.assertTrue(estadual["tituloComum"].startswith(
+            "Mudar resolução nº 6"))
+        self.assertEqual(estadual["situacao"], "Arquivada.")
+        municipal = explicar_pauta(
+            tipo="IND", numero=5, ano=2026,
+            ementa="Solicita a instalação de uma Academia da Terceira "
+                   "Idade no Jardim Colombo.")
+        self.assertTrue(municipal["tituloComum"].startswith(
+            "Pedir à prefeitura:"))
+        self.assertIn("não garante", municipal["comoImpacta"])
+        federal = explicar_pauta(
+            tipo="PL", numero=10, ano=2026,
+            ementa="Dispõe sobre a obrigatoriedade de conservação de "
+                   "imóveis particulares urbanos pelos proprietários.")
+        self.assertNotIn("Dispõe sobre", federal["tituloComum"])
+        self.assertIn("proprietários", federal["comoImpacta"])
+
+    def test_importacao_titulo_comum_e_explicacao_no_texto(self):
+        tmp = tempfile.TemporaryDirectory()
+        banco = Banco(Path(tmp.name) / "robo.db")
+        try:
+            banco.gravar_registros("camara", [Registro(
+                "proposicao", "123",
+                {"id": 123, "siglaTipo": "PRL", "numero": 1,
+                 "ano": 2026,
+                 "ementa": "Parecer exarado no RIC 3344/2026",
+                 "dataApresentacao": "2026-12-01",
+                 "uri": "https://exemplo.invalid/proposicoes/123"},
+                "https://exemplo.invalid")], "2026-12-29T09:00:00-03:00")
+            itens, puladas = payload_pautas(banco, "federal", {})
+            self.assertEqual(puladas, 0)
+            self.assertTrue(itens[0]["titulo"].startswith(
+                "Parecer do relator"))
+            self.assertTrue(itens[0]["texto"].startswith(
+                "EDP_EXPLICACAO_V1:"))
+            bloco = json.loads(itens[0]["texto"].split(":", 1)[1]
+                               if False else
+                               itens[0]["texto"][len(
+                                   "EDP_EXPLICACAO_V1:"):])
+            self.assertEqual(bloco["codigoOficial"], "PRL nº 1/2026")
+            self.assertEqual(payload_votos_politicos(banco, "estadual"),
+                             [])
+            self.assertEqual(payload_votos_politicos(banco, "municipal"),
+                             [])
+        finally:
+            banco.fechar()
+            tmp.cleanup()
 
 
 if __name__ == "__main__":
