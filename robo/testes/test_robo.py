@@ -40,6 +40,7 @@ from coletores.esferas import (fontes_da_esfera, status_assembleias,
                                status_municipios)
 from coletores.dinheiro import (parse_emendas_favorecido,
                                 parse_renuncias_download)
+from coletores.fichas import agregar_fichas, parse_despesas
 from coletores.importacao import (importar_esfera, payload_dinheiro,
                                   payload_observatorio, payload_pautas)
 from coletores.paicandu import ColetorPaicandu
@@ -549,6 +550,26 @@ class TesteObservatorio(unittest.TestCase):
                          30000.0)
         self.assertIn("observatorio", {c.nome for c in COLETORES})
 
+    def test_pncp_lento_timeout_proprio_e_retry(self):
+        # 28/12/2026: PNCP levou ~20-30 s por página e o timeout geral
+        # de 20 s esvaziava a coleta municipal (sem_itens) mesmo com
+        # contratos publicados. O coletor pede 60 s e tenta 2x.
+        from coletores.base import ErroFonte
+        chamadas = []
+        def baixar_json(url, headers=None, timeout=None):
+            chamadas.append(timeout)
+            if len(chamadas) == 1:
+                raise ErroFonte("tempo esgotado (20s) esperando a fonte", url)
+            if "/contratos?" in url:
+                return fixture_json("observatorio_contratos.json"), url
+            return fixture_json("observatorio_licitacoes.json"), url
+        ctx = Contexto(dados_dir=self.pasta, env={}, baixar_json=baixar_json)
+        resultado = executar_coletor(self.banco, ColetorObservatorio(), ctx)
+        self.assertEqual(resultado["status"], "ok")
+        self.assertTrue(chamadas and all(t == 60 for t in chamadas))
+        self.assertEqual(
+            self.banco.contar("observatorio", "contrato_prefeitura"), 4)
+
     def test_vazio_honesto_e_falha_mantem_anterior(self):
         # Nunca coletou: sem_fonte com aviso, agregados zerados rotulados.
         secao = gerar_resumo(self.banco, COLETORES)["observatorio"]
@@ -739,8 +760,8 @@ class TesteTresRobosPorEsfera(unittest.TestCase):
     def test_fontes_de_cada_esfera_sem_misturar(self):
         self.assertEqual(
             fontes_da_esfera("federal", {}),
-            ["camara", "senado", "transparencia", "dinheiro", "pncp",
-             "receita", "tse"])
+            ["camara", "senado", "transparencia", "dinheiro", "fichas",
+             "pncp", "receita", "tse"])
         self.assertEqual(fontes_da_esfera("estadual", {}), ["alep"])
         self.assertEqual(fontes_da_esfera("municipal", {}),
                          ["maringa", "paicandu", "observatorio"])
@@ -1027,6 +1048,77 @@ class TesteDinheiroEmpresas(unittest.TestCase):
                 "FORNECEDORA LTDA")
             itens = payload_dinheiro(banco)
             self.assertEqual([i["chave"] for i in itens], ["empresas"])
+            banco.fechar()
+
+    def test_ficha_liga_emenda_voto_cota_e_tse_sem_chutar_selo(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            banco = Banco(Path(pasta) / "robo.db")
+            banco.gravar_registros("tse", [
+                Registro("candidato_tse", "1", {
+                    "SQ_CANDIDATO": "1", "NM_CANDIDATO": "GILSON CARDOSO FAHUR",
+                    "NM_URNA_CANDIDATO": "SARGENTO FAHUR",
+                    "DS_CARGO": "DEPUTADO FEDERAL", "SG_UF": "PR",
+                    "SG_PARTIDO": "PL", "DS_SITUACAO_CANDIDATURA": "#NE",
+                    "DS_SIT_TOT_TURNO": "ELEITO POR QP", "anoEleicao": 2026},
+                    "url-teste"),
+                Registro("candidato_tse", "2", {
+                    "SQ_CANDIDATO": "2", "NM_CANDIDATO": "ANA JULIA PIRES RIBEIRO",
+                    "NM_URNA_CANDIDATO": "ANA JÚLIA",
+                    "DS_CARGO": "DEPUTADO FEDERAL", "SG_UF": "PR",
+                    "SG_PARTIDO": "PT", "DS_SITUACAO_CANDIDATURA": "#NE",
+                    "DS_SIT_TOT_TURNO": "ELEITO POR QP", "anoEleicao": 2026},
+                    "url-teste"),
+            ], "2026-12-28T09:00:00-03:00")
+            banco.gravar_registros("transparencia", [
+                Registro("emenda", "202640660001", {
+                    "codigoEmenda": "202640660001", "ano": 2026,
+                    "nomeAutor": "SARGENTO FAHUR", "codigoAutor": "4066",
+                    "municipio": "MARINGÁ", "uf": "PR", "funcao": "Saúde",
+                    "valorEmpenhado": 1000.0, "valorPago": 400.0,
+                    "origemColeta": "download_oficial",
+                    "arquivoGeradoEm": "2026-12-17"}, "url-teste"),
+                Registro("emenda", "202640660002", {
+                    "codigoEmenda": "202640660002", "ano": 2026,
+                    "nomeAutor": "SARGENTO FAHUR", "codigoAutor": "4066",
+                    "valorEmpenhado": 500.0, "valorPago": 500.0,
+                    "origemColeta": "download_oficial",
+                    "arquivoGeradoEm": "2026-12-17"}, "url-teste"),
+            ], "2026-12-28T09:00:00-03:00")
+            banco.gravar_registros("camara", [
+                Registro("votacao_camara", "v1", {
+                    "id": "v1", "data": "2026-12-10",
+                    "dataHoraRegistro": "2026-12-10T20:00",
+                    "descricao": "Votação de teste"}, "url-teste"),
+                Registro("voto_camara", "v1:9", {
+                    "votacaoId": "v1", "tipoVoto": "Sim",
+                    "deputadoNome": "Sargento Fahur", "siglaUf": "PR"},
+                    "url-teste"),
+            ], "2026-12-28T09:00:00-03:00")
+            despesas = parse_despesas({"dados": [{
+                "ano": 2026, "mes": 11, "tipoDespesa": "Combustíveis",
+                "dataDocumento": "2026-11-05", "numDocumento": "123",
+                "valorDocumento": 300.0, "valorLiquido": 300.0,
+                "nomeFornecedor": "POSTO EXEMPLO LTDA",
+                "cnpjCpfFornecedor": "00000000000100",
+                "urlDocumento": "https://www.camara.leg.br/exemplo.pdf"}]},
+                "url-teste", "fahur", 9)
+            self.assertNotIn("cnpjCpfFornecedor", despesas[0].dados)
+            banco.gravar_registros("fichas", despesas,
+                                   "2026-12-28T09:00:00-03:00")
+            fichas = agregar_fichas(banco)["fichas"]
+            fahur = fichas["fahur"]
+            self.assertEqual(fahur["emendas"]["localizadas"], 2)
+            self.assertEqual(fahur["emendas"]["totalPago"], 900.0)
+            self.assertEqual(fahur["votosCamara"]["coletados"], 1)
+            self.assertEqual(fahur["cota"]["totalDocumentos"], 300.0)
+            self.assertEqual(fahur["tse"]["fichaLimpaSuja"],
+                             "nao-consultada")
+            self.assertIsNone(fahur["tse"]["situacaoCandidatura"])
+            ana = fichas["anajulia"]
+            self.assertEqual(ana["emendas"]["localizadas"], 0)
+            self.assertIn("Sem emenda localizada", ana["emendas"]["aviso"])
+            itens = payload_dinheiro(banco)
+            self.assertIn("fichas", [i["chave"] for i in itens])
             banco.fechar()
 
 
