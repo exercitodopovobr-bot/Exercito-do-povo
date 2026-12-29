@@ -47,11 +47,6 @@ body{
   clip-path:polygon(0 0,100% 0,100% 58%,50% 100%,0 58%);
   padding-bottom:10px;
 }
-.demo-dot{width:11px;height:11px;border-radius:50%;background:var(--gold);flex:none}
-#demoBanner{
-  background:var(--gold);color:var(--navy);font-weight:700;font-size:11.5px;
-  text-align:center;padding:6px 10px;letter-spacing:.3px;
-}
 #view{flex:1;padding:20px 18px 110px;outline:none}
 h1{font-size:30px;color:var(--navy);margin:2px 0 16px;line-height:1.15}
 h2{font-size:20px;color:var(--navy);margin:26px 0 12px}
@@ -229,7 +224,6 @@ input.code{letter-spacing:8px;text-align:center;font-size:24px;font-weight:800}
 .texto-longo p{margin-bottom:12px}
 .texto-longo li{line-height:1.5;margin-bottom:8px}
 textarea{width:100%;padding:14px;border:1.5px solid #cfc8b8;border-radius:12px;font-size:16px;font-family:inherit;background:#fff;min-height:110px}
-#demoBanner.online{background:var(--green);color:#fff}
 
 /* 28/12/2026: acessibilidade, filtros, observatório, consentimento */
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
@@ -247,7 +241,6 @@ select{width:100%;padding:14px;border:1.5px solid #cfc8b8;border-radius:12px;
 .consent input{width:22px;height:22px;flex:none;margin-top:2px}
 .linklike{background:none;border:none;padding:0;font:inherit;font-weight:700;
   color:var(--navy2);text-decoration:underline;cursor:pointer}
-#demoBanner{line-height:1.45;font-size:12.5px}
 #tabbar button{font-size:10.5px;line-height:1.15}
 .mensal-linha{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13.5px}
 .mensal-mes{width:74px;flex:none;color:var(--muted);font-weight:700}
@@ -268,7 +261,6 @@ select{width:100%;padding:14px;border:1.5px solid #cfc8b8;border-radius:12px;
 .brand small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shield{width:34px;height:38px;font-size:17px;padding-bottom:8px}
 #backBtn{font-size:22px;padding:4px 8px 4px 0;min-width:40px;min-height:40px}
-#demoBanner{font-size:12px;line-height:1.35;padding:5px 12px;font-weight:600}
 #view{padding:14px 16px 96px}
 h1{font-size:24px;margin:0 0 10px}
 h2{font-size:18px;margin:20px 0 10px}
@@ -326,6 +318,43 @@ input[type=text],input[type=email],input[type=tel],select,.busca{padding:12px;fo
 
 button.card.row,button.card.esfera-card{display:flex;align-items:center;gap:12px}
 
+/* Dinheiro: 3 categorias expansíveis, nome grande e chevron */
+.categoria-dinheiro{min-height:64px;margin-bottom:10px}
+.categoria-dinheiro b{font-size:17px;color:var(--navy)}
+.categoria-dinheiro .chev{font-size:22px;color:var(--navy);flex:none}
+.categoria-dinheiro-conteudo{margin:2px 0 18px}
+
+/* Pauta em linguagem simples + Espelho das três esferas */
+.codigo-oficial{margin:2px 0 0;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.2px}
+.explicacao p{margin:10px 0 0;line-height:1.45}
+.explicacao p:first-child{margin-top:0}
+.ementa-oficial{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.ementa-oficial summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.ementa-oficial p{margin:8px 0 0;color:var(--muted);line-height:1.45}
+
+/* Reorganização 29/12/2026: 4 destinos, engrenagem, hierarquia */
+#tabbar{grid-template-columns:repeat(4,1fr)}
+#tabbar button{min-height:58px;font-size:12px;padding:6px 0 8px}
+#tabbar .ic{width:36px;height:36px}
+#contaBtn{background:none;border:none;color:#fff;font-size:21px;cursor:pointer;
+  min-width:44px;min-height:44px;padding:4px;flex:none}
+.chip{min-height:44px}
+.rodape-legal button{padding:10px 6px;min-height:44px}
+.avatar{font-weight:800;font-size:15px;letter-spacing:.4px}
+.avatar-grande{width:60px;height:60px;font-size:22px}
+button.card{transition:border-color .15s, box-shadow .15s}
+button.card:active{border-color:var(--gold);box-shadow:0 2px 10px rgba(10,42,68,.12)}
+.pauta-destaque{border-left:6px solid var(--gold);padding:16px}
+.pauta-destaque h3{font-size:19px}
+.pauta-compacta{padding:12px 14px;background:#fbf9f3}
+.pauta-compacta h3{font-size:15.5px}
+.refino{margin:10px 0 4px}
+.refino summary{cursor:pointer;font-weight:700;color:var(--navy);
+  padding:12px 2px;min-height:44px}
+.selo-ficha{background:var(--gold-soft);border-color:#ecd9a8}
+.selo-ficha h3{color:#8a6408}
+#listaPoliticos{margin-top:12px}
+
 </style>
 </head>
 <body>
@@ -340,20 +369,17 @@ button.card.row,button.card.esfera-card{display:flex;align-items:center;gap:12px
         <small id="topSub">Você vota. Ele vota. Você compara.</small>
       </div>
     </div>
-    <span class="demo-dot" title="Exército do Povo"></span>
+    <button id="contaBtn" aria-label="Sua conta e região" title="Sua conta e região">⚙</button>
   </header>
 
-  <div id="demoBanner" role="status" aria-live="polite">Verificando conexão… Guardamos só e-mail, celular, região e o CPF como hash.</div>
   </div>
 
   <main id="view" tabindex="-1"></main>
 
   <nav id="tabbar" aria-label="Navegação principal">
-    <button data-tab="inicio"><span class="ic">⌂</span>Início</button>
     <button data-tab="votar"><span class="ic">✓</span>Votar</button>
-    <button data-tab="espelho"><span class="ic">◐</span>Espelho</button>
+    <button data-tab="politicos"><span class="ic">◐</span>Políticos</button>
     <button data-tab="dinheiro"><span class="ic rs">R$</span>Dinheiro</button>
-    <button data-tab="denunciar"><span class="ic">!</span>Canais oficiais</button>
     <button data-tab="meuvoto"><span class="ic">✎</span>Meu voto</button>
   </nav>
 </div>
@@ -390,6 +416,16 @@ const PAUTAS = [
     situacao:"aberta", previstaRotulo:"fevereiro de 2027",
     esfera:"MEU PAÍS · PL 2.338/2023", prazo:"Votação prevista p/ fev/2027",
     titulo:"Criar regras para a inteligência artificial no Brasil?",
+    codigoOficial:"PL nº 2.338/2023",
+    explicacao:{ tituloComum:"Criar regras para a inteligência artificial no Brasil?",
+      codigoOficial:"PL nº 2.338/2023", tipoComum:"Projeto de lei",
+      oQueE:"É um projeto de lei para regulamentar o uso de inteligência artificial no país e criar um sistema nacional para fiscalizar.",
+      comoImpacta:"Pela pauta oficial coletada, afeta quem usa, vende ou é atingido por sistemas de inteligência artificial no Brasil. Isso só vale se for aprovado e virar regra.",
+      autor:"Autor não informado na fonte coletada.",
+      situacao:"Aprovado no Senado em 2024; na Câmara, a urgência foi aprovada em 16/12/2026 e a votação do texto foi adiada.",
+      proximoPasso:"Votação do texto prevista para fevereiro de 2027.",
+      ementaOficial:"O projeto regulamenta o uso de IA no país e cria um sistema nacional para fiscalizar. Já foi aprovado no Senado em 2024. Na Câmara, a urgência foi aprovada em 16/12/2026 por 298 votos a 154, mas a votação do texto foi adiada para fevereiro de 2027.",
+      rotulo:"Resumo em linguagem simples a partir da ementa oficial" },
     texto:"O projeto regulamenta o uso de IA no país e cria um sistema nacional para fiscalizar. Já foi aprovado no Senado em 2024. Na Câmara, a urgência foi aprovada em 16/12/2026 por 298 votos a 154, mas a votação do texto foi adiada para fevereiro de 2027. Dá tempo de o povo votar antes.",
     fonte:"Câmara dos Deputados — pauta e resultado do Plenário de 16 e 21/12/2026",
     fonteUrl:"https://dadosabertos.camara.leg.br", fonteData:"24/12/2026",
@@ -399,6 +435,16 @@ const PAUTAS = [
     resultadoOficial:"Aprovado pela Câmara dos Deputados em 21/12/2026 e enviado à sanção do presidente. A multa máxima para quem desrespeitar caiu de R$ 50 milhões para R$ 50 mil.",
     esfera:"MEU PAÍS · PL 805/2024", prazo:"Aprovado em 21/12/2026",
     titulo:"Proibir produto feito para quebrar cedo (obsolescência programada)?",
+    codigoOficial:"PL nº 805/2024",
+    explicacao:{ tituloComum:"Proibir produto feito para quebrar cedo (obsolescência programada)?",
+      codigoOficial:"PL nº 805/2024", tipoComum:"Projeto de lei",
+      oQueE:"É um projeto de lei que cria o direito ao conserto: fabricante não pode reduzir de propósito a vida útil do produto.",
+      comoImpacta:"Pela pauta oficial coletada, afeta consumidores e fabricantes. A multa máxima para quem desrespeitar caiu de R$ 50 milhões para R$ 50 mil no texto aprovado.",
+      autor:"Autor não informado na fonte coletada.",
+      situacao:"Aprovado pela Câmara dos Deputados em 21/12/2026.",
+      proximoPasso:"Texto enviado à sanção do presidente.",
+      ementaOficial:"O projeto cria o direito ao conserto: fabricante não pode reduzir de propósito a vida útil do produto. A Câmara aprovou em 21/12/2026 e o texto foi à sanção do presidente. A multa máxima para quem desrespeitar caiu de R$ 50 milhões para R$ 50 mil.",
+      rotulo:"Resumo em linguagem simples a partir da ementa oficial" },
     texto:"O projeto cria o direito ao conserto: fabricante não pode reduzir de propósito a vida útil do produto. A Câmara aprovou em 21/12/2026 e o texto foi à sanção do presidente. A multa máxima para quem desrespeitar caiu de R$ 50 milhões para R$ 50 mil.",
     fonte:"Câmara dos Deputados — pauta e resultado do Plenário de 21/12/2026",
     fonteUrl:"https://dadosabertos.camara.leg.br", fonteData:"24/12/2026",
@@ -602,168 +648,9 @@ const FONTE_BANCADA_DATA = "24/12/2026";
 /* Ranking de empresas fictício removido do fluxo real (28/12/2026):
    dinheiro público só com número oficial e fonte — ver Observatório. */
 
-/* Emendas REAIS rastreadas em portais municipais oficiais de transparência,
-   consultados em 24/12/2026. Valores e destinos são os publicados pelo
-   município executor; nada aqui é acusação — é o rastro oficial.
-   Documentos do rastro: estado "publicado" = documento/registro oficial
-   localizado; "parcial" = a etapa aparece citada em documento oficial, mas
-   o arquivo da etapa não foi localizado; "nao" = documento não publicado
-   no portal consultado. Nunca inventar número de nota, contrato ou valor. */
-const EMENDAS = [
-  { id:"acailandia", autor:"Josivaldo JP", cargo:"Deputado federal",
-    numero:"202642120005", tipo:"Individual · transferência especial (emenda PIX)",
-    objeto:"Pavimentação e qualificação de vias urbanas",
-    destino:"Município de Açailândia/MA",
-    executor:"Prefeitura de Açailândia/MA",
-    recebeu:"ENGEMAQ – Locações e Serviços Ltda (pavimentação asfáltica das ruas dos bairros Vila Ildemar e Vila Progresso)",
-    previsto:"R$ 1.990.000,00", repassado:"R$ 1.990.000,00 (100%)",
-    empenhado:"R$ 1.167.073,85", pago:"R$ 1.167.073,85",
-    fonte:"Fonte: Portal da Transparência da Prefeitura de Açailândia/MA — detalhe da emenda, consultado em 24/12/2026",
-    documentos:[
-      { etapa:"Indicação da emenda", estado:"publicado",
-        explica:"É o parlamentar dizendo para onde o dinheiro deve ir.",
-        detalhe:"Josivaldo JP indicou R$ 1.990.000,00 para pavimentação e qualificação de vias urbanas em Açailândia/MA. Data da emenda no portal: 06/04/2026. O repasse de R$ 1.990.000,00 entrou em 01/06/2026.",
-        fonte:"Portal da Transparência de Açailândia/MA",
-        url:"https://www.acailandia.ma.gov.br/transparencia/emendas-parlamentares/40" },
-      { etapa:"Orçamento / plano de trabalho", estado:"publicado",
-        explica:"É o plano que diz o que será feito, por quanto e em quanto tempo.",
-        detalhe:"Plano de Ação nº 09032026-096761 aprovado: pavimentação urbana, R$ 1.990.000,00 de investimento e prazo de execução de 36 meses.",
-        fonte:"Plano de trabalho publicado no portal de Açailândia/MA",
-        url:"https://www.acailandia.ma.gov.br/arquivos/emendas/625a2d12bd3b64b24f2c86d162945950/665a079c7f9b48ce433010b7ecbea60b-ff108b1d58c4d0eafebdb12ff5a6190a.pdf" },
-      { etapa:"Licitação / adesão", estado:"publicado",
-        explica:"É a disputa ou adesão que escolhe quem vai executar o serviço.",
-        detalhe:"O portal vincula a emenda à Adesão 001/2024 – SINURB, homologada em 23/04/2024: valor estimado de R$ 20.944.613,62 e resultado de R$ 18.000.822,89 para serviços continuados de pavimentação. É uma contratação anterior, usada também nesta emenda.",
-        fonte:"Portal da Transparência de Açailândia/MA",
-        url:"https://www.acailandia.ma.gov.br/transparencia/licitacao/_1796" },
-      { etapa:"Contrato", estado:"parcial",
-        explica:"É o acordo assinado com a empresa: serviço, valor e prazo.",
-        detalhe:"Contrato 202404291 com a ENGEMAQ, assinado em 29/04/2024, no valor de R$ 18.100.862,89. Os empenhos desta emenda citam o contrato 2024.0429.1 e o 5º termo aditivo, mas o arquivo do aditivo não foi localizado na página consultada.",
-        fonte:"Portal da Transparência de Açailândia/MA",
-        url:"https://www.acailandia.ma.gov.br/transparencia/contrato/4535" },
-      { etapa:"Nota de empenho", estado:"publicado",
-        explica:"É a reserva do dinheiro: a prefeitura separa o valor para pagar aquela despesa.",
-        detalhe:"Empenho 2070016, de 02/07/2026, R$ 566.995,64; e empenho 22070008, de 22/07/2026, R$ 600.078,21. Total empenhado nesta emenda: R$ 1.167.073,85.",
-        fonte:"Portal da Transparência de Açailândia/MA",
-        url:"https://www.acailandia.ma.gov.br/transparencia/emendas-parlamentares/40" },
-      { etapa:"Nota fiscal", estado:"nao",
-        explica:"É o documento da empresa dizendo o que entregou e quanto faturou.",
-        detalhe:"Na seção Documentos da emenda aparecem plano de trabalho e arquivos de conta/aplicação, mas nenhuma nota fiscal da ENGEMAQ foi listada até a consulta.",
-        fonte:"Consulta ao portal de Açailândia/MA em 24/12/2026",
-        url:"https://www.acailandia.ma.gov.br/transparencia/emendas-parlamentares/40" },
-      { etapa:"Pagamento", estado:"publicado",
-        explica:"É quando o dinheiro sai de verdade para a empresa.",
-        detalhe:"Ordem bancária 22380: R$ 566.995,64 pagos em 07/07/2026. Ordem bancária 23436: R$ 600.078,21 pagos em 24/07/2026. Total pago: R$ 1.167.073,85.",
-        fonte:"Portal da Transparência de Açailândia/MA",
-        url:"https://www.acailandia.ma.gov.br/transparencia/emendas-parlamentares/40" },
-      { etapa:"Entrega / medição da obra", estado:"parcial",
-        explica:"É a conferência do que foi feito antes de pagar: ruas, metragem e foto, quando houver.",
-        detalhe:"As descrições dos empenhos citam a 1ª medição nas ruas da Vila Ildemar e Vila Progresso e a 3ª medição na Vila Ildemar. O arquivo da medição e foto da obra não foram listados na seção Documentos, e o portal informa: aguardando prestação de contas.",
-        fonte:"Portal da Transparência de Açailândia/MA",
-        url:"https://www.acailandia.ma.gov.br/transparencia/emendas-parlamentares/40" }
-    ] },
-  { id:"delmiro-primaria", autor:"Fernando Farias", cargo:"Senador · MDB/AL",
-    numero:"42850003", tipo:"Individual · fundo a fundo (saúde)",
-    objeto:"Incremento ao custeio dos serviços da atenção primária à saúde",
-    destino:"Delmiro Gouveia/AL",
-    executor:"Fundo Municipal de Saúde de Delmiro Gouveia/AL",
-    recebeu:"T&S Informática Ltda-ME — materiais e equipamentos de informática para as unidades de atenção primária (despesa registrada no portal)",
-    previsto:"R$ 1.000.000,00", repassado:"R$ 1.000.000,00 (100%)",
-    empenhado:"R$ 119.898,50", pago:"R$ 119.898,50",
-    fonte:"Fonte: Portal da Transparência da Prefeitura de Delmiro Gouveia/AL — detalhes da emenda, consultado em 24/12/2026",
-    documentos:[
-      { etapa:"Indicação da emenda", estado:"publicado",
-        explica:"É o parlamentar dizendo para onde o dinheiro deve ir.",
-        detalhe:"Fernando Farias (MDB/AL) indicou R$ 1.000.000,00 para custeio da atenção primária à saúde em Delmiro Gouveia/AL. Proposta nº 36000750621202600 e Portaria nº 10495/2026.",
-        fonte:"Portal da Transparência de Delmiro Gouveia/AL",
-        url:"https://transparencia.delmirogouveia.al.gov.br/emendasparlamentares/emenda.php?id=93" },
-      { etapa:"Orçamento / plano de trabalho", estado:"publicado",
-        explica:"É o plano que diz o que será feito, por quanto e em quanto tempo.",
-        detalhe:"Plano de trabalho de 11/05/2026 divide os R$ 1.000.000,00 em apoio digital à atenção primária (R$ 200.000,00), busca ativa de vacinação (R$ 200.000,00) e rastreamento de doenças crônicas (R$ 600.000,00).",
-        fonte:"Plano de trabalho publicado no portal de Delmiro Gouveia/AL",
-        url:"https://www.transparencia.delmirogouveia.al.gov.br/assets/arquivos/emendas/emenda_2026_42850003_plano_79c08d2c79f4.pdf" },
-      { etapa:"Licitação", estado:"parcial",
-        explica:"É a disputa que escolhe quem vai fornecer ou executar.",
-        detalhe:"A compra registrada usa o Pregão Eletrônico nº 019.1/2024 – 2ª chamada e a Ata de Registro de Preço nº 43/2025, assinada em 08/07/2025. Na página da emenda, a lista de licitações vinculadas aparece vazia e o arquivo do pregão/ata não foi localizado ali.",
-        fonte:"Portal da Transparência de Delmiro Gouveia/AL",
-        url:"https://transparencia.delmirogouveia.al.gov.br/emendasparlamentares/emenda.php?id=93" },
-      { etapa:"Contrato", estado:"nao",
-        explica:"É o acordo assinado com a empresa: produto ou serviço, valor e prazo.",
-        detalhe:"A nota de empenho cita a ata de registro de preço, mas o campo número do contrato está em branco e a página da emenda não lista contrato vinculado.",
-        fonte:"Consulta ao portal de Delmiro Gouveia/AL em 24/12/2026",
-        url:"https://transparencia.delmirogouveia.al.gov.br/emendasparlamentares/emenda.php?id=93" },
-      { etapa:"Nota de empenho", estado:"publicado",
-        explica:"É a reserva do dinheiro: a prefeitura separa o valor para pagar aquela despesa.",
-        detalhe:"Nota de Empenho nº 2026070100013, de 01/07/2026, para a T&S Informática Ltda-ME: R$ 119.898,50 em materiais e equipamentos de informática para as unidades de atenção primária.",
-        fonte:"Portal da Transparência de Delmiro Gouveia/AL",
-        url:"https://www.transparencia.delmirogouveia.al.gov.br/assets/arquivos/emendas/emenda_2026_42850003_exec_0_a97908777467.pdf" },
-      { etapa:"Nota fiscal", estado:"parcial",
-        explica:"É o documento da empresa dizendo o que entregou e quanto faturou.",
-        detalhe:"A nota de liquidação nº 2026071400037, de 14/07/2026, cita a Nota Fiscal Eletrônica nº 770398 (DANFE), emitida em 09/07/2026, de R$ 119.898,50. O arquivo do DANFE em si não foi publicado na página consultada.",
-        fonte:"Nota de liquidação publicada no portal de Delmiro Gouveia/AL",
-        url:"https://www.transparencia.delmirogouveia.al.gov.br/assets/arquivos/emendas/emenda_2026_42850003_exec_1_bc261ddb5b8d.pdf" },
-      { etapa:"Pagamento", estado:"publicado",
-        explica:"É quando o dinheiro sai de verdade para a empresa.",
-        detalhe:"Nota de Pagamento nº 2026080500021, de 05/08/2026: R$ 119.898,50 pagos à T&S Informática Ltda-ME.",
-        fonte:"Portal da Transparência de Delmiro Gouveia/AL",
-        url:"https://transparencia.delmirogouveia.al.gov.br/assets/arquivos/emendas/emenda_2026_42850003_exec_2_9bb773757e48.pdf" },
-      { etapa:"Entrega / conferência", estado:"nao",
-        explica:"É a prova de que o material chegou: termo de recebimento, lista de itens ou foto.",
-        detalhe:"A liquidação reconhece a despesa de materiais e equipamentos de informática, mas termo de recebimento, lista detalhada dos itens e foto não foram publicados na página da emenda consultada.",
-        fonte:"Consulta ao portal de Delmiro Gouveia/AL em 24/12/2026",
-        url:"https://transparencia.delmirogouveia.al.gov.br/emendasparlamentares/emenda.php?id=93" }
-    ] },
-  { id:"delmiro-especializada", autor:"Dra. Eudócia", cargo:"Senadora · PL/AL",
-    numero:"42390001", tipo:"Individual · fundo a fundo (saúde)",
-    objeto:"Incremento ao custeio dos serviços da atenção especializada à saúde",
-    destino:"Delmiro Gouveia/AL",
-    executor:"Fundo Municipal de Saúde de Delmiro Gouveia/AL",
-    recebeu:"Instituto Saúde e Cidadania (ISAC) — custeio de profissionais do SUS (repasse de setembro/2026 registrado no portal)",
-    previsto:"R$ 500.000,00", repassado:"R$ 500.000,00 (100%)",
-    empenhado:"R$ 339.633,72", pago:"R$ 339.633,72",
-    fonte:"Fonte: Portal da Transparência da Prefeitura de Delmiro Gouveia/AL — detalhes da emenda, consultado em 24/12/2026",
-    documentos:[
-      { etapa:"Indicação da emenda", estado:"publicado",
-        explica:"É o parlamentar dizendo para onde o dinheiro deve ir.",
-        detalhe:"Dra. Eudócia (PL/AL) indicou R$ 500.000,00 para custeio da atenção especializada à saúde em Delmiro Gouveia/AL. Proposta nº 36000750546202600 e Portaria nº 10425/2026; o Fundo Nacional de Saúde registrou a ordem bancária 2026OB023259, de 08/05/2026, de R$ 500.000,00.",
-        fonte:"Portal da Transparência de Delmiro Gouveia/AL / Fundo Nacional de Saúde",
-        url:"https://www.transparencia.delmirogouveia.al.gov.br/assets/arquivos/emendas/emenda_2026_42390001_ato_e7b4a84145f7.pdf" },
-      { etapa:"Orçamento / plano de trabalho", estado:"nao",
-        explica:"É o plano que diz o que será feito, por quanto e em quanto tempo.",
-        detalhe:"A página da emenda informa o objeto e o valor, mas o plano de trabalho detalhado não foi localizado entre os documentos publicados consultados.",
-        fonte:"Consulta ao portal de Delmiro Gouveia/AL em 24/12/2026",
-        url:"https://transparencia.delmirogouveia.al.gov.br/emendasparlamentares/emenda.php?id=83" },
-      { etapa:"Licitação / chamamento público", estado:"parcial",
-        explica:"É a seleção de quem vai executar; para entidade sem fins lucrativos, costuma ser chamamento público.",
-        detalhe:"Os documentos citam o Chamamento Público nº 02/2025, processo administrativo nº 0800.005788/2025, que selecionou o ISAC. Na página da emenda, licitações vinculadas aparecem vazias e o arquivo do chamamento não foi localizado ali.",
-        fonte:"Portal da Transparência de Delmiro Gouveia/AL",
-        url:"https://transparencia.delmirogouveia.al.gov.br/emendasparlamentares/emenda.php?id=83" },
-      { etapa:"Contrato / termo de colaboração", estado:"parcial",
-        explica:"É o acordo assinado com quem executa: serviço, valor e prazo.",
-        detalhe:"O empenho cita Termo de Colaboração assinado em 09/07/2025 e primeiro termo aditivo de prazo assinado em 03/07/2026. O arquivo do termo não foi localizado na página da emenda consultada.",
-        fonte:"Portal da Transparência de Delmiro Gouveia/AL",
-        url:"https://transparencia.delmirogouveia.al.gov.br/emendasparlamentares/emenda.php?id=83" },
-      { etapa:"Nota de empenho", estado:"publicado",
-        explica:"É a reserva do dinheiro: a prefeitura separa o valor para pagar aquela despesa.",
-        detalhe:"Nota de Empenho nº 2026090200035, de 02/09/2026, para o Instituto Saúde e Cidadania (ISAC): R$ 339.633,72 para custear profissionais do SUS em setembro/2026.",
-        fonte:"Portal da Transparência de Delmiro Gouveia/AL",
-        url:"https://transparencia.delmirogouveia.al.gov.br/assets/arquivos/emendas/emenda_2026_42390001_exec_0_bd57d7b4ec8b.pdf" },
-      { etapa:"Nota fiscal / comprovante", estado:"nao",
-        explica:"É o documento de quem recebeu dizendo o que entregou e quanto faturou.",
-        detalhe:"A liquidação cita como comprovante um documento do tipo “outros” nº 092026 ISAC MAC, de 24/09/2026, de R$ 339.633,72. Nota fiscal não foi publicada na página consultada.",
-        fonte:"Nota de liquidação publicada no portal de Delmiro Gouveia/AL",
-        url:"https://transparencia.delmirogouveia.al.gov.br/assets/arquivos/emendas/emenda_2026_42390001_exec_1_87000d6cc5ef.pdf" },
-      { etapa:"Pagamento", estado:"publicado",
-        explica:"É quando o dinheiro sai de verdade para quem executa.",
-        detalhe:"Pagamento nº 2026092800087, de 28/09/2026: R$ 339.633,72 ao ISAC, correspondente ao 15º repasse financeiro do termo de colaboração.",
-        fonte:"Portal da Transparência de Delmiro Gouveia/AL",
-        url:"https://transparencia.delmirogouveia.al.gov.br/assets/arquivos/emendas/emenda_2026_42390001_exec_2_3f946bf82427.pdf" },
-      { etapa:"Entrega / prestação de contas", estado:"nao",
-        explica:"É a prova do serviço feito: relatório de atividades, profissionais atendendo e prestação de contas.",
-        detalhe:"A liquidação de 24/09/2026 reconhece o custeio dos profissionais do SUS em setembro/2026, mas relatório de atividades e prestação de contas específica deste repasse não foram localizados na página da emenda consultada.",
-        fonte:"Consulta ao portal de Delmiro Gouveia/AL em 24/12/2026",
-        url:"https://transparencia.delmirogouveia.al.gov.br/emendasparlamentares/emenda.php?id=83" }
-    ] }
-];
+/* Amostra fixa de emendas removida na reorganização (29/12/2026):
+   "Para onde foi o dinheiro da emenda" usa emenda real da base
+   coletada (maioresEmendas/autor), nunca exemplo digitado no código. */
 
 const DENUNCIA = [
   { situacao:"Corrupção com dinheiro federal", onde:"Ministério Público Federal (MPF)",
@@ -862,7 +749,7 @@ const RECLAMO = [
    convite para cadastrar a região — nenhuma cidade fixa de amostra.
    regiaoBannerDispensado grava a dispensa do pedido de região. */
 const padrao = { entrou:false, celularOk:false, emailOk:false,
-                 votos:{}, seguidos:{}, ultimaValidacao:null,
+                 votos:{}, comprovantes:{}, seguidos:{}, ultimaValidacao:null,
                  regiao:{ uf:"", municipio:"" }, regiaoDefinida:false,
                  regiaoBannerDispensado:false };
 let S;
@@ -885,6 +772,10 @@ let conta = null;          // {email, celularMascarado, emailOk, celularOk, pode
 let placares = {};         // pautaId -> {favor, contra, total}
 let pautasOnline = null;   // pautas vindas de /api/pautas (null = ainda não buscou)
 let pautasServidor = { pagina:0, temMais:false, total:null };
+let meusVotosServidor = null; // pautas votadas da conta (sem a escolha)
+let votosPoliticos = { estadual:undefined, municipal:undefined };
+let mostrarTodosPoliticos = false;
+let votacaoDetalhe = null;    // {esfera, id} da lista nominal aberta
 
 async function api(caminho, metodo, corpo){
   const r = await fetch(caminho, {
@@ -971,18 +862,40 @@ function situacaoDaPauta(p){
   if(/encerr|aprovad|rejeitad|sancionad|arquivad|conclu/.test(t)) return "encerrada";
   return "aberta";
 }
+const MARCADOR_EXPLICACAO = "EDP_EXPLICACAO_V1:";
+function separarExplicacaoTexto(textoBruto){
+  const texto = String(textoBruto || "");
+  if(!texto.startsWith(MARCADOR_EXPLICACAO))
+    return { texto, explicacao:null };
+  try{
+    const explicacao = JSON.parse(texto.slice(MARCADOR_EXPLICACAO.length));
+    if(explicacao && typeof explicacao === "object")
+      return { texto:String(explicacao.ementaOficial || ""), explicacao };
+  }catch(e){}
+  return { texto, explicacao:null };
+}
 function normalizarPautaOnline(p){
   const { nivel, local, uf, municipio } = nivelLocalDaPauta(p);
+  const sep = separarExplicacaoTexto(p.texto || p.resumo || "");
+  const explicacao = p.explicacao || sep.explicacao || null;
   return { id:p.id, nivel, local,
     esfera:p.esfera || esferaInfo(nivel).rotulo.toUpperCase(),
-    prazo:p.prazo || "", titulo:p.titulo || "", texto:p.texto || p.resumo || "",
+    prazo:p.prazo || "", titulo:p.titulo || "", texto:sep.texto,
+    explicacao,
+    codigoOficial:p.codigo_oficial || p.codigoOficial ||
+      (explicacao && explicacao.codigoOficial) || "",
     tema:p.tema || p.categoria || "",
     situacao:situacaoDaPauta(p),
+    situacaoOficial:p.situacao || "",
     resultadoOficial:p.resultado_oficial || p.resultado || "",
     prevista:p.data_prevista || p.prevista || p.data_votacao || p.votacao_prevista || "",
     previstaRotulo:p.prevista_rotulo || "",
-    autor:p.autor || p.politico || p.parlamentar || "",
+    autor:p.autor || p.politico || p.parlamentar ||
+      (explicacao && explicacao.autor) || "",
     uf, municipio,
+    idOficial:p.id_oficial || p.idOficial || "",
+    jaVotei:!!(p.ja_votei ?? p.jaVotei),
+    participacaoEm:p.participacao_em || p.participacaoEm || "",
     fonte:p.fonte || "", fonteUrl:p.fonte_url || p.url_fonte || p.link_oficial || p.url || "",
     fonteData:p.fonte_data || p.consultado_em || p.data_consulta || "",
     votos:(p.placar && p.placar.total) || 0,
@@ -993,7 +906,9 @@ function normalizarPautaOnline(p){
    nivel/local embutido se o servidor ainda não mandar os campos. */
 function todasPautas(){
   const porId = new Map(PAUTAS.map(p => [p.id, p]));
-  for(const p of (pautasOnline || [])){
+  const fontes = [...(pautasOnline || []),
+                  ...((meusVotosServidor && meusVotosServidor.pautas) || [])];
+  for(const p of fontes){
     const embutida = porId.get(p.id);
     porId.set(p.id, embutida
       ? Object.assign({}, embutida, p, {
@@ -1003,6 +918,10 @@ function todasPautas(){
           fonte:p.fonte || embutida.fonte,
           fonteUrl:p.fonteUrl || embutida.fonteUrl,
           fonteData:p.fonteData || embutida.fonteData,
+          explicacao:p.explicacao || embutida.explicacao || null,
+          codigoOficial:p.codigoOficial || embutida.codigoOficial || "",
+          jaVotei:!!(p.jaVotei || embutida.jaVotei),
+          participacaoEm:p.participacaoEm || embutida.participacaoEm || "",
           resultadoOficial:p.resultadoOficial || embutida.resultadoOficial || "" })
       : p);
   }
@@ -1063,30 +982,67 @@ async function buscarPautasServidor(opcoes){
    municipal da UF dela), p/ a região dela não ficar
    fora da primeira página nacional. */
 async function carregarPautasOnline(){
-  await buscarPautasServidor({ pagina:1 });
+  /* Escopos em paralelo: abertura não espera fila sequencial. */
   const r = regiaoEfetiva();
-  await buscarPautasServidor({ pagina:1, esfera:"estadual", uf:r.uf });
-  await buscarPautasServidor({ pagina:1, esfera:"municipal", uf:r.uf, municipio:r.municipio });
-  await buscarPautasServidor({ pagina:1, esfera:"municipal", uf:r.uf });
+  await Promise.all([
+    buscarPautasServidor({ pagina:1 }),
+    buscarPautasServidor({ pagina:1, esfera:"estadual", uf:r.uf }),
+    buscarPautasServidor({ pagina:1, esfera:"municipal", uf:r.uf, municipio:r.municipio }),
+    buscarPautasServidor({ pagina:1, esfera:"municipal", uf:r.uf })
+  ]);
 }
-async function carregarPlacares(){
-  if(!ONLINE) return;
-  for(const p of todasPautas()){
-    try{ placares[p.id] = await api("/api/pautas/" + encodeURIComponent(p.id) + "/placar"); }catch(e){}
+/* Placares vêm junto de /api/pautas e /api/meus-votos (campo placar).
+   A fila antiga de 1 requisição por pauta (100+ na abertura) saiu na
+   reorganização. Só a pauta aberta sem placar busca o dela, uma vez. */
+async function carregarPlacarDaPauta(id){
+  if(!ONLINE || placares[id]) return;
+  try{ placares[id] = await api("/api/pautas/" + encodeURIComponent(id) + "/placar"); }catch(e){}
+}
+/* Pautas votadas da conta: o servidor devolve participação + pauta
+   + placar, SEM a escolha (voto secreto). É isto que faz o voto
+   municipal/estadual aparecer no Espelho mesmo fora da primeira
+   página de pautas. */
+async function carregarMeusVotos(){
+  if(!ONLINE || !conta){ meusVotosServidor = null; return false; }
+  try{
+    const resp = await api("/api/meus-votos");
+    const lista = Array.isArray(resp.pautas) ? resp.pautas : [];
+    meusVotosServidor = { pautas:lista.map(normalizarPautaOnline),
+                          porEsfera:resp.por_esfera || null,
+                          total:resp.total ?? lista.length };
+    for(const p of lista) if(p.placar) placares[p.id] = p.placar;
+    return true;
+  }catch(e){ meusVotosServidor = null; return false; }
+}
+/* Votos nominais estadual/municipal da região cadastrada. O worker
+   só devolve bloco da região pedida; aqui a região confere de novo
+   antes de mostrar — dado de outro lugar nunca vira "seu". */
+async function carregarVotosPoliticos(esfera){
+  const r = regiaoEfetiva();
+  if(!ONLINE || r.semRegiao || !["estadual","municipal"].includes(esfera)){
+    votosPoliticos[esfera] = null; return false;
   }
+  const q = new URLSearchParams({ esfera, uf:r.uf });
+  if(esfera === "municipal") q.set("municipio", r.municipio);
+  try{
+    const resp = await api("/api/votos-politicos?" + q.toString());
+    const bloco = resp.bloco || null;
+    const confere = bloco && bloco.esfera === esfera &&
+      String(bloco.uf || "").toUpperCase() === r.uf &&
+      (esfera === "estadual" ||
+       normTxt(bloco.municipio) === normTxt(r.municipio));
+    votosPoliticos[esfera] = confere ? bloco : null;
+    return !!confere;
+  }catch(e){ votosPoliticos[esfera] = null; return false; }
+}
+async function carregarVotosPoliticosRegiao(){
+  await Promise.all([carregarVotosPoliticos("estadual"),
+                     carregarVotosPoliticos("municipal")]);
 }
 const TEXTO_GUARDADO = "Guardamos só e-mail, celular, região e o CPF como hash.";
-function pintarBanner(){
-  const b = document.querySelector("#demoBanner");
-  if(!b) return;
-  if(ONLINE){
-    b.classList.add("online");
-    b.textContent = "NO AR — servidor conectado. " + TEXTO_GUARDADO;
-  } else {
-    b.classList.remove("online");
-    b.textContent = "FORA DO AR — cadastro e voto indisponíveis agora. " + TEXTO_GUARDADO;
-  }
-}
+/* Sem faixa permanente no topo (reorganização 29/12/2026): o estado
+   da conexão e o que guardamos viram linha no rodapé legal. */
+function pintarBanner(){ /* mantido p/ chamadas antigas; sem faixa */ }
 async function detectarBackend(){
   if(!location.protocol.startsWith("http")){ pintarBanner(); return; } // arquivo isolado: fora do ar
   try{
@@ -1097,7 +1053,12 @@ async function detectarBackend(){
     if(r.ok){ ONLINE = true; }
   }catch(e){ ONLINE = false; }
   pintarBanner();
-  if(ONLINE){ await carregarConta(); await carregarPautasOnline(); await carregarPlacares(); }
+  if(ONLINE){
+    /* Conta primeiro (região manda nos escopos); o resto em paralelo. */
+    await carregarConta();
+    await Promise.all([carregarPautasOnline(), carregarMeusVotos(),
+                       carregarVotosPoliticosRegiao()]);
+  }
 }
 
 function toast(msg){
@@ -1112,34 +1073,160 @@ function hashDemo(txt){
   return "EDP-"+hex(h1)+"-"+hex(h2);
 }
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function iniciaisNome(nome){
+  const partes = String(nome || "").trim().split(/\s+/)
+    .filter(x => x.length > 2 || /^[A-ZÀ-Ý]$/.test(x));
+  const letras = (partes[0]?.[0] || "") +
+    (partes.length > 1 ? partes[partes.length - 1][0] : "");
+  return (letras || "?").toUpperCase();
+}
+const avatarHTML = (nome, grande) =>
+  `<span class="avatar${grande ? " avatar-grande" : ""}" aria-hidden="true">${esc(iniciaisNome(nome))}</span>`;
 
-/* ---------- navegação ---------- */
-let pilha = [];
-function ir(tela, arg, empilhar){
-  if(empilhar !== false && pilha[pilha.length-1]?.tela !== tela)
-    pilha.push({tela, arg});
+/* ---------- navegação com rota (reorganização 29/12/2026) ----------
+   A tela atual vive no endereço (#/votar, #/pauta/<id>,
+   #/politico/estadual:<id>...): recarregar mantém a tela, voltar/
+   avançar do navegador funcionam e a rolagem de cada rota é
+   preservada ao voltar ou filtrar. Resposta atrasada nunca
+   sequestra a navegação: quem carrega confere aindaNaTela() antes
+   de redesenhar. Quatro destinos: Votar, Políticos, Dinheiro,
+   Meu voto. Conta/região é a engrenagem; Canais oficiais mora no
+   rodapé. Rotas antigas (inicio/estado/cidade/espelho) viram
+   apelido para o destino novo, sem tela empilhada. */
+const DESTINOS = ["votar", "politicos", "dinheiro", "meuvoto"];
+const ROTA_DA_TELA = { votar:"votar", politicos:"politicos",
+  dinheiro:"dinheiro", meuvoto:"meuvoto", abertura:"abertura",
+  verificar:"conta", denunciar:"canais", denunciaPasso:"canal",
+  quemfaz:"quem-faz", cargos:"cargos", reclamo:"reclamo",
+  observatorio:"observatorio", emendas:"emendas",
+  emendaDetalhe:"emenda", autorEmenda:"autor",
+  fichaPolitico:"politico", votosNominais:"votos-nominais",
+  votosPoliticosDetalhe:"votacao", sobre:"sobre",
+  privacidade:"privacidade", termos:"termos", metodologia:"metodologia" };
+const TELA_DA_ROTA = Object.fromEntries(
+  Object.entries(ROTA_DA_TELA).map(([tela, rota]) => [rota, tela]));
+let rotaAtual = { tela:null, arg:null, hash:"" };
+let rolagemPorRota = {};
+let pilha = [];   // compatibilidade: último item = rota atual
+function normalizarDestino(tela, arg){
+  if(tela === "inicio") return ["votar", null];
+  if(tela === "estado"){ filtroEsfera = "estadual";
+    filtroPautas.esfera = "estadual"; return ["votar", null]; }
+  if(tela === "cidade"){ filtroEsfera = "municipal";
+    filtroPautas.esfera = "municipal"; return ["votar", null]; }
+  if(tela === "espelho") return ["meuvoto", null];
+  if(tela === "ficha") return ["fichaPolitico", "federal:" + arg];
+  if(tela === "pauta") return ["votar", arg];
+  return [tela, arg];
+}
+function hashDaRota(tela, arg){
+  if(tela === "votar" && arg) return "#/pauta/" + encodeURIComponent(arg);
+  const rota = ROTA_DA_TELA[tela] || tela;
+  return "#/" + rota + (arg != null && arg !== ""
+    ? "/" + encodeURIComponent(arg) : "");
+}
+function rotaDoHash(hash){
+  const partes = String(hash || "").replace(/^#\/?/, "").split("/")
+    .filter(Boolean).map(x => { try{ return decodeURIComponent(x); }
+                               catch(e){ return x; } });
+  if(!partes.length) return null;
+  if(partes[0] === "pauta" && partes[1])
+    return { tela:"votar", arg:partes[1] };
+  const apelidos = { inicio:["votar", null],
+    estado:["votar", null], cidade:["votar", null],
+    espelho:["meuvoto", null] };
+  if(apelidos[partes[0]]){
+    if(partes[0] === "estado"){ filtroEsfera = "estadual";
+      filtroPautas.esfera = "estadual"; }
+    if(partes[0] === "cidade"){ filtroEsfera = "municipal";
+      filtroPautas.esfera = "municipal"; }
+    return { tela:apelidos[partes[0]][0], arg:null };
+  }
+  const tela = TELA_DA_ROTA[partes[0]];
+  if(!tela) return null;
+  return { tela, arg:partes.length > 1 ? partes.slice(1).join("/") : null };
+}
+function destinoDaTela(tela){
+  if(DESTINOS.includes(tela)) return tela;
+  if(["fichaPolitico", "votosNominais", "votosPoliticosDetalhe"]
+      .includes(tela)) return "politicos";
+  if(["observatorio", "emendas", "emendaDetalhe", "autorEmenda"]
+      .includes(tela)) return "dinheiro";
+  return null;
+}
+function aindaNaTela(tela, arg){
+  return rotaAtual.tela === tela &&
+    (arg === undefined || String(rotaAtual.arg ?? "") === String(arg ?? ""));
+}
+function guardarRolagem(){
+  if(rotaAtual.hash)
+    rolagemPorRota[rotaAtual.hash] =
+      (view && view.scrollTop) || window.scrollY || 0;
+}
+function renderizar(tela, arg, manterRolagem){
+  [tela, arg] = normalizarDestino(tela, arg);
+  if(!TELAS[tela]){ tela = "votar"; arg = null; }
+  const hash = hashDaRota(tela, arg);
+  rotaAtual = { tela, arg, hash };
+  pilha = [{ tela, arg }];
+  if(tela === "votar") pautaDetalhe = arg || null;
   TELAS[tela](arg);
+  const destino = destinoDaTela(tela);
   document.querySelectorAll("#tabbar button").forEach(b => {
-    const ativa = b.dataset.tab === tela;
+    const ativa = b.dataset.tab === destino;
     b.classList.toggle("on", ativa);
-    if(ativa) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    if(ativa) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
   });
-  backBtn.hidden = pilha.length <= 1;
-  view.scrollTop = 0; window.scrollTo(0,0);
-  /* chip selecionado visível na linha rolável (sem rolar a página) */
+  backBtn.hidden = DESTINOS.includes(tela) || tela === "abertura";
+  const rolagem = manterRolagem ? (rolagemPorRota[hash] || 0) : 0;
+  if(view) view.scrollTop = rolagem;
+  if(window.scrollTo) window.scrollTo(0, rolagem);
   const chipOn = view.querySelector ? view.querySelector(".chips .chip.on") : null;
   if(chipOn && chipOn.parentElement)
     chipOn.parentElement.scrollLeft =
       Math.max(0, chipOn.offsetLeft - 16);
 }
+function ir(tela, arg, empilhar){
+  [tela, arg] = normalizarDestino(tela, arg);
+  guardarRolagem();
+  const hash = hashDaRota(tela, arg);
+  const temHash = typeof location !== "undefined" && "hash" in location;
+  if(empilhar === false){
+    /* Redesenho da mesma tela (filtro/carga): troca o endereço sem
+       criar entrada no histórico e preserva a rolagem. */
+    if(temHash && location.hash !== hash &&
+       typeof history !== "undefined" && history.replaceState)
+      history.replaceState(null, "", hash);
+    renderizar(tela, arg, true);
+    return;
+  }
+  if(temHash && location.hash !== hash) location.hash = hash;
+  renderizar(tela, arg, false);   // já desenha; hashchange igual é ignorado
+}
+function redesenharAtual(){
+  if(!rotaAtual.tela) return;
+  guardarRolagem();   // filtro/carga redesenha sem jogar pro topo
+  renderizar(rotaAtual.tela, rotaAtual.arg, true);
+}
 backBtn.onclick = () => {
-  pilha.pop();
-  const ant = pilha[pilha.length-1] || {tela:"inicio"};
-  ir(ant.tela, ant.arg, false);
-  backBtn.hidden = pilha.length <= 1;
+  guardarRolagem();
+  if(typeof history !== "undefined" && history.length > 1 &&
+     location.hash) history.back();
+  else ir("votar");
 };
 document.querySelectorAll("#tabbar button").forEach(b =>
-  b.onclick = () => { pilha = []; pautaDetalhe = null; ir(b.dataset.tab); });
+  b.onclick = () => ir(b.dataset.tab));
+const contaBtn = document.querySelector("#contaBtn");
+if(contaBtn) contaBtn.onclick = () => ir("verificar");
+if(typeof window !== "undefined" && window.addEventListener)
+  window.addEventListener("hashchange", () => {
+    if(location.hash === rotaAtual.hash) return;  // ir() já desenhou
+    const rota = rotaDoHash(location.hash);
+    if(!rota) return;
+    guardarRolagem();
+    renderizar(rota.tela, rota.arg, true);
+  });
 
 const EMAIL_CORRECAO = "exercitodopovobr@gmail.com";
 const VERSAO_LEGAL = "Versão 0.1 — 28/12/2026 · em revisão jurídica";
@@ -1226,7 +1313,7 @@ function bannerRegiaoHTML(){
 }
 function dispensarBannerRegiao(){
   S.regiaoBannerDispensado = true; salvar();
-  ir(pilha[pilha.length-1]?.tela || "inicio", null, false);
+  redesenharAtual();
 }
 /* Fonte oficial da esfera de um lugar (da pessoa ou da própria
    pauta): assembleia da UF / câmara conhecida; sem fonte
@@ -1278,8 +1365,23 @@ function previstaRotulo(p){
   if(p.previstaRotulo) return "Votação prevista: " + p.previstaRotulo;
   return p.prazo || "Data de votação ainda não marcada na fonte oficial";
 }
+/* Relevância visual (reorganização 29/12/2026): pauta que muda
+   regra para a população pesa mais que requerimento burocrático.
+   0 = projeto/emenda constitucional/medida provisória;
+   1 = projeto complementar/decreto; 2 = resolução/mensagem/veto;
+   3 = requerimento, parecer, indicação, moção (trâmite interno). */
+function relevanciaPauta(p){
+  const tipo = (typeof tipoNumeroAnoJS === "function"
+    ? tipoNumeroAnoJS(p).tipo : "") || "";
+  if(["PEC","PL","PLO","MPV"].includes(tipo)) return 0;
+  if(["PLC","PLP","PELOM","PDL"].includes(tipo)) return 1;
+  if(["PRC","PRE","MSG","VETO"].includes(tipo)) return 2;
+  if(["REQ","RIC","PRL","IND","MOC"].includes(tipo)) return 3;
+  return 1;
+}
+const ehBurocratica = p => relevanciaPauta(p) >= 3;
 /* Ordem: abertas primeiro; região efetiva (cidade, depois estado)
-   primeiro; dentro disso, votação prevista mais próxima primeiro. */
+   primeiro; relevância; votação prevista mais próxima primeiro. */
 function ordenarPautas(lista){
   const r = regiaoEfetiva();
   const pesoRegiao = p =>
@@ -1293,6 +1395,8 @@ function ordenarPautas(lista){
     if(enc) return enc;
     const reg = pesoRegiao(a) - pesoRegiao(b);
     if(reg) return reg;
+    const rel = relevanciaPauta(a) - relevanciaPauta(b);
+    if(rel) return rel;
     const da = dataPrevista(a), db = dataPrevista(b);
     if(da && db) return da - db;
     if(da) return -1;
@@ -1345,11 +1449,16 @@ function usarLocalizacao(prefixo){
 }
 function rodapeLegal(){
   return `<nav class="rodape-legal" aria-label="Informações do projeto">
+    <button onclick="ir('denunciar')">Canais oficiais</button>
+    <button onclick="ir('quemfaz')">Quem faz o quê</button>
     <button onclick="ir('sobre')">Sobre</button>
     <button onclick="ir('privacidade')">Privacidade</button>
     <button onclick="ir('termos')">Termos de uso</button>
     <button onclick="ir('metodologia')">Metodologia e correção</button>
-  </nav>`;
+  </nav>
+  <p class="fonte" style="text-align:center">${ONLINE
+    ? "Servidor conectado." : "Servidor fora do ar: leitura liberada, cadastro e voto indisponíveis."}
+    ${TEXTO_GUARDADO}</p>`;
 }
 function travaVoto(){
   return `<div class="note warn compacta">🔒 <b>Para votar, confirme seu e-mail.</b>
@@ -1357,7 +1466,7 @@ function travaVoto(){
 }
 
 /* ---------- seletor de esfera (país / estado / cidade, todos ativos) ---------- */
-let filtroEsfera = "federal";   // esfera aberta na tela de votar
+let filtroEsfera = "todas";  // abre Brasil+estado+cidade dela   // esfera aberta na tela de votar
 let cidadeSel = null;           // {uf, municipio} aberto em Minha cidade (null = região efetiva)
 const cidadeAberta = () => cidadeSel || regiaoEfetiva();
 const escAttr = s => esc(String(s)).replace(/'/g, "&#39;");
@@ -1381,11 +1490,12 @@ function trocarEsferaVotar(nivel){
   pautaDetalhe = null;
   ir("votar", null, false);
 }
-/* Troca a esfera indo para a tela dela (início/estado/cidade). */
+/* Esfera escolhida abre em Votar (destino único, sem tela por esfera). */
 function selecionarEsfera(nivel){
   filtroEsfera = nivel;
+  filtroPautas.esfera = nivel;
   pautaDetalhe = null;
-  ir(nivel==="estadual" ? "estado" : nivel==="municipal" ? "cidade" : "votar");
+  ir("votar");
 }
 function trocarCidade(uf, municipio){
   cidadeSel = { uf, municipio };
@@ -1419,19 +1529,277 @@ function semPautaHTML(nivel, lugar){
     Fonte: <a href="${e.fonteUrl}" target="_blank" rel="noopener">${esc(e.fonteNome)} ↗</a>
     </div>`;
 }
-function pautaCardHTML(x){
+/* ---------- pauta em linguagem simples (29/12/2026) ----------
+   O robô já importa título comum + explicação da ementa oficial.
+   Para pauta antiga no banco (só sigla/jargão, ex.: "PRL 1 —
+   Parecer exarado no RIC 3344/2026"), esta reserva monta a mesma
+   explicação aqui no app, com a mesma regra: fiel à ementa, sem
+   opinião, impacto só quando a ementa sustenta. */
+const TIPOS_COMUNS_JS = { PL:"Projeto de lei", PLO:"Projeto de lei",
+  PLC:"Projeto de lei complementar", PLP:"Projeto de lei complementar",
+  PEC:"Proposta de emenda à Constituição",
+  PELOM:"Proposta de emenda à Lei Orgânica do município",
+  PDL:"Projeto de decreto legislativo", PRC:"Projeto de resolução",
+  PRE:"Projeto de resolução", PRL:"Parecer do relator",
+  RIC:"Requerimento de informações", REQ:"Requerimento",
+  MPV:"Medida provisória", IND:"Indicação", MOC:"Moção",
+  MSG:"Mensagem do Executivo", VETO:"Veto do prefeito" };
+const O_QUE_E_TIPO_JS = {
+  "Projeto de lei":"É um projeto de lei: uma proposta de regra nova ou de mudança de regra que ainda precisa ser votada.",
+  "Projeto de lei complementar":"É um projeto de lei complementar: uma proposta de regra que detalha um assunto previsto na Constituição ou na Lei Orgânica e ainda precisa ser votada.",
+  "Proposta de emenda à Constituição":"É uma proposta para mudar a Constituição. Não é uma lei comum e ainda precisa ser votada.",
+  "Proposta de emenda à Lei Orgânica do município":"É uma proposta para mudar a Lei Orgânica, que é a regra principal do município. Ainda precisa ser votada.",
+  "Projeto de decreto legislativo":"É um projeto de decreto legislativo: uma decisão da Casa sobre um assunto da competência dela, ainda em votação.",
+  "Projeto de resolução":"É um projeto de resolução: uma regra ou decisão interna da Casa, ainda em votação.",
+  "Parecer do relator":"É a análise escrita do relator, o parlamentar encarregado de estudar a proposta e dizer à Casa o que concluiu. O parecer não é a lei em si.",
+  "Requerimento de informações":"É um pedido formal de informações a um órgão público. Não muda lei: serve para cobrar uma resposta oficial.",
+  "Requerimento":"É um pedido formal feito dentro da Casa. Não é uma lei nova.",
+  "Medida provisória":"É uma medida provisória do governo, que o Congresso ainda precisa analisar e votar.",
+  "Indicação":"É um pedido formal à prefeitura. Indicação não cria lei nem obriga a prefeitura a fazer: ela pede que o Executivo avalie e, se decidir, execute.",
+  "Moção":"É uma manifestação formal da Casa, como apoio, repúdio ou pesar. Não cria lei nem serviço.",
+  "Mensagem do Executivo":"É uma proposta enviada pelo governo para a Casa analisar e votar.",
+  "Veto do prefeito":"É o veto do prefeito a um texto aprovado pelos vereadores. A Câmara ainda decide se mantém ou derruba o veto." };
+const limparTxtJS = t => String(t || "").replace(/\s+/g, " ").trim();
+function caixaLegivelJS(texto){
+  texto = limparTxtJS(texto);
+  const letras = [...texto].filter(c => /[A-Za-zÀ-ÿ]/.test(c));
+  if(letras.length && letras.filter(c => c === c.toUpperCase()).length /
+     letras.length > 0.75)
+    return texto.toLowerCase().replace(/\bn[ºo](?=\s*\d)/gi, "nº");
+  return texto;
+}
+const maiusculaInicialJS = t => t ? t[0].toUpperCase() + t.slice(1) : t;
+const minusculaInicialJS = t =>
+  t && /[A-ZÀ-Ý]/.test(t[0]) && !/[A-ZÀ-Ý]/.test(t[1] || "")
+    ? t[0].toLowerCase() + t.slice(1) : t;
+function primeiraFraseJS(texto, limite){
+  texto = limparTxtJS(texto);
+  const corte = texto.search(/\.\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])/);
+  let frase = corte >= 0 ? texto.slice(0, corte + 1) : texto;
+  if(frase.length > (limite || 320))
+    frase = frase.slice(0, limite || 320).replace(/\s+\S*$/, "") + "…";
+  return frase;
+}
+function codigoDaPauta(p){
+  if(p.codigoOficial) return p.codigoOficial;
+  const titulo = String(p.titulo || "");
+  // Print da Sabrina: "PRL 1 — Parecer exarado no RIC 3344/2026".
+  // O código da pauta é o PRL 1/2026; o RIC é a proposição citada.
+  const inicial = titulo.match(
+    /^(PRL|RIC|REQ|PLP|PLC|PEC|PDL|PRC|PRE|PLO|PELOM|MPV|IND|MOC|MSG|VETO|PL)\s*(?:n[ºo.]?\s*)?(\d{1,6})(?:\s*\/\s*(\d{4}))?\b/i);
+  if(inicial){
+    const ano = inicial[3] ||
+      (titulo + " " + (p.texto || "") + " " + (p.esfera || ""))
+        .match(/\b(20\d{2})\b/)?.[1];
+    if(ano) return `${inicial[1].toUpperCase()} nº ${inicial[2]}/${ano}`;
+  }
+  const fontes = [p.esfera, p.titulo, p.idOficial, p.id];
+  for(const fonte of fontes){
+    const m = String(fonte || "").match(
+      /\b(PRL|RIC|REQ|PLP|PLC|PEC|PDL|PRC|PRE|PLO|PELOM|MPV|IND|MOC|MSG|VETO|PL)\s*(?:n[ºo.]?\s*)?(\d{1,6})\s*\/\s*(\d{4})\b/i);
+    if(m) return `${m[1].toUpperCase()} nº ${m[2]}/${m[3]}`;
+  }
+  return "";
+}
+function tipoNumeroAnoJS(p){
+  const codigo = codigoDaPauta(p);
+  const m = codigo.match(/^([A-Z]+) nº (\d+)\/(\d{4})$/);
+  return m ? { tipo:m[1], numero:m[2], ano:m[3], codigo }
+           : { tipo:"", numero:"", ano:"", codigo };
+}
+function assuntoEmentaJS(ementa){
+  let frase = primeiraFraseJS(ementa, 420).replace(/\.$/, "");
+  const padroes = [
+    [/^disp[õo]e\s+sobre\s+/i, ""], [/^trata\s+d[aeo]s?\s+/i, ""],
+    [/^estabelece\s+(?:normas|regras|diretrizes)\s+(?:para|sobre)\s+/i, ""],
+    [/^regulamenta\s+/i, ""], [/^altera\s+(?:a|o|as|os)\s+/i, "mudar "],
+    [/^modifica\s+(?:a|o|as|os)\s+/i, "mudar "],
+    [/^institui\s+/i, "criar "], [/^cria\s+/i, "criar "],
+    [/^autoriza\s+/i, "autorizar "], [/^pro[íi]be\s+/i, "proibir "],
+    [/^obriga\s+/i, "obrigar "], [/^determina\s+/i, "determinar "],
+    [/^veda\s+/i, "proibir "], [/^concede\s+/i, "conceder "],
+    [/^solicita\s+/i, ""], [/^indica\s+ao\s+(?:prefeito|executivo)\s+/i, ""],
+    [/^estima\s+a\s+receita\s+e\s+fixa\s+a\s+despesa\s+/i,
+     "orçamento: receita e despesa "]];
+  for(const [padrao, troca] of padroes){
+    const novo = frase.replace(padrao, troca);
+    if(novo !== frase){ frase = novo; break; }
+  }
+  frase = frase.replace(/,?\s*e\s+d[áa]\s+outras\s+provid[êe]ncias\b.*$/i, "");
+  return caixaLegivelJS(frase);
+}
+function impactoJS(tipoComum, ementa){
+  const texto = limparTxtJS(ementa);
+  if(["Requerimento de informações", "Parecer do relator", "Moção"]
+      .includes(tipoComum))
+    return "Não cria obrigação direta para a população. " +
+      "A ementa oficial não detalha o impacto.";
+  if(!texto || texto.length < 25)
+    return "A ementa oficial não detalha o impacto.";
+  if(tipoComum === "Indicação"){
+    const assunto = assuntoEmentaJS(texto);
+    if(assunto) return "Se a prefeitura atender, o pedido é: " +
+      minusculaInicialJS(primeiraFraseJS(assunto, 220)) +
+      ". A indicação, sozinha, não garante a obra ou o serviço.";
+    return "A ementa oficial não detalha o impacto.";
+  }
+  const grupos = [
+    [/\bidos[oa]s?\b|terceira idade/i, "pessoas idosas"],
+    [/\bcrian[çc]as?\b|adolescentes?\b/i, "crianças e adolescentes"],
+    [/\bestudantes?\b|\balunos?\b/i, "estudantes"],
+    [/\bprofessores?\b/i, "professores"],
+    [/sa[úu]de p[úu]blica|usu[áa]rios do sus/i,
+     "quem usa o serviço público de saúde"],
+    [/\bmoradores?\b|\bbairro\b/i, "moradores da área citada"],
+    [/\bempresas?\b|com[ée]rcio|ind[úu]stria/i, "empresas e comércio citados"],
+    [/\bservidores?\b/i, "servidores públicos"],
+    [/\bconsumidores?\b/i, "consumidores"],
+    [/\bpropriet[áa]rios?\b|im[óo]veis?\b/i, "proprietários de imóveis"],
+    [/\bcontribuintes?\b|imposto|tributo/i, "contribuintes"]];
+  const acoes = [
+    [/\bpro[íi]be\b|\bveda\b/i, "passaria a proibir o que a ementa descreve"],
+    [/\bobrigat[óo]ri[ao]\b|\bobrig[ao]\b/i,
+     "criaria uma obrigação para quem a ementa cita"],
+    [/\bautoriza\b/i, "autorizaria o poder público a fazer o que a ementa descreve"],
+    [/\binstitui\b|\bcria\b/i, "criaria o que a ementa descreve"],
+    [/\baltera\b|\bmodifica\b/i, "mudaria a regra atual citada na ementa"],
+    [/\bmulta\b|penalidade/i, "prevê multa ou sanção para quem descumprir"],
+    [/\bbenef[íi]cio\b|aux[íi]lio\b|isen[çc][ãa]o|desconto/i,
+     "trata de benefício, auxílio, isenção ou desconto citado na ementa"]];
+  const achadosGrupos = grupos.filter(([re]) => re.test(texto)).map(([, r]) => r);
+  const achadosAcoes = acoes.filter(([re]) => re.test(texto)).map(([, r]) => r);
+  const valor = texto.match(/R\$\s*[\d.]+(?:,\d{2})?(?:\s*(?:mil|milhões|bilhões))?/i);
+  if(!achadosGrupos.length && !achadosAcoes.length && !valor)
+    return "A ementa oficial não detalha o impacto.";
+  const partes = [];
+  if(achadosGrupos.length)
+    partes.push("Pela ementa, afeta principalmente " +
+      achadosGrupos.slice(0, 3).join(", ") + ".");
+  if(achadosAcoes.length)
+    partes.push("Na prática, " + achadosAcoes.slice(0, 2).join("; ") + ".");
+  if(valor) partes.push("Custo citado na ementa: " + valor[0] +
+    " — a ementa não diz aqui quem paga ou recebe, salvo se o texto oficial completo detalhar.");
+  if(/^(Projeto|Proposta)/.test(tipoComum))
+    partes.push("Isso só vale se for aprovado e virar regra.");
+  return partes.join(" ");
+}
+function explicacaoDaPauta(p){
+  if(p.explicacao && p.explicacao.tituloComum){
+    const e = p.explicacao;
+    return { tituloComum:e.tituloComum,
+      codigoOficial:e.codigoOficial || codigoDaPauta(p),
+      tipoComum:e.tipoComum || "",
+      oQueE:e.oQueE || "", comoImpacta:e.comoImpacta || "",
+      autor:e.autor || p.autor || "Autor não informado na fonte coletada.",
+      situacao:e.situacao || "", proximoPasso:e.proximoPasso || "",
+      ementaOficial:e.ementaOficial || p.texto || "",
+      rotulo:e.rotulo || "Resumo em linguagem simples a partir da ementa oficial" };
+  }
+  const { tipo, numero, ano, codigo } = tipoNumeroAnoJS(p);
+  const tipoComum = TIPOS_COMUNS_JS[tipo] || "Proposta";
+  const ementa = limparTxtJS(p.texto);
+  const referencia = (p.titulo + " " + ementa).match(
+    /\b(RIC|REQ|PLP|PLC|PEC|PDL|PRC|PL)\s*(?:n[ºo.]?\s*)?(\d{1,6})\s*\/\s*(\d{4})\b/i);
+  let titulo = limparTxtJS(p.titulo);
+  const tituloCodigo = /^(PRL|RIC|REQ|PLP|PLC|PEC|PDL|PRC|PRE|PLO|PELOM|MPV|IND|MOC|MSG|VETO|PL)\b/i
+    .test(titulo) || /parecer exarado/i.test(titulo);
+  if(tipoComum === "Parecer do relator" && referencia){
+    const alvo = (TIPOS_COMUNS_JS[referencia[1].toUpperCase()] ||
+      "proposição").toLowerCase();
+    titulo = `Parecer do relator sobre ${alvo} nº ${referencia[2]}/${referencia[3]}`;
+  } else if(tipoComum === "Requerimento de informações"){
+    const assunto = assuntoEmentaJS(ementa);
+    titulo = assunto.length > 12
+      ? "Pedido de informações: " + minusculaInicialJS(assunto)
+      : "Pedido formal de informações a órgão público";
+  } else if(tituloCodigo || !titulo){
+    const assunto = assuntoEmentaJS(ementa);
+    if(assunto.length >= 12)
+      titulo = tipoComum === "Indicação"
+        ? "Pedir à prefeitura: " + minusculaInicialJS(assunto)
+        : maiusculaInicialJS(assunto);
+    else if(numero && ano)
+      titulo = `${tipoComum} nº ${numero}/${ano} — assunto não detalhado na ementa coletada`;
+    else titulo = `${tipoComum} — assunto não detalhado na ementa coletada`;
+  }
+  if(titulo.length > 118)
+    titulo = titulo.slice(0, 118).replace(/\s+\S*$/, "") + "…";
+  const definicao = O_QUE_E_TIPO_JS[tipoComum] ||
+    `É uma proposição do tipo ${tipoComum.toLowerCase()}, ainda em análise na Casa.`;
+  let oQueE;
+  if(tipoComum === "Parecer do relator" && referencia &&
+     /parecer exarado/i.test(ementa) && ementa.length < 80)
+    oQueE = definicao + " A ementa coletada só diz que o parecer é " +
+      "sobre um pedido de informações; ela não detalha o assunto " +
+      "nem qual órgão deve responder.";
+  else if(ementa)
+    oQueE = definicao + " Pela ementa oficial: " +
+      minusculaInicialJS(maiusculaInicialJS(
+        caixaLegivelJS(primeiraFraseJS(ementa, 360))).replace(/\.$/, "")) + ".";
+  else oQueE = definicao + " A ementa coletada não detalha o assunto.";
+  const encerrada = p.situacao === "encerrada";
+  const situacaoBruta = p.resultadoOficial || p.situacaoOficial || "";
+  const situacao = situacaoBruta === "aberta"
+    ? "Está aberta para votar."
+    : situacaoBruta === "arquivada" ? "Arquivada."
+    : situacaoBruta === "aprovada" ? "Aprovada."
+    : situacaoBruta === "rejeitada" ? "Rejeitada."
+    : situacaoBruta === "encerrada" ? "Encerrada na fonte oficial."
+    : situacaoBruta ||
+      (encerrada ? "Encerrada na fonte oficial." : "Está em tramitação.");
+  const proximoPasso = encerrada
+    ? "Não há próximo passo de votação informado na fonte coletada."
+    : p.prevista || p.previstaRotulo
+      ? previstaRotulo(p) + ". A Casa pode manter, adiar ou mudar a pauta."
+      : "Próximo passo: análise e votação na Casa. A data não foi informada na fonte coletada.";
+  return { tituloComum:titulo, codigoOficial:codigo, tipoComum, oQueE,
+    comoImpacta:impactoJS(tipoComum, ementa),
+    autor:p.autor || "Autor não informado na fonte coletada.",
+    situacao, proximoPasso, ementaOficial:ementa,
+    rotulo:"Resumo em linguagem simples a partir da ementa oficial" };
+}
+function explicacaoHTML(p, compacta){
+  const e = explicacaoDaPauta(p);
+  const fonte = fonteHTML(
+    p.fonte || esferaInfo(p.nivel, { uf:p.uf, municipio:p.municipio || p.local }).fonteNome,
+    p.fonteUrl || esferaInfo(p.nivel, { uf:p.uf, municipio:p.municipio || p.local }).fonteUrl,
+    p.fonteData);
+  if(compacta) return `
+    <p class="muted small" style="margin:8px 0 0"><b>O que é:</b> ${esc(e.oQueE)}</p>
+    <p class="muted small" style="margin:6px 0 0"><b>Como impacta você:</b> ${esc(e.comoImpacta)}</p>`;
+  return `<div class="explicacao">
+    <p><b>O que é</b><br>${esc(e.oQueE)}</p>
+    <p><b>Como impacta você</b><br>${esc(e.comoImpacta)}</p>
+    <p><b>Autor:</b> ${esc(e.autor)}<br>
+      <b>Situação:</b> ${esc(e.situacao)}<br>
+      <b>Próximo passo:</b> ${esc(e.proximoPasso)}</p>
+    <p class="small muted">${esc(e.rotulo)}.</p>
+    ${e.ementaOficial ? `<details class="ementa-oficial">
+      <summary>Ementa oficial completa</summary>
+      <p>${esc(e.ementaOficial)}</p></details>` : ""}
+    ${fonte}
+  </div>`;
+}
+function pautaCardHTML(x, destaque){
   const encerrada = x.situacao === "encerrada";
-  return `<article class="card pauta-card">
-    <div class="spread"><span class="tag">${esc(x.esfera)}</span>
+  const e = explicacaoDaPauta(x);
+  const jaVotou = !!(S.votos[x.id] || x.jaVotei);
+  const compacta = !destaque && ehBurocratica(x);
+  return `<article class="card pauta-card${destaque ? " pauta-destaque" : ""}${compacta ? " pauta-compacta" : ""}">
+    <div class="spread"><span class="tag">${esc(esferaInfo(x.nivel, { uf:x.uf, municipio:x.municipio || x.local }).rotulo.toUpperCase())}${x.local ? " · " + esc(x.local) : ""}</span>
       <span class="tag ${encerrada ? "alerta" : "ativo"}">${encerrada ? "ENCERRADA" : "ABERTA"}</span></div>
-    <h3>${esc(x.titulo)}</h3>
-    <p class="muted small meta">${esc(x.local)}${x.tema ? " · " + esc(x.tema) : ""}${x.autor ? " · " + esc(x.autor) : ""}
-      · ${esc(encerrada ? (x.prazo || "Encerrada") : previstaRotulo(x))}
-      ${S.votos[x.id] ? ` · <b class="ja-votou">você já votou</b>` : ""}</p>
+    <h3>${esc(e.tituloComum)}</h3>
+    ${e.codigoOficial ? `<p class="codigo-oficial">${esc(e.codigoOficial)}</p>` : ""}
+    <p class="muted small meta">${esc(x.local)}${x.tema ? " · " + esc(x.tema) : ""} · Autor: ${esc(e.autor)}
+      · ${esc(encerrada ? (x.prazo || e.situacao || "Encerrada") : previstaRotulo(x))}
+      ${jaVotou ? ` · <b class="ja-votou">você já votou</b>` : ""}</p>
+    ${compacta
+      ? `<p class="muted small" style="margin:6px 0 0"><b>O que é:</b> ${esc(e.oQueE)}</p>`
+      : explicacaoHTML(x, true)}
     ${fonteHTML(x.fonte || esferaInfo(x.nivel, { uf:x.uf, municipio:x.municipio || x.local }).fonteNome,
                 x.fonteUrl || esferaInfo(x.nivel, { uf:x.uf, municipio:x.municipio || x.local }).fonteUrl, x.fonteData)}
     <button class="btn ${encerrada ? "ghost" : ""} block"
-      onclick="abrirPauta('${escAttr(x.id)}')">${encerrada ? "Ver resultado" : "Abrir e votar"}</button>
+      onclick="abrirPauta('${escAttr(x.id)}')">${encerrada ? "Ver resultado" : jaVotou ? "Ver pauta e comparação" : "Abrir e votar"}</button>
   </article>`;
 }
 function listaPautasHTML(lista){ return lista.map(pautaCardHTML).join(""); }
@@ -1456,128 +1824,99 @@ TELAS.abertura = () => {
         : "Servidor fora do ar: leitura liberada, cadastro e voto indisponíveis."}</p>
     ${rodapeLegal()}`;
 };
-function entrar(){ S.entrou = true; salvar(); pilha = []; ir("inicio"); }
+function entrar(){ S.entrou = true; salvar(); ir("votar"); }
 
-/* Bancada federal coletada hoje é só a do Paraná (6 nomes). Para quem
-   é do PR, é a bancada do estado dela; para outro estado, vazio
-   honesto com a fonte do TSE; sem região, convite para cadastrar —
-   nunca a bancada de outro estado como se fosse dela. */
-function bancadaHTML(){
+/* ---------- destino Políticos ----------
+   Busca + listas por esfera (federais do estado dela, deputados
+   estaduais, vereadores), ficha única igual pras três. Bancada
+   federal coletada hoje é só a do Paraná (6 nomes): para quem é do
+   PR, é a bancada do estado dela; para outro estado, vazio honesto
+   com a fonte do TSE; sem região, convite — nunca a bancada de
+   outro estado como se fosse dela. */
+let politicosEsfera = "federal";
+let buscaPolitico = "";
+function cardPoliticoFederalHTML(p){
+  return `<button class="card row pessoa-card" onclick="ir('fichaPolitico','federal:${p.id}')">
+    ${avatarHTML(p.nome)}
+    <span style="flex:1"><b>${esc(p.nome)}</b><br>
+    <span class="muted small">${esc(p.cargo)} · ${esc(p.votosEleicao)}</span></span>
+    <span class="chev">›</span>
+  </button>`;
+}
+function bancadaHTML(busca){
   const r = regiaoEfetiva();
+  const q = normTxt(busca || "");
   const deputados = POLITICOS.slice().sort((a,b) =>
-    parseInt(b.votosEleicao.replace(/\D/g,""),10) - parseInt(a.votosEleicao.replace(/\D/g,""),10));
-  const lista = `
-    ${deputados.map(p => `
-      <button class="card row pessoa-card" onclick="ir('ficha','${p.id}')">
-        <span class="avatar">👤</span>
-        <span style="flex:1"><b>${p.nome}</b><br>
-        <span class="muted small">${p.cargo} · ${p.votosEleicao}</span></span>
-        <span class="tag fase">SEM CONSULTA</span>
-        <span class="chev">›</span>
-      </button>`).join("")}
-    ${fonteHTML(FONTE_BANCADA, FONTE_BANCADA_URL, FONTE_BANCADA_DATA)}`;
+    parseInt(b.votosEleicao.replace(/\D/g,""),10) - parseInt(a.votosEleicao.replace(/\D/g,""),10))
+    .filter(p => !q || normTxt(p.nome + " " + p.cargo).includes(q));
   if(r.semRegiao)
-    return `<h2>Deputados federais do seu estado (2026)</h2>${conviteRegiaoHTML()}`;
+    return `<h2>Deputados federais do seu estado</h2>${conviteRegiaoHTML()}`;
   if(r.uf !== "PR")
-    return `<h2>Deputados federais de ${esc(nomeEstado(r.uf))} (2026)</h2>
+    return `<h2>Deputados federais de ${esc(nomeEstado(r.uf))}</h2>
       <div class="note compacta"><b>Ainda não temos a bancada de
         ${esc(nomeEstado(r.uf))} coletada aqui.</b>
         Confira na fonte: <a href="${FONTE_BANCADA_URL}" target="_blank" rel="noopener">TSE — resultados oficiais ↗</a>
         </div>`;
-  return `<h2>Deputados federais do Paraná (2026)</h2>
-    <p class="small muted subtitulo">6 de 30 cadeiras, por votos · assumem em 01/02/2027</p>
-    ${lista}`;
+  return `<h2>Deputados federais do Paraná (${deputados.length})</h2>
+    <p class="small muted subtitulo">Os 6 mais votados que coletamos, de 30 cadeiras do Paraná · assumem em 01/02/2027. Quem já tinha mandato aparece na ficha com emendas, votos e cota.</p>
+    ${deputados.length ? deputados.map(cardPoliticoFederalHTML).join("")
+      : `<div class="note compacta">Nenhum deputado federal com esse nome nesta lista.</div>`}
+    ${fonteHTML(FONTE_BANCADA, FONTE_BANCADA_URL, FONTE_BANCADA_DATA)}`;
 }
-
-TELAS.inicio = () => {
+function listaPoliticosDestinoHTML(){
+  const q = normTxt(buscaPolitico);
+  if(q.length >= 2){
+    /* Busca atravessa as esferas já carregadas, rotulada por esfera. */
+    const federais = regiaoEfetiva().uf === "PR"
+      ? POLITICOS.filter(p => normTxt(p.nome + " " + p.cargo).includes(q)) : [];
+    const regionais = ["estadual", "municipal"].flatMap(esfera =>
+      ((votosPoliticos[esfera] || {}).politicos || [])
+        .filter(p => normTxt((p.nome || "") + " " + (p.cargo || "") +
+                             " " + (p.partido || "")).includes(q))
+        .map(p => ({ ...p, esfera })));
+    if(!federais.length && !regionais.length)
+      return `<div class="note compacta"><b>Nenhum político com esse nome nas listas coletadas.</b>
+        Só entra político de fonte oficial da sua região.</div>`;
+    return `<h2>Encontrados (${federais.length + regionais.length})</h2>
+      ${federais.map(cardPoliticoFederalHTML).join("")}
+      ${regionais.map(p => politicoRegionalCardHTML(p, p.esfera)).join("")}`;
+  }
+  return listaPoliticosEsferaHTML(politicosEsfera);
+}
+function trocarPoliticosEsfera(nivel){
+  politicosEsfera = nivel;
+  mostrarTodosPoliticos = false;
+  redesenharAtual();
+}
+function buscarPolitico(q){
+  buscaPolitico = q;
+  const box = $("#listaPoliticos");
+  if(box) box.innerHTML = listaPoliticosDestinoHTML();
+}
+TELAS.politicos = () => {
+  rotaAtual = { tela:"politicos", arg:null, hash:hashDaRota("politicos", null) };
   const r = regiaoEfetiva();
-  topSub.textContent = r.semRegiao ? "Brasil"
+  topSub.textContent = r.semRegiao ? "Sua região manda"
     : `${r.municipio} · ${nomeEstado(r.uf)} · Brasil`;
-  const esferaCard = (nivel, titulo, quem) => `
-    <button class="card esfera on esfera-card" onclick="selecionarEsfera('${nivel}')">
-      <span style="flex:1"><b>${titulo}</b><br><span class="muted small">${quem}</span></span>
-      <span class="chev">›</span>
-    </button>`;
+  const rotulos = { federal:"Meu país",
+    estadual:"Meu estado" + (r.semRegiao ? "" : " · " + nomeEstado(r.uf)),
+    municipal:"Minha cidade" + (r.semRegiao ? "" : " · " + r.municipio) };
   view.innerHTML = `
-    <h1>Quem manda em mim</h1>
+    <h1>Políticos</h1>
+    <p class="muted small subtitulo">Como cada um votou, quanto indicou de emenda e a ficha dele — com fonte.</p>
     ${bannerRegiaoHTML()}
-    ${esferaCard("federal", "Meu país", "Presidente, deputados federais e senadores")}
-    ${esferaCard("estadual", r.semRegiao ? "Meu estado"
-        : `Meu estado · ${esc(nomeEstado(r.uf))}`,
-      r.semRegiao ? "Informe sua região para ver seu estado"
-        : `Governador e deputados estaduais${r.uf === "PR" ? " (ALEP)" : ""}`)}
-    ${esferaCard("municipal", r.semRegiao ? "Minha cidade"
-        : `Minha cidade · ${esc(r.municipio)}`,
-      r.semRegiao ? "Informe sua região para ver sua cidade"
-        : `Prefeito e vereadores de ${esc(r.municipio)}/${esc(r.uf)}`)}
-    <button class="cta-navy" onclick="pautaDetalhe=null;ir('votar')">
-      <strong>Todas as pautas em votação</strong>
-      <span>Vote antes de eles votarem →</span>
-    </button>
-    <button class="cta-gold" onclick="ir('observatorio')">
-      <span class="qmark">R$</span>
-      <span><b>Observatório das prefeituras</b><br>
-      <span class="muted small">${r.semRegiao
-        ? "Gastos da sua prefeitura, com fonte oficial →"
-        : `Gastos de ${esc(r.municipio)}, com fonte oficial →`}</span></span>
-    </button>
-    <button class="cta-gold" onclick="ir('quemfaz')">
-      <span class="qmark">?</span>
-      <span><b>Entenda quem faz o quê</b><br>
-      <span class="muted small">Cidade, estado e país sem confusão →</span></span>
-    </button>
-    ${naoPartidoHTML()}
-    ${bancadaHTML()}
-    ${rodapeLegal()}
-    `;
-};
-
-TELAS.estado = () => {
-  filtroEsfera = "estadual";
-  const r = regiaoEfetiva();
-  const lugar = r;
-  const e = esferaInfo("estadual", lugar);
-  topSub.textContent = "Você vota. Ele vota. Você compara.";
-  const lista = pautasDaEsfera("estadual", lugar);
-  view.innerHTML = `
-    <h1>Meu estado${r.semRegiao ? "" : " · " + esc(nomeEstado(lugar.uf))}</h1>
-    ${seletorEsferaHTML("selecionarEsfera")}
-    <p class="muted small subtitulo">${esc(e.quem)} — decide ${esc(e.decide)}
-      <a href="${e.fonteUrl}" target="_blank" rel="noopener">Fonte oficial ↗</a></p>
-    <h2>Pautas abertas${lista.length ? ` (${lista.length})` : ""}</h2>
-    ${lista.length ? listaPautasHTML(lista) : semPautaHTML("estadual", lugar)}
-    <button class="cta-gold" onclick="ir('quemfaz')">
-      <span class="qmark">?</span>
-      <span><b>O que o estado faz por você?</b><br>
-      <span class="muted small">Polícia, hospital estadual, ensino médio →</span></span>
-    </button>
-    `;
-};
-
-TELAS.cidade = () => {
-  filtroEsfera = "municipal";
-  const r = regiaoEfetiva();
-  const aberta = cidadeAberta();
-  const e = esferaInfo("municipal", aberta);
-  const ehAmostra = false;
-  topSub.textContent = "Você vota. Ele vota. Você compara.";
-  const lista = pautasDaEsfera("municipal", aberta);
-  /* Nenhuma cidade de amostra no seletor: a tela é a cidade dela. */
-  opcoesCidade = [];
-  const extra = "";
-  view.innerHTML = `
-    <h1>Minha cidade${r.semRegiao ? "" : " · " + esc(aberta.municipio)}</h1>
-    ${seletorEsferaHTML("selecionarEsfera", extra)}
-    <p class="muted small subtitulo">${esc(e.quem)}${r.semRegiao ? "" : ` de ${esc(aberta.municipio)}/${esc(aberta.uf)}`} — decide ${esc(e.decide)}
-      <a href="${e.fonteUrl}" target="_blank" rel="noopener">Fonte oficial ↗</a></p>
-    <h2>Pautas abertas${lista.length ? ` (${lista.length})` : ""}</h2>
-    ${lista.length ? listaPautasHTML(lista) : semPautaHTML("municipal", aberta)}
-    <button class="cta-gold" onclick="ir('reclamo')">
-      <span class="qmark">?</span>
-      <span><b>Para quem eu reclamo?</b><br>
-      <span class="muted small">O problema certo, na esfera certa →</span></span>
-    </button>
-    `;
+    <div class="chips" role="group" aria-label="Escolher esfera">
+      ${["federal", "estadual", "municipal"].map(nivel => `
+        <button class="chip ${politicosEsfera === nivel ? "on" : ""}"
+          aria-pressed="${politicosEsfera === nivel}"
+          onclick="trocarPoliticosEsfera('${nivel}')">${esc(rotulos[nivel])}</button>`).join("")}
+    </div>
+    <label class="field" for="buscaPolitico">Buscar político pelo nome</label>
+    <input type="text" class="busca" id="buscaPolitico"
+      placeholder="Ex.: Fahur, vereador, deputado…"
+      value="${escAttr(buscaPolitico)}" oninput="buscarPolitico(this.value)">
+    <div id="listaPoliticos">${listaPoliticosDestinoHTML()}</div>
+    ${rodapeLegal()}`;
 };
 
 /* Votar acompanha as assembleias das três esferas: lista as pautas em
@@ -1627,20 +1966,6 @@ function pautasFiltradas(){
     (!q || (p.titulo + " " + p.texto + " " + p.esfera + " " + (p.autor||"") +
             " " + (p.tema||"") + " " + p.local).toLowerCase().includes(q))));
 }
-function politicosDaBusca(){
-  const q = filtroPautas.busca.trim().toLowerCase();
-  if(q.length < 3) return "";
-  const achados = POLITICOS.filter(p => p.nome.toLowerCase().includes(q));
-  const nominais = VOTOS_IA.filter(v => v.split("|")[0].toLowerCase().includes(q)).length;
-  if(!achados.length && !nominais) return "";
-  return `<div class="card"><h3>Políticos encontrados na busca</h3>
-    ${achados.map(p => `<button class="card row" style="margin-bottom:8px" onclick="ir('ficha','${p.id}')">
-      <span style="flex:1"><b>${p.nome}</b><br><span class="muted small">${p.cargo}</span></span>
-      <span class="chev">›</span></button>`).join("")}
-    ${nominais ? `<button class="btn ghost block" onclick="buscaVoto='${escAttr(filtroPautas.busca)}';ir('votosNominais')">
-      Ver ${nominais} voto(s) nominal(is) com esse nome — PL 2.338/2023</button>` : ""}
-  </div>`;
-}
 function listaVotarHTML(){
   const lista = pautasFiltradas();
   const visiveis = lista.slice(0, mostrarPautas);
@@ -1665,9 +1990,16 @@ function listaVotarHTML(){
         Só entra pauta oficial coletada, com fonte e data.
         ${ONLINE ? "" : "Servidor fora do ar: a lista completa volta com ele."}</div>`;
   }
-  return `${politicosDaBusca()}
-    <p class="muted small subtitulo" aria-live="polite">${lista.length} pauta(s)${pautasServidor.total ? " · " + pautasServidor.total + " no servidor" : ""}</p>
-    ${vazio}${listaPautasHTML(visiveis)}
+  const destaque = visiveis.filter(x => !ehBurocratica(x) &&
+    x.situacao !== "encerrada").slice(0, 3);
+  const idsDestaque = new Set(destaque.map(x => x.id));
+  const resto = visiveis.filter(x => !idsDestaque.has(x.id));
+  return `<p class="muted small subtitulo" aria-live="polite">${lista.length} pauta(s)${pautasServidor.total ? " · " + pautasServidor.total + " no servidor" : ""}</p>
+    ${vazio}
+    ${destaque.length ? `<h2>Em destaque</h2>
+      ${destaque.map(x => pautaCardHTML(x, true)).join("")}` : ""}
+    ${resto.length ? `${destaque.length ? "<h2>Outras pautas</h2>" : ""}
+      ${listaPautasHTML(resto)}` : ""}
     ${(lista.length > mostrarPautas || pautasServidor.temMais)
       ? `<button class="btn block" onclick="carregarMaisPautas()">Carregar mais pautas</button>` : ""}`;
 }
@@ -1698,10 +2030,13 @@ async function buscarPautasTexto(){
     const b2 = $("#listaPautas"); if(b2) b2.innerHTML = listaVotarHTML();
   }
 }
-TELAS.votar = () => {
+TELAS.votar = (arg) => {
+  if(arg) return telaPautaDetalhe(arg);
   if(pautaDetalhe) return telaPautaDetalhe(pautaDetalhe);
   const r = regiaoEfetiva();
-  topSub.textContent = "Você vota. Ele vota. Você compara.";
+  topSub.textContent = r.semRegiao ? "Brasil"
+    : `${r.municipio} · ${nomeEstado(r.uf)} · Brasil`;
+  if(filtroPautas.esfera === "todas") filtroPautas.esfera = filtroEsfera;
   const f = filtroPautas;
   const op = (v, rotulo, atual) =>
     `<option value="${escAttr(v)}" ${v===atual?"selected":""}>${esc(rotulo)}</option>`;
@@ -1718,84 +2053,96 @@ TELAS.votar = () => {
   ];
   view.innerHTML = `
     <h1>Votar</h1>
-    ${bannerRegiaoHTML()}
-    <p class="muted small subtitulo">Pautas oficiais das três esferas · ${r.semRegiao ? "informe sua região para ver estado e cidade" : "sua região primeiro"}</p>
-    <div class="filtros">
-      <div><label class="field" for="fEsfera">Esfera</label>
-        <select id="fEsfera" onchange="atualizarFiltroPautas('esfera',this.value)">
-          ${op("todas","Todas as esferas",f.esfera)}${op("federal","Meu país",f.esfera)}
-          ${op("estadual",r.semRegiao ? "Meu estado" : `Meu estado · ${nomeEstado(r.uf)}`,f.esfera)}${op("municipal",r.semRegiao ? "Minha cidade" : `Minha cidade · ${r.municipio}`,f.esfera)}
-        </select></div>
-      <div><label class="field" for="fLocal">Cidade / estado</label>
-        <select id="fLocal" onchange="atualizarFiltroPautas('local',this.value)">
-          ${opcoesLocal.join("")}
-        </select></div>
-      <div><label class="field" for="fTema">Tema</label>
-        <select id="fTema" onchange="atualizarFiltroPautas('tema',this.value)">
-          ${op("todas","Todos os temas",f.tema)}
-          ${temasDisponiveis().map(t => op(t,t,f.tema)).join("")}
-        </select></div>
-      <div><label class="field" for="fSituacao">Situação</label>
-        <select id="fSituacao" onchange="atualizarFiltroPautas('situacao',this.value)">
-          ${op("aberta","Abertas para votar",f.situacao)}
-          ${op("encerrada","Encerradas (arquivo)",f.situacao)}
-          ${op("todas","Abertas e encerradas",f.situacao)}
-        </select></div>
-    </div>
-    <label class="field" for="buscaPauta">Buscar por texto ou político</label>
+    ${contaSemRegiao() ? bannerRegiaoHTML() : r.semRegiao ? conviteRegiaoHTML() : ""}
+    <p class="muted small subtitulo">Você vota antes deles — pauta oficial explicada em linguagem comum.</p>
+    ${seletorEsferaHTML("trocarEsferaVotar")}
+    <label class="field" for="buscaPauta">Buscar pauta</label>
     <div class="busca-linha">
-      <input type="text" id="buscaPauta" class="busca" placeholder="Ex.: inteligência artificial, saúde, nome do político…"
+      <input type="text" id="buscaPauta" class="busca" placeholder="Ex.: inteligência artificial, saúde, orçamento…"
         value="${escAttr(f.busca)}" onkeydown="if(event.key==='Enter')buscarPautasTexto()">
       <button class="btn" onclick="buscarPautasTexto()">Buscar</button>
     </div>
+    <details class="refino">
+      <summary>Refinar (tema, situação, lugar)</summary>
+      <div class="filtros">
+        <div><label class="field" for="fTema">Tema</label>
+          <select id="fTema" onchange="atualizarFiltroPautas('tema',this.value)">
+            ${op("todas","Todos os temas",f.tema)}
+            ${temasDisponiveis().map(t => op(t,t,f.tema)).join("")}
+          </select></div>
+        <div><label class="field" for="fSituacao">Situação</label>
+          <select id="fSituacao" onchange="atualizarFiltroPautas('situacao',this.value)">
+            ${op("aberta","Abertas para votar",f.situacao)}
+            ${op("encerrada","Encerradas (arquivo)",f.situacao)}
+            ${op("todas","Abertas e encerradas",f.situacao)}
+          </select></div>
+        <div><label class="field" for="fLocal">Cidade / estado</label>
+          <select id="fLocal" onchange="atualizarFiltroPautas('local',this.value)">
+            ${opcoesLocal.join("")}
+          </select></div>
+      </div>
+    </details>
     <div id="listaPautas">${listaVotarHTML()}</div>
     <div class="note compacta">Seu voto é secreto — nem a gente sabe.
-      <span class="small">${AVISO_PLACAR}</span></div>`;
+      <span class="small">${AVISO_PLACAR}</span></div>
+    ${rodapeLegal()}`;
 };
 function telaPautaDetalhe(id){
   const p = todasPautas().find(x => x.id === id);
-  if(!p){ pautaDetalhe = null; return TELAS.votar(); }
+  if(!p){
+    view.innerHTML = `<h1>Pauta</h1>
+      <div class="note compacta"><b>Esta pauta ainda não carregou aqui.</b>
+      ${ONLINE ? "Ela pode estar fora da primeira página coletada."
+               : "Servidor fora do ar: a lista completa volta com ele."}
+      Seu voto, se você já votou, continua em <b>Meu voto</b>.</div>
+      <button class="btn block" onclick="ir('votar')">Ver pautas abertas</button>`;
+    return;
+  }
+  if(ONLINE && !placares[p.id])
+    carregarPlacarDaPauta(p.id).then(() => {
+      if(aindaNaTela("votar", p.id)) redesenharAtual();
+    });
   const encerrada = p.situacao === "encerrada";
+  const e = explicacaoDaPauta(p);
   topSub.textContent = (encerrada ? "Pauta encerrada · arquivo" : "Pauta aberta") +
     " · " + esferaInfo(p.nivel).rotulo;
   const meu = S.votos[p.id];
+  const jaVotou = !!(meu || p.jaVotei);
   view.innerHTML = `
-    <button class="btn ghost btn-voltar" onclick="pautaDetalhe=null;ir('votar',null,false)">← Todas as pautas</button>
-    <div class="spread" style="margin-top:12px"><span class="tag">${esc(p.esfera)}</span>
+    <button class="btn ghost btn-voltar" onclick="ir('votar')">← Todas as pautas</button>
+    <div class="spread" style="margin-top:12px"><span class="tag">${esc(esferaInfo(p.nivel, { uf:p.uf, municipio:p.municipio || p.local }).rotulo.toUpperCase())}${p.local ? " · " + esc(p.local) : ""}</span>
       <span class="tag ${encerrada ? "alerta" : "ativo"}">${encerrada ? "ENCERRADA" : "ABERTA"}</span></div>
     <div class="card" style="margin-top:10px">
-      <h3 style="font-size:21px;line-height:1.25">${esc(p.titulo)}</h3>
+      <h3 style="font-size:21px;line-height:1.25">${esc(e.tituloComum)}</h3>
+      ${e.codigoOficial ? `<p class="codigo-oficial">${esc(e.codigoOficial)}</p>` : ""}
       <p class="muted small">${esc(esferaInfo(p.nivel).rotulo)} · ${esc(p.local)}
-        ${p.tema ? " · " + esc(p.tema) : ""}${p.autor ? " · Autor: " + esc(p.autor) : ""}<br>
-        <b>${esc(encerrada ? (p.prazo || "Encerrada") : previstaRotulo(p))}</b></p>
-      <p style="margin-top:10px">${esc(p.texto)}</p>
+        ${p.tema ? " · " + esc(p.tema) : ""}<br>
+        <b>${esc(encerrada ? (p.prazo || e.situacao || "Encerrada") : previstaRotulo(p))}</b></p>
+      ${explicacaoHTML(p, false)}
       ${encerrada && p.resultadoOficial
         ? `<div class="note good" style="margin-bottom:0"><b>Resultado oficial:</b> ${esc(p.resultadoOficial)}</div>` : ""}
-      ${fonteHTML(p.fonte || esferaInfo(p.nivel, { uf:p.uf, municipio:p.municipio || p.local }).fonteNome,
-                  p.fonteUrl || esferaInfo(p.nivel, { uf:p.uf, municipio:p.municipio || p.local }).fonteUrl, p.fonteData)}
     </div>
+    ${comparacaoPoliticosHTML(p)}
     ${encerrada
-      ? `<div class="note warn compacta">Pauta encerrada — fica no <b>arquivo do Espelho</b>, com resultado oficial e placar congelado.
-           <div class="acoes-linha"><button class="btn gold" onclick="ir('espelho')">Ver no Espelho</button></div></div>`
+      ? `<div class="note warn compacta">Pauta encerrada — resultado oficial e placar do povo congelado, aqui mesmo.</div>`
       : `${verificado() ? "" : travaVoto()}
     <div class="vote-grid">
-      <button class="btn-vote favor ${meu==="favor"?"picked":""}" ${verificado()?"":"disabled"}
+      <button class="btn-vote favor ${meu==="favor"?"picked":""}" ${verificado() && !jaVotou ? "" : "disabled"}
         aria-pressed="${meu==="favor"}" onclick="votar('${escAttr(p.id)}','favor')">✓ A FAVOR</button>
-      <button class="btn-vote contra ${meu==="contra"?"picked":""}" ${verificado()?"":"disabled"}
+      <button class="btn-vote contra ${meu==="contra"?"picked":""}" ${verificado() && !jaVotou ? "" : "disabled"}
         aria-pressed="${meu==="contra"}" onclick="votar('${escAttr(p.id)}','contra')">✕ CONTRA</button>
     </div>
     ${meu ? `<div class="note good compacta">Voto registrado: <b>${meu==="favor"?"A FAVOR":"CONTRA"}</b> ·
-      comprovante em <b>Meu voto</b> · pode mudar até o prazo fechar.</div>` : ""}`}
+      comprovante em <b>Meu voto</b>.</div>`
+      : p.jaVotei ? `<div class="note good compacta">Você já votou nesta pauta neste cadastro.
+      A escolha fica só no aparelho onde você votou, para o voto continuar secreto.</div>` : ""}`}
     ${placarHTML(p.id, encerrada)}
     <p class="small muted" style="margin-top:10px">Seu voto é secreto — nem a gente sabe.</p>`;
 }
 function abrirPauta(id){
-  pautaDetalhe = id;
   const p = todasPautas().find(x => x.id === id);
-  if(p){ filtroEsfera = p.nivel;
-         if(p.nivel === "municipal" && (p.municipio || p.local))
-           cidadeSel = { uf:p.uf || regiaoEfetiva().uf, municipio:p.municipio || p.local }; }
-  ir("votar", null, false);
+  if(p) filtroEsfera = p.nivel;
+  ir("votar", id);
 }
 async function votar(id, escolha){
   if(!verificado()){ toast("Confirme seu e-mail para votar"); return; }
@@ -1806,53 +2153,408 @@ async function votar(id, escolha){
     S.comprovantes = S.comprovantes || {};
     S.comprovantes[id] = r.comprovante;
     salvar();
-    await carregarPautasOnline();
-    await carregarPlacares();
+    await Promise.all([carregarPautasOnline(), carregarMeusVotos()]);
     toast("Voto registrado. Comprovante em Meu voto.");
   }catch(e){ toast(e.message); }
-  ir("votar", null, false);
+  if(aindaNaTela("votar", id)) redesenharAtual();
 }
 
-TELAS.espelho = () => {
-  topSub.textContent = "Você vota. Ele vota. Você compara.";
-  const meu = S.votos["ia"];
-  const arquivadas = ordenarPautas(todasPautas().filter(p => p.situacao === "encerrada"));
+/* ---------- comparação "você × ele" (reorganização 29/12/2026) ----------
+   O Espelho não é mais aba empilhada: a comparação mora dentro da
+   pauta (placar do povo × como os políticos da esfera votaram) e
+   dentro da ficha (como ele votou nas pautas em que você votou).
+   Pautas votadas da conta (servidor + aparelho) nunca somem. */
+function blocoVotos(esfera){
+  return ["estadual", "municipal"].includes(esfera)
+    ? votosPoliticos[esfera] : null;
+}
+function votacaoDaPauta(p){
+  const bloco = blocoVotos(p.nivel);
+  if(!bloco) return null;
+  return (bloco.votacoes || []).find(v => v.pautaId === p.id) || null;
+}
+function contagemTexto(contagem){
+  const partes = Object.entries(contagem || {})
+    .filter(([, q]) => q)
+    .map(([voto, q]) => `${voto}: ${Number(q).toLocaleString("pt-BR")}`);
+  return partes.length ? partes.join(" · ") : "sem voto nominal coletado";
+}
+function pillVotoPolitico(voto){
+  const v = String(voto || "").toUpperCase();
+  const classe = v.startsWith("SIM") ? "sim"
+    : v.startsWith("NÃO") && v !== "NÃO VOTOU" ? "nao" : "abs";
+  const rotulo = v === "SIM" ? "✓ SIM" : v === "NÃO" ? "✕ NÃO" : v;
+  return `<span class="pill ${classe}">${esc(rotulo)}</span>`;
+}
+function comparacaoPoliticosHTML(p){
+  if(p.id === "ia") return `<div class="card">
+    <p class="small muted" style="margin-top:0"><b>Como os deputados votaram a urgência</b> em 16/12/2026 (dado real)</p>
+    <div class="bar" role="img" aria-label="Sim 298, não 154"><div class="f" style="width:66%"></div><div class="c" style="width:34%"></div></div>
+    <div class="legend"><span class="f">✓ Sim: 298</span><span class="c">Não: 154 ✕</span></div>
+    <p class="small muted">2 abstenções · 454 deputados votaram. A votação do texto foi adiada para fevereiro de 2027.</p>
+    ${fonteHTML("Câmara dos Deputados — resultado do Plenário de 16/12/2026",
+                "https://dadosabertos.camara.leg.br", "24/12/2026")}
+    <button class="btn gold block" onclick="ir('votosNominais')">
+      Ver quem votou a favor e contra — lista nominal</button>
+  </div>`;
+  if(!["estadual", "municipal"].includes(p.nivel)) return "";
+  const votacao = votacaoDaPauta(p);
+  const quem = p.nivel === "estadual" ? "deputados estaduais" : "vereadores";
+  if(!votacao) return `<div class="note compacta">
+    Ainda não há votação nominal de ${quem} coletada e ligada a esta pauta.
+    Quando a Casa votar e o robô coletar da fonte oficial, a comparação aparece aqui.</div>`;
+  return `<div class="card">
+    <h3>Como os ${quem} votaram</h3>
+    <p class="muted" style="margin:6px 0"><b>${esc(contagemTexto(votacao.contagem))}</b>
+      ${votacao.resultado ? " · resultado: " + esc(votacao.resultado) : ""}
+      ${votacao.dataHora ? " · " + esc(dataBR(votacao.dataHora)) : ""}</p>
+    ${fonteHTML((blocoVotos(p.nivel) || {}).fonte || "Fonte oficial",
+                votacao.fonteUrl || (blocoVotos(p.nivel) || {}).fonteUrl || "", "")}
+    <button class="btn gold block" onclick="abrirVotacaoRegional('${p.nivel}','${escAttr(votacao.id)}')">
+      Ver voto de cada ${p.nivel === "estadual" ? "deputado estadual" : "vereador"}</button>
+  </div>`;
+}
+function nivelDoIdLocal(id){
+  if(String(id).startsWith("estadual-")) return "estadual";
+  if(String(id).startsWith("municipal-")) return "municipal";
+  return "federal";
+}
+function pautasVotadas(){
+  const conhecidas = todasPautas().filter(p => S.votos[p.id] || p.jaVotei);
+  const ids = new Set(conhecidas.map(p => p.id));
+  const r = regiaoEfetiva();
+  const locais = Object.keys(S.votos || {}).filter(id => !ids.has(id))
+    .map(id => {
+      const nivel = nivelDoIdLocal(id);
+      return { id, nivel,
+        local:nivel === "municipal" ? (r.municipio || "Minha cidade")
+          : nivel === "estadual" ? nomeEstado(r.uf) : "Brasil",
+        uf:r.uf || "", municipio:r.municipio || "",
+        esfera:esferaInfo(nivel).rotulo.toUpperCase(),
+        titulo:"Pauta votada neste aparelho", texto:"",
+        situacao:"aberta", jaVotei:true, placeholderLocal:true,
+        explicacao:{ tituloComum:"Pauta votada neste aparelho",
+          codigoOficial:"", tipoComum:"",
+          oQueE:"O título desta pauta não está carregado neste aparelho agora. Seu voto e o comprovante continuam guardados aqui.",
+          comoImpacta:"A ementa oficial não detalha o impacto.",
+          autor:"Autor não informado na fonte coletada.",
+          situacao:"Voto registrado neste aparelho.",
+          proximoPasso:"Abra Meu voto com o servidor no ar para recarregar a pauta.",
+          ementaOficial:"",
+          rotulo:"Resumo em linguagem simples a partir da ementa oficial" },
+        fonte:"", fonteUrl:"", fonteData:"", real:true };
+    });
+  return [...conhecidas, ...locais].sort((a, b) =>
+    String(b.participacaoEm || "").localeCompare(
+      String(a.participacaoEm || "")));
+}
+function contagemVotosEsfera(){
+  const contagem = { federal:0, estadual:0, municipal:0 };
+  for(const p of pautasVotadas())
+    if(contagem[p.nivel] != null) contagem[p.nivel]++;
+  return contagem;
+}
+function cardPautaVotadaHTML(p){
+  const e = explicacaoDaPauta(p);
+  const meu = S.votos[p.id];
+  const votacao = votacaoDaPauta(p);
+  const quem = p.nivel === "estadual" ? "deputados estaduais"
+    : p.nivel === "municipal" ? "vereadores" : "políticos";
+  return `<article class="card">
+    <div class="spread"><span class="tag">${esc(esferaInfo(p.nivel, { uf:p.uf, municipio:p.municipio || p.local }).rotulo.toUpperCase())}${p.local ? " · " + esc(p.local) : ""}</span>
+      <span class="tag ativo">VOCÊ VOTOU</span></div>
+    <h3 style="margin-top:8px">${esc(e.tituloComum)}</h3>
+    ${e.codigoOficial ? `<p class="codigo-oficial">${esc(e.codigoOficial)}</p>` : ""}
+    ${meu ? `<p class="muted" style="margin:6px 0">Você votou
+        <b>${meu === "favor" ? "✓ A FAVOR" : "✕ CONTRA"}</b></p>`
+      : `<p class="muted" style="margin:6px 0">Você votou nesta pauta neste cadastro.
+        A escolha fica só no aparelho onde você votou, para o voto continuar secreto.</p>`}
+    ${explicacaoHTML(p, true)}
+    ${placarHTML(p.id, p.situacao === "encerrada")}
+    ${votacao ? `<p class="muted small" style="margin-top:10px">
+        <b>Como os ${quem} votaram:</b> ${esc(contagemTexto(votacao.contagem))}
+        ${votacao.resultado ? " · " + esc(votacao.resultado) : ""}</p>
+      <button class="btn gold block" onclick="abrirVotacaoRegional('${p.nivel}','${escAttr(votacao.id)}')">
+        Ver voto de cada ${p.nivel === "estadual" ? "deputado estadual" : "vereador"}</button>`
+      : ["estadual", "municipal"].includes(p.nivel)
+        ? `<p class="muted small" style="margin-top:10px">Ainda não há votação nominal de ${quem} coletada e ligada a esta pauta.</p>` : ""}
+    ${(S.comprovantes || {})[p.id]
+      ? `<div class="hash">${esc((S.comprovantes || {})[p.id])}</div>
+         <p class="small muted" style="margin:0">Comprovante sem mostrar quem você é — identidade e voto separados.</p>`
+      : meu ? `<p class="muted small">Comprovante não está neste aparelho; o voto continua registrado.</p>` : ""}
+    ${p.placeholderLocal ? ""
+      : `<button class="btn ghost block" onclick="abrirPauta('${escAttr(p.id)}')">Abrir pauta e comparação</button>`}
+  </article>`;
+}
+function politicoRegionalCardHTML(p, esfera){
+  return `<button class="card row pessoa-card" onclick="ir('fichaPolitico','${esfera}:${escAttr(p.id)}')">
+    ${avatarHTML(p.nome)}
+    <span style="flex:1"><b>${esc(p.nome || "")}</b><br>
+      <span class="muted small">${esc(p.cargo || "")}${p.partido ? " · " + esc(p.partido) : ""}<br>
+      ${Number(p.totalVotosColetados || 0).toLocaleString("pt-BR")} voto(s) nominal(is) coletado(s) · ${esc(contagemTexto(p.contagem))}</span></span>
+    <span class="chev">›</span>
+  </button>`;
+}
+function listaPoliticosEsferaHTML(esfera){
+  if(esfera === "federal") return bancadaHTML();
+  const r = regiaoEfetiva();
+  const titulo = esfera === "estadual"
+    ? `Deputados estaduais${r.semRegiao ? "" : " de " + nomeEstado(r.uf)}`
+    : `Vereadores${r.semRegiao ? "" : " de " + r.municipio}`;
+  if(r.semRegiao) return `<h2>${esc(titulo)}</h2>${conviteRegiaoHTML()}`;
+  const bloco = blocoVotos(esfera);
+  const coletavel = esfera === "estadual" ? r.uf === "PR"
+    : normTxt(r.municipio) === "maringa";
+  if(bloco === undefined && !coletavel){
+    const e = esferaInfo(esfera, r);
+    return `<h2>${esc(titulo)}</h2>
+      <div class="note compacta"><b>Ainda sem voto nominal coletado aqui.</b>
+        Ainda não temos fonte aberta coletável ${esfera === "estadual"
+          ? "da Assembleia do seu estado" : "da Câmara da sua cidade"}.
+        Dado de outro lugar não aparece como seu.
+        Fonte: <a href="${e.fonteUrl}" target="_blank" rel="noopener">${esc(e.fonteNome)} ↗</a>
+      </div>`;
+  }
+  if(bloco === undefined && !ONLINE){
+    return `<h2>${esc(titulo)}</h2>
+      <div class="note compacta"><b>Sem conexão agora.</b>
+        Os votos nominais aparecem quando o servidor responder.
+        Dado de outro lugar não aparece como seu.</div>`;
+  }
+  if(bloco === undefined){
+    carregarVotosPoliticos(esfera).then(() => {
+      if(["politicos", "fichaPolitico", "votar", "meuvoto"]
+          .includes(rotaAtual.tela)) redesenharAtual();
+    });
+    return `<h2>${esc(titulo)}</h2>
+      <p class="muted" aria-live="polite">Buscando votos nominais na fonte oficial…</p>`;
+  }
+  if(!bloco){
+    const e = esferaInfo(esfera, r);
+    const conhecida = esfera === "municipal" ? fonteEsfera(esfera, r).coleta : null;
+    const texto = conhecida ? esc(conhecida) + "."
+      : esfera === "estadual" && r.uf === "PR"
+        ? "O robô coleta as planilhas oficiais de votação da ALEP; a primeira importação está a caminho."
+        : esfera === "municipal" && normTxt(r.municipio) === "maringa"
+          ? "O robô coleta as votações nominais do SAPL da Câmara de Maringá; a primeira importação está a caminho."
+          : esfera === "estadual"
+            ? "Ainda não temos fonte aberta coletável da Assembleia do seu estado."
+            : "Ainda não temos fonte aberta coletável da Câmara da sua cidade.";
+    return `<h2>${esc(titulo)}</h2>
+      <div class="note compacta"><b>Ainda sem voto nominal coletado aqui.</b>
+        ${texto} Dado de outro lugar não aparece como seu.
+        Fonte: <a href="${e.fonteUrl}" target="_blank" rel="noopener">${esc(e.fonteNome)} ↗</a>
+      </div>`;
+  }
+  const politicos = bloco.politicos || [];
+  const limite = esfera === "estadual" && !mostrarTodosPoliticos
+    ? 10 : politicos.length;
+  return `<h2>${esc(titulo)} (${politicos.length})</h2>
+    <p class="muted small subtitulo">${esc(bloco.cobertura || "")}
+      ${bloco.janela ? " Janela coletada: " + esc(bloco.janela.split(" a ").map(dataBR).join(" a ")) + "." : ""}</p>
+    ${politicos.slice(0, limite).map(p => politicoRegionalCardHTML(p, esfera)).join("")}
+    ${politicos.length > limite
+      ? `<button class="btn ghost block" onclick="alternarPoliticos()">Ver todos os ${politicos.length}</button>`
+      : esfera === "estadual" && mostrarTodosPoliticos && politicos.length > 10
+        ? `<button class="btn ghost block" onclick="alternarPoliticos()">Mostrar menos</button>` : ""}
+    ${fonteHTML(bloco.fonte || "Fonte oficial", bloco.fonteUrl || "",
+                dataBR(bloco.coletadoEm))}`;
+}
+function alternarPoliticos(){
+  mostrarTodosPoliticos = !mostrarTodosPoliticos;
+  redesenharAtual();
+}
+function votacaoRegionalCardHTML(v, esfera){
+  const pauta = todasPautas().find(p => p.id === v.pautaId);
+  const e = v.explicacao || (pauta ? explicacaoDaPauta(pauta) : null);
+  const meu = pauta ? S.votos[pauta.id] : null;
+  return `<article class="card">
+    <div class="spread"><span class="tag">${esc(esferaInfo(esfera).rotulo.toUpperCase())}</span>
+      ${v.resultado ? `<span class="tag ativo">${esc(String(v.resultado).toUpperCase())}</span>` : ""}</div>
+    <h3 style="margin-top:8px">${esc(v.tituloComum || (e && e.tituloComum) || "Votação nominal")}</h3>
+    ${v.codigoOficial ? `<p class="codigo-oficial">${esc(v.codigoOficial)}</p>` : ""}
+    <p class="muted small meta">${v.dataHora ? esc(dataBR(v.dataHora)) + " · " : ""}${v.sessao ? esc(v.sessao) + " · " : ""}
+      <b>${esc(contagemTexto(v.contagem))}</b></p>
+    ${e ? `<p class="muted small" style="margin:8px 0 0"><b>O que é:</b> ${esc(e.oQueE || "")}</p>
+      <p class="muted small" style="margin:6px 0 0"><b>Como impacta você:</b> ${esc(e.comoImpacta || "")}</p>` : ""}
+    ${meu ? `<p class="muted" style="margin:8px 0 0">Você votou <b>${meu === "favor" ? "✓ A FAVOR" : "✕ CONTRA"}</b> nesta pauta.</p>` : ""}
+    ${pauta ? placarHTML(pauta.id, pauta.situacao === "encerrada")
+      : `<p class="muted small" style="margin-top:10px">Placar do povo desta pauta ainda não carregado aqui. <span class="small">${AVISO_PLACAR}</span></p>`}
+    <button class="btn gold block" onclick="abrirVotacaoRegional('${esfera}','${escAttr(v.id)}')">
+      Ver voto de cada ${esfera === "estadual" ? "deputado estadual" : "vereador"}</button>
+    ${pauta ? `<button class="btn ghost block" onclick="abrirPauta('${escAttr(pauta.id)}')">Abrir pauta</button>` : ""}
+  </article>`;
+}
+function abrirVotacaoRegional(esfera, id){
+  votacaoDetalhe = { esfera, id };
+  ir("votosPoliticosDetalhe", esfera + ":" + id);
+}
+TELAS.votosPoliticosDetalhe = (arg) => {
+  const texto = String(arg || "");
+  const esfera = texto.split(":")[0];
+  const id = texto.slice(esfera.length + 1);
+  const bloco = blocoVotos(esfera);
+  const votacao = bloco && (bloco.votacoes || []).find(v => String(v.id) === id);
+  topSub.textContent = "Voto nominal · " + esferaInfo(esfera).rotulo;
+  if(!votacao){
+    view.innerHTML = `<h1>Votação nominal</h1>
+      <div class="note compacta">Esta votação ainda não foi coletada aqui.
+      Volte para Políticos e escolha outra.</div>
+      <button class="btn block" onclick="ir('politicos')">Voltar para Políticos</button>`;
+    return;
+  }
+  const nomes = new Map((bloco.politicos || []).map(p => [p.id, p]));
+  const pauta = todasPautas().find(p => p.id === votacao.pautaId);
+  const e = votacao.explicacao || (pauta ? explicacaoDaPauta(pauta) : null);
   view.innerHTML = `
-    <h1>Espelho do Povo</h1>
-    <div class="card">
-      <span class="tag">MEU PAÍS · PL 2.338/2023</span>
-      <h3 style="margin-top:10px;font-size:20px">Regras para a inteligência artificial no Brasil</h3>
-      <p class="small muted" style="margin-top:12px"><b>Como os deputados votaram a urgência</b> em 16/12/2026 (dado real)</p>
-      <div class="bar" role="img" aria-label="Sim 298, não 154"><div class="f" style="width:66%"></div><div class="c" style="width:34%"></div></div>
-      <div class="legend"><span class="f">✓ Sim: 298</span><span class="c">Não: 154 ✕</span></div>
-      <p class="small muted" style="margin-top:6px">2 abstenções · 454 deputados votaram.
-      A votação do texto foi adiada para fevereiro de 2027.</p>
-      ${fonteHTML("Câmara dos Deputados — resultado do Plenário de 16/12/2026",
-                  "https://dadosabertos.camara.leg.br", "24/12/2026")}
-      <button class="btn gold block" style="margin-top:12px" onclick="ir('votosNominais')">
-        Ver quem votou a favor e contra — lista nominal</button>
-      ${placarHTML("ia", false)}
-      ${meu ? `<p class="small muted">Você votou <b>${meu==="favor"?"A FAVOR":"CONTRA"}</b> nesta pauta.</p>` : ""}
-    </div>
-    <button class="btn block" onclick="abrirPauta('ia')">Votar nesta pauta antes de fevereiro</button>
-    <h2>Arquivo — pautas encerradas</h2>
-    <p class="muted small subtitulo">Resultado oficial e placar do povo congelado.</p>
-    ${arquivadas.length ? arquivadas.map(p => `
-      <article class="card">
-        <div class="spread"><span class="tag">${esc(p.esfera)}</span>
-          <span class="tag alerta">ENCERRADA</span></div>
-        <h3 style="margin-top:8px">${esc(p.titulo)}</h3>
-        ${p.resultadoOficial
-          ? `<div class="note good"><b>Resultado oficial:</b> ${esc(p.resultadoOficial)}</div>`
-          : `<p class="muted">${esc(p.prazo || "Encerrada")}</p>`}
-        ${placarHTML(p.id, true)}
-        ${fonteHTML(p.fonte || esferaInfo(p.nivel, { uf:p.uf, municipio:p.municipio || p.local }).fonteNome,
-                    p.fonteUrl || esferaInfo(p.nivel, { uf:p.uf, municipio:p.municipio || p.local }).fonteUrl, p.fonteData)}
-      </article>`).join("")
-      : `<div class="note compacta">Nenhuma pauta encerrada no arquivo ainda.</div>`}
-    ${bancadaHTML()}
-    <button class="btn gold block" onclick="compartilhar()">Compartilhar o espelho</button>`;
+    <h1>${esc(votacao.tituloComum || "Votação nominal")}</h1>
+    ${votacao.codigoOficial ? `<p class="codigo-oficial">${esc(votacao.codigoOficial)}</p>` : ""}
+    <p class="muted small subtitulo">${votacao.dataHora ? esc(dataBR(votacao.dataHora)) + " · " : ""}
+      ${votacao.sessao ? esc(votacao.sessao) + " · " : ""}
+      <b>${esc(contagemTexto(votacao.contagem))}</b>
+      ${votacao.resultado ? " · resultado: " + esc(votacao.resultado) : ""}</p>
+    ${e ? `<div class="card explicacao">
+      <p><b>O que é</b><br>${esc(e.oQueE || "")}</p>
+      <p><b>Como impacta você</b><br>${esc(e.comoImpacta || "")}</p>
+      <p><b>Autor:</b> ${esc(e.autor || "Autor não informado na fonte coletada.")}<br>
+        <b>Situação:</b> ${esc(e.situacao || "")}<br>
+        <b>Próximo passo:</b> ${esc(e.proximoPasso || "")}</p>
+      <p class="small muted">${esc(e.rotulo || "Resumo em linguagem simples a partir da ementa oficial")}.</p>
+    </div>` : ""}
+    ${pauta ? placarHTML(pauta.id, pauta.situacao === "encerrada") : ""}
+    <h2>Quem votou como</h2>
+    ${(votacao.votos || []).map(([pid, voto]) => {
+      const p = nomes.get(pid) || { nome:pid, partido:"" };
+      return `<div class="card row voto-row">
+        <span style="flex:1"><b>${esc(p.nome || pid)}</b><br>
+          <span class="muted small">${esc(p.cargo || "")}${p.partido ? " · " + esc(p.partido) : ""}</span></span>
+        ${pillVotoPolitico(voto)}
+      </div>`;
+    }).join("")}
+    ${fonteHTML(bloco.fonte || "Fonte oficial",
+                votacao.fonteUrl || bloco.fonteUrl || "",
+                dataBR(bloco.coletadoEm))}`;
 };
+/* Ficha única pras três esferas (reorganização 29/12/2026): abre
+   pela pessoa — emendas, votos e cota/presença antes do selo
+   jurídico, que desce para o fim. Dentro dela, a comparação
+   "você × ele" nas pautas em que a pessoa votou. */
+function seloFichaHTML(){
+  return `<div class="card selo-ficha">
+    <h3>Ficha limpa ou suja</h3>
+    <p class="muted" style="margin:0"><b>Ainda sem consulta oficial</b> no TSE e nos tribunais — sem consulta registrada, nenhum selo é afirmado. Processo sem condenação <b>não é ficha suja</b>.</p>
+  </div>`;
+}
+function cabecalhoFichaHTML(nome, cargo, extra){
+  return `<div class="row" style="margin-bottom:14px">
+    ${avatarHTML(nome, true)}
+    <div><h1 style="font-size:25px;margin:0">${esc(nome || "")}</h1>
+    <span class="muted">${esc(cargo || "")}</span>
+    ${extra ? `<br><span class="muted small">${esc(extra)}</span>` : ""}</div>
+  </div>`;
+}
+function comparacaoFichaHTML(esfera, id, nome){
+  const votadas = pautasVotadas().filter(x => x.nivel === esfera);
+  if(!votadas.length) return "";
+  const linhas = votadas.map(pauta => {
+    const e = explicacaoDaPauta(pauta);
+    const meu = S.votos[pauta.id];
+    let votoDele = null;
+    if(esfera === "federal" && pauta.id === "ia"){
+      const achado = VOTOS_IA.map(v => v.split("|"))
+        .find(([n]) => normTxt(n) === normTxt(nome));
+      if(achado) votoDele = { S:"SIM", N:"NÃO", A:"ABSTENÇÃO",
+                              P:"PRESIDÊNCIA" }[achado[2]] || achado[2];
+    } else {
+      const votacao = votacaoDaPauta(pauta);
+      const par = votacao && (votacao.votos || [])
+        .find(([pid]) => String(pid) === String(id));
+      if(par) votoDele = par[1];
+    }
+    return `<div class="status-line"><span style="flex:1">
+        <b>${esc(e.tituloComum)}</b><br>
+        <span class="muted small">${meu
+          ? "Você votou " + (meu === "favor" ? "✓ A FAVOR" : "✕ CONTRA")
+          : "Você votou nesta pauta (escolha só no seu aparelho)"}
+        · ${votoDele ? "ele votou:" : "voto dele ainda não coletado e ligado a esta pauta"}</span></span>
+        ${votoDele ? pillVotoPolitico(votoDele) : ""}</div>`;
+  }).join("");
+  return `<div class="card"><h3>Você × ele</h3>
+    <p class="muted small subtitulo">Nas pautas em que você votou nesta esfera.</p>
+    ${linhas}</div>`;
+}
+function botaoSeguirHTML(chave){
+  const seguido = !!(S.seguidos[chave] ||
+    S.seguidos[chave.split(":").slice(1).join(":")]);
+  return `<button class="btn block ${seguido ? "ghost" : ""}"
+    onclick="seguirPolitico('${escAttr(chave)}')">
+    ${seguido ? "✓ Você está seguindo" : "Seguir este político"}</button>`;
+}
+function seguirPolitico(chave){
+  S.seguidos[chave] = !S.seguidos[chave]; salvar();
+  toast(S.seguidos[chave] ? "Você está seguindo este político"
+                          : "Você deixou de seguir");
+  redesenharAtual();
+}
+TELAS.fichaPolitico = (arg) => {
+  const texto = String(arg || "");
+  const esfera = texto.split(":")[0];
+  const id = texto.slice(esfera.length + 1);
+  if(esfera === "federal") return fichaFederal(id);
+  const bloco = blocoVotos(esfera);
+  const p = bloco && (bloco.politicos || []).find(x => String(x.id) === id);
+  topSub.textContent = "Ficha do político";
+  if(!p){
+    view.innerHTML = `<h1>Ficha do político</h1>
+      <div class="note compacta">Esta ficha ainda não foi coletada aqui.
+      Volte para Políticos e escolha outro político.</div>
+      <button class="btn block" onclick="ir('politicos')">Voltar para Políticos</button>`;
+    return;
+  }
+  const chaveSeguir = esfera + ":" + p.id;
+  const presenca = p.presenca || {};
+  const emendas = p.emendas || null;
+  view.innerHTML = `
+    ${cabecalhoFichaHTML(p.nome,
+      (p.cargo || "") + (p.partido ? " · " + p.partido : ""),
+      p.partidoRotulo || "")}
+    <div class="card">
+      <h3>Votos nominais coletados</h3>
+      <p class="muted" style="margin:0"><b>${Number(p.totalVotosColetados || 0).toLocaleString("pt-BR")}</b>
+        voto(s) na janela coletada · ${esc(contagemTexto(p.contagem))}</p>
+      <p class="muted small">${esc(bloco.cobertura || "")}
+        ${bloco.janela ? " Janela: " + esc(bloco.janela.split(" a ").map(dataBR).join(" a ")) + "." : ""}</p>
+      ${(p.recentes || []).map(v => `
+        <button class="card row" style="margin-bottom:8px" onclick="abrirVotacaoRegional('${esfera}','${escAttr(v.votacaoId)}')">
+          <span style="flex:1"><b>${esc(v.tituloComum || "Votação nominal")}</b><br>
+            <span class="muted small">${v.codigoOficial ? esc(v.codigoOficial) + " · " : ""}${v.dataHora ? esc(dataBR(v.dataHora)) + " · " : ""}${v.resultado ? esc(v.resultado) : ""}</span></span>
+          ${pillVotoPolitico(v.voto)}
+        </button>`).join("") || `<p class="muted">Nenhum voto nominal coletado nesta janela.</p>`}
+      ${fonteHTML(bloco.fonte || "Fonte oficial", bloco.fonteUrl || "",
+                  dataBR(bloco.coletadoEm))}
+    </div>
+    <div class="card">
+      <h3>Presença</h3>
+      ${presenca.coletada
+        ? `<p class="muted" style="margin:0">Presente em <b>${Number(presenca.presente || 0).toLocaleString("pt-BR")}</b>
+            de ${Number(presenca.sessoesConsideradas || 0).toLocaleString("pt-BR")} sessão(ões) considerada(s);
+            não consta em ${Number(presenca.naoConsta || 0).toLocaleString("pt-BR")}.</p>`
+        : `<p class="muted" style="margin:0">Sem presença coletada nesta base.</p>`}
+      <p class="muted small">${esc(presenca.aviso || "")}</p>
+      ${presenca.fonteUrl ? fonteHTML("Fonte oficial de presença", presenca.fonteUrl, "") : ""}
+    </div>
+    ${emendas ? `<div class="card">
+      <h3>Emendas estaduais</h3>
+      <p class="muted" style="margin:0">${esc(emendas.aviso || "Sem emenda estadual coletada nesta base.")}</p>
+      ${emendas.fonteUrl ? fonteHTML("Portal da Transparência do Paraná", emendas.fonteUrl, "") : ""}
+    </div>` : ""}
+    ${comparacaoFichaHTML(esfera, p.id, p.nome)}
+    ${seloFichaHTML()}
+    ${botaoSeguirHTML(chaveSeguir)}`;
+};
+function seguirPoliticoRegional(esfera, id){
+  seguirPolitico(esfera + ":" + id);
+}
 function compartilhar(){
   const txt = "Na urgência do projeto de regras para a IA (PL 2.338/2023), os deputados votaram 298 a 154 em 16/12/2026. A votação do texto é em fevereiro de 2027. No Exército do Povo, você vota antes e compara depois.";
   if(navigator.share){ navigator.share({title:"Exército do Povo", text:txt}).catch(()=>{}); }
@@ -1931,8 +2633,13 @@ function blocoFichaEmendasHTML(e){
       <span class="tag">EMENDAS INDICADAS · DADO OFICIAL</span>
       <h3 style="font-size:22px;margin-top:8px">${moedaCurta(e.totalPago)} pagos</h3>
       <p class="muted">${Number(e.localizadas).toLocaleString("pt-BR")} emendas
-        ${anos ? "de " + esc(anos) : ""} · empenhado (reservado):
+        ${anos ? "de " + esc(anos) : ""} · reservado para pagar (empenhado):
         ${moedaCurta(e.totalEmpenhado)}</p>
+      ${(e.porTema || []).length ? `<h3 style="margin-top:12px">Para onde foi, por tema</h3>
+      ${e.porTema.slice(0, 6).map(t => `
+        <div class="status-line"><span style="flex:1">${esc(t.tema || "Tema não informado no arquivo oficial")}
+          <span class="muted small">· ${Number(t.emendas || 0).toLocaleString("pt-BR")} emenda(s)</span></span>
+          <b>${moedaCurta(t.valorPago)}</b></div>`).join("")}` : ""}
       ${(e.maiores || []).slice(0, 3).map(m => `
         <div class="status-line"><span style="flex:1">Emenda
           ${esc(String(m.codigo || ""))}${m.ano ? " · " + esc(String(m.ano)) : ""}
@@ -1962,8 +2669,8 @@ function blocoFichaVotosCotaHTML(f){
     : `<p class="muted" style="margin:0">${esc(v.aviso ||
         "Sem voto nominal coletado nesta base.")}</p>`;
   const cota = c.documentos ? `
-      <h3 style="margin-top:14px">Cota parlamentar (CEAP)</h3>
-      <p class="muted" style="margin:0"><b>${moedaCurta(c.totalDocumentos)}</b>
+      <h3 style="margin-top:14px">Cota parlamentar — despesas do mandato</h3>
+      <p class="muted" style="margin:0">Dinheiro público para despesas do mandato (a chamada CEAP): <b>${moedaCurta(c.totalDocumentos)}</b>
         em ${Number(c.documentos).toLocaleString("pt-BR")} documentos de despesa
         ${Object.keys(c.anos || {}).length
           ? "de " + esc(Object.keys(c.anos).join(" e ")) : ""}</p>
@@ -1974,7 +2681,7 @@ function blocoFichaVotosCotaHTML(f){
       ${fonteHTML(c.fonte || "Câmara dos Deputados — Dados Abertos",
                   c.fonteUrl || "", "")}`
     : `
-      <h3 style="margin-top:14px">Cota parlamentar (CEAP)</h3>
+      <h3 style="margin-top:14px">Cota parlamentar — despesas do mandato</h3>
       <p class="muted" style="margin:0">${esc(c.aviso ||
         "Sem despesa de cota coletada nesta base.")}</p>`;
   return `
@@ -1997,59 +2704,55 @@ function blocoFichaTseHTML(t){
                   t.fonteUrl || "", dataBR(t.coletadoEm))}
     </div>`;
 }
-TELAS.ficha = (id) => {
-  const p = POLITICOS.find(x => x.id === id) || POLITICOS[0];
+function fichaFederal(id){
+  const p = POLITICOS.find(x => x.id === id);
   topSub.textContent = "Ficha do político";
+  if(!p){
+    view.innerHTML = `<h1>Ficha do político</h1>
+      <div class="note compacta">Esta ficha ainda não foi coletada aqui.</div>
+      <button class="btn block" onclick="ir('politicos')">Voltar para Políticos</button>`;
+    return;
+  }
   if(fichasDados === null){
-    view.innerHTML = `<h1>${esc(p.nome)}</h1>
+    view.innerHTML = `${cabecalhoFichaHTML(p.nome, p.cargo)}
       <p class="muted" aria-live="polite">Buscando emendas, votos e cota na fonte oficial…</p>`;
     carregarFichas().then(() => {
-      if(pilha[pilha.length - 1]?.tela === "ficha")
-        ir("ficha", p.id, false);
+      if(aindaNaTela("fichaPolitico", "federal:" + p.id))
+        redesenharAtual();
     });
     return;
   }
   const f = fichasDados.fichas ? fichasDados.fichas[p.id] : null;
   view.innerHTML = `
-    <div class="row" style="margin-bottom:16px">
-      <span class="avatar" style="width:60px;height:60px;font-size:30px">👤</span>
-      <div><h1 style="font-size:25px;margin:0">${p.nome}</h1>
-      <span class="muted">${p.cargo}</span></div>
-    </div>
-    <div class="selo" style="background:var(--gold-soft);color:#8a6408;border:1.5px solid var(--gold)">
-      AINDA SEM CONSULTA OFICIAL
-      <p>Ficha limpa ou suja <b>não consultada</b> na fonte oficial (TSE e tribunais) — sem consulta, nenhum selo. Processo sem condenação <b>não é ficha suja</b>.</p>
-    </div>
-    <div class="card">
-      <div class="status-line"><span style="flex:1">🗳️ <b>${p.votosEleicao}</b></span></div>
-      <div class="status-line"><span style="flex:1">📅 Mandato começa em <b>01/02/2027</b></span></div>
-      ${fonteHTML(FONTE_BANCADA, FONTE_BANCADA_URL, FONTE_BANCADA_DATA)}
-    </div>
+    ${cabecalhoFichaHTML(p.nome, p.cargo)}
     ${f ? blocoFichaEmendasHTML(f.emendas) +
           blocoFichaVotosCotaHTML(f) + blocoFichaTseHTML(f.tse)
-        : `<div class="card"><h3>Ficha completa (em coleta)</h3>
+        : `<div class="card"><h3>Emendas, votos e cota</h3>
       <p class="muted" style="margin:0">${fichasErro
         ? "A consulta falhou agora; tente de novo em instantes."
-        : "Emendas, votos, cota e situação no TSE ainda não chegaram aqui — o robô coleta das fontes oficiais e a primeira importação está a caminho."}
+        : "Ainda não chegaram aqui — o robô coleta das fontes oficiais e a primeira importação está a caminho."}
       Nada inventado.</p>
       <p class="fonte">Fontes: Câmara dos Deputados (dados abertos), Portal da Transparência e TSE</p>
     </div>`}
-    <button class="btn block ${S.seguidos[p.id] ? "ghost" : ""}" onclick="seguir('${p.id}')">
-      ${S.seguidos[p.id] ? "✓ Você está seguindo" : "Seguir este político"}</button>
+    ${comparacaoFichaHTML("federal", p.id, p.nome)}
+    <div class="card">
+      <h3>Eleição</h3>
+      <div class="status-line"><span style="flex:1"><b>${esc(p.votosEleicao)}</b></span></div>
+      <div class="status-line"><span style="flex:1">Mandato começa em <b>01/02/2027</b></span></div>
+      ${fonteHTML(FONTE_BANCADA, FONTE_BANCADA_URL, FONTE_BANCADA_DATA)}
+    </div>
+    ${seloFichaHTML()}
+    ${botaoSeguirHTML("federal:" + p.id)}
     `;
-};
-function seguir(id){
-  S.seguidos[id] = !S.seguidos[id]; salvar();
-  toast(S.seguidos[id] ? "Você está seguindo este político" : "Você deixou de seguir");
-  ir("ficha", id, false);
 }
+function seguir(id){ seguirPolitico("federal:" + id); }
 
-/* ---------- Dinheiro público: emendas, observatório, empresas ----------
-   Ordem da Sabrina (28/12/2026): 1) emendas coletadas, 2) observatório
-   da cidade dela, 3) empresas que mais receberam/tiveram isenção —
-   cada bloco só com número oficial, fonte e data; sem coleta, vazio
-   honesto. Agro e "sinal para olhar" descem para depois. Os agregados
-   vêm de /api/dinheiro (robô federal importa da fonte oficial). */
+/* ---------- Dinheiro público: 3 categorias claras ----------
+   Pedidos da Sabrina (28 e 29/12/2026): exatamente 1) Emendas,
+   2) Observatório das prefeituras, 3) Empresas que receberam
+   dinheiro ou tiveram isenção — cada uma abre/expande, só com
+   número oficial, fonte e data; sem coleta, vazio honesto. Os
+   agregados vêm de /api/dinheiro (robô federal, fonte oficial). */
 let dinheiroDados = null;   // null = ainda não buscou
 let dinheiroErro = false;
 async function carregarDinheiro(){
@@ -2097,84 +2800,179 @@ function blocoEmpresasHTML(titulo, bloco, detalheDe){
                 bloco.coletadoEm ? String(bloco.coletadoEm).slice(0, 10)
                                   .split("-").reverse().join("/") : "")}`;
 }
+/* Emendas por político (reorganização 29/12/2026): ranking de
+   políticos individuais clicável até a ficha; comissão/bancada/
+   relator separados e rotulados — emenda de comissão é gigante e
+   não pode engolir o ranking de pessoas. Dado novo do robô traz
+   porPolitico/porComissaoBancada; dado antigo (só porAutor) é
+   separado aqui pelo tipo/nome, sem inventar. */
+let buscaAutorEmenda = "";
+const ACENTOS_AUTOR = { SAUDE:"Saúde", EDUCACAO:"Educação",
+  AGRICULTURA:"Agricultura", SEGURANCA:"Segurança",
+  INFRAESTRUTURA:"Infraestrutura", DESENVOLVIMENTO:"Desenvolvimento",
+  ASSISTENCIA:"Assistência", PREVIDENCIA:"Previdência",
+  CIENCIA:"Ciência", TECNOLOGIA:"Tecnologia", ORCAMENTO:"Orçamento",
+  FISCALIZACAO:"Fiscalização", CONSTITUICAO:"Constituição",
+  JUSTICA:"Justiça", DEFESA:"Defesa", RELACOES:"Relações",
+  EXTERIORES:"Exteriores", AMAZONAS:"Amazonas" };
+function nomeAutorLegivel(nome){
+  let texto = String(nome || "—").trim();
+  texto = texto.replace(/^COM\.\s*/i, "Comissão ")
+               .replace(/^BANCADA\s+/i, "Bancada ");
+  if(/[A-ZÀ-Ý]{3,}/.test(texto))
+    texto = texto.split(" ").map((palavra0, idx) => {
+      const palavra = palavra0 === palavra0.toUpperCase()
+        ? palavra0.toLowerCase() : palavra0;
+      const chave = palavra.toUpperCase().normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+      if(ACENTOS_AUTOR[chave]) return ACENTOS_AUTOR[chave];
+      if(idx && ["de","da","do","das","dos","e"].includes(palavra))
+        return palavra;
+      if(palavra !== palavra.toLowerCase()) return palavra;
+      return palavra.charAt(0).toUpperCase() + palavra.slice(1);
+    }).join(" ");
+  return texto;
+}
+function tipoAutorApp(a){
+  const tipo = normTxt(a.tipoAutor || a.tipo || "");
+  if(tipo.includes("comissao")) return "Comissão";
+  if(tipo.includes("bancada")) return "Bancada";
+  if(tipo.includes("relator")) return "Relator";
+  if(tipo.includes("individual") || tipo === "politico") return "Político";
+  const nome = String(a.autor || "");
+  if(/^COM\./i.test(nome) || /comiss/i.test(nome)) return "Comissão";
+  if(/^BANCADA/i.test(nome)) return "Bancada";
+  if(/relator/i.test(nome)) return "Relator";
+  return a.tipoAutor ? String(a.tipoAutor) : "Político";
+}
+function autoresEmendas(emendas){
+  if(!emendas) return { politicos:[], coletivos:[] };
+  if((emendas.porPolitico || []).length ||
+     (emendas.porComissaoBancada || []).length)
+    return { politicos:emendas.porPolitico || [],
+             coletivos:emendas.porComissaoBancada || [] };
+  const todos = emendas.porAutor || [];
+  return {
+    politicos:todos.filter(a => tipoAutorApp(a) === "Político"),
+    coletivos:todos.filter(a => tipoAutorApp(a) !== "Político") };
+}
+function abrirAutorEmenda(nome){
+  const politico = POLITICOS.find(x =>
+    normTxt(x.nome) === normTxt(nome));
+  if(politico) ir("fichaPolitico", "federal:" + politico.id);
+  else ir("autorEmenda", nome);
+}
+function linhaAutorEmendaHTML(a, coletivo){
+  const nome = String(a.autor || "—");
+  return `<button class="card row pessoa-card"
+      onclick="abrirAutorEmenda('${escAttr(nome)}')">
+    ${coletivo ? `<span class="avatar" aria-hidden="true">§</span>`
+               : avatarHTML(nomeAutorLegivel(nome))}
+    <span style="flex:1"><b>${esc(nomeAutorLegivel(nome))}</b><br>
+    <span class="muted small">${coletivo
+      ? esc(tipoAutorApp(a)) + " · não é uma pessoa · " : ""}${Number(a.emendas || 0).toLocaleString("pt-BR")} emendas coletadas</span></span>
+    <span class="valor">${moedaCurta(a.valorPago)}</span>
+    <span class="chev">›</span>
+  </button>`;
+}
+function listaAutoresEmendaHTML(emendas){
+  const { politicos, coletivos } = autoresEmendas(emendas);
+  const q = normTxt(buscaAutorEmenda);
+  const filtra = lista => q
+    ? lista.filter(a => normTxt(nomeAutorLegivel(a.autor)).includes(q) ||
+                        normTxt(a.autor).includes(q))
+    : lista;
+  const pol = filtra(politicos), col = filtra(coletivos);
+  if(q && !pol.length && !col.length)
+    return `<div class="note compacta"><b>Nenhum autor com esse nome nas emendas coletadas.</b>
+      A base traz os maiores autores do período; nome fora dela não é inventado.</div>`;
+  return `
+    ${pol.length ? `<h3>Políticos que mais indicaram emendas pagas</h3>
+      <p class="muted small subtitulo">Só pessoas, uma a uma. Toque para abrir a ficha.</p>
+      ${pol.slice(0, q ? 20 : 8).map(a => linhaAutorEmendaHTML(a, false)).join("")}` : ""}
+    ${col.length ? `<h3>Comissões e bancadas (não são pessoas)</h3>
+      <p class="muted small subtitulo">Emenda de comissão/bancada é do grupo inteiro e costuma ser muito maior — por isso fica separada do ranking de políticos.</p>
+      ${col.slice(0, q ? 20 : 5).map(a => linhaAutorEmendaHTML(a, true)).join("")}` : ""}`;
+}
+function buscarAutorEmenda(q){
+  buscaAutorEmenda = q;
+  const box = $("#listaAutoresEmenda");
+  if(box && dinheiroDados) box.innerHTML =
+    listaAutoresEmendaHTML(dinheiroDados.emendas);
+}
 function blocoEmendasHTML(emendas){
-  const rastro = `
+  const caminhoEmenda = `
     <button class="cta-gold" onclick="ir('emendas')">
-      <span class="qmark">?</span>
-      <span><b>Testar: para onde foi a emenda?</b><br>
-      <span class="muted small">Siga o rastro até quem recebeu →</span></span>
+      <span class="qmark">R$</span>
+      <span><b>Para onde foi o dinheiro da emenda</b><br>
+      <span class="muted small">As maiores emendas reais da base: quem indicou,
+        para onde foi e o tema, com a fonte oficial →</span></span>
     </button>`;
   if(!emendas) return `
-    <h2>Emendas parlamentares</h2>
     <div class="note warn compacta"><b>Emendas coletadas ainda não chegaram aqui.</b>
       ${ONLINE ? (dinheiroErro
         ? "A consulta falhou agora; tente de novo em instantes."
         : "O robô coleta do Portal da Transparência (download oficial) e a primeira importação está a caminho.")
       : "Servidor fora do ar; as emendas coletadas voltam com ele."}
       Nada inventado.</div>
-    <div class="card">
-      <span class="tag">LEVANTAMENTO PUBLICADO · DADO REAL</span>
-      <h3 style="font-size:21px;margin-top:8px">R$ 40,2 bilhões pagos em 2026</h3>
-      <p class="muted">Jan–nov/2026: individuais R$ 22,71 bi · comissão R$ 9,14 bi · bancada R$ 7,89 bi.
-      Teto por deputado: <b>R$ 40,3 milhões</b>; por senador: <b>R$ 74 milhões</b>.</p>
-      ${fonteHTML("Portal da Transparência (CGU) — levantamento publicado em 09/12/2026",
-                  "https://portaldatransparencia.gov.br", "24/12/2026")}
-    </div>
-    ${rastro}`;
+    ${caminhoEmenda}`;
   const anos = Object.keys(emendas.anosNaBase || {}).join(" e ");
   return `
-    <h2>Emendas parlamentares</h2>
     <div class="card">
       <span class="tag">EMENDAS COLETADAS · DADO OFICIAL</span>
       <h3 style="font-size:23px;margin-top:8px">${moedaCurta(emendas.totalPago)} pagos</h3>
       <p class="muted">${Number(emendas.totalNaBase || 0).toLocaleString("pt-BR")} emendas
-        ${anos ? "de " + esc(anos) : ""} · empenhado (reservado): ${moedaCurta(emendas.totalEmpenhado)}</p>
+        ${anos ? "de " + esc(anos) : ""} · reservado para pagar (empenhado): ${moedaCurta(emendas.totalEmpenhado)}</p>
       ${fonteHTML(emendas.fonte || "Portal da Transparência (CGU)",
                   "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares", "")}
     </div>
-    ${(emendas.porAutor || []).length ? `
-    <h3>Autores com mais emendas pagas</h3>
-    ${emendas.porAutor.slice(0, 5).map(a => `
-      <div class="card row">
-        <span style="flex:1"><b>${esc(String(a.autor || "—"))}</b><br>
-        <span class="muted small">${Number(a.emendas || 0).toLocaleString("pt-BR")} emendas coletadas</span></span>
-        <span class="valor">${moedaCurta(a.valorPago)}</span>
-      </div>`).join("")}` : ""}
+    <label class="field" for="buscaAutor">Buscar político ou comissão</label>
+    <input type="text" class="busca" id="buscaAutor"
+      placeholder="Ex.: Fahur, Zeca, Comissão da Saúde…"
+      value="${escAttr(buscaAutorEmenda)}" oninput="buscarAutorEmenda(this.value)">
+    <div id="listaAutoresEmenda">${listaAutoresEmendaHTML(emendas)}</div>
     ${(emendas.maioresEmendas || []).length ? `
     <h3>Maiores emendas pagas</h3>
-    ${emendas.maioresEmendas.slice(0, 3).map(e => `
-      <div class="card row">
-        <span style="flex:1"><b>${esc(String(e.autor || "—"))}</b><br>
-        <span class="muted small">Emenda ${esc(String(e.codigo || ""))}${e.ano ? " · " + esc(String(e.ano)) : ""}${e.municipio ? " · " + esc(e.municipio) + "/" + esc(e.uf || "") : ""}</span></span>
+    ${emendas.maioresEmendas.slice(0, 5).map(e => `
+      <button class="card row pessoa-card" onclick="ir('emendaDetalhe','${escAttr(String(e.codigo || ""))}')">
+        <span style="flex:1"><b>${esc(nomeAutorLegivel(e.autor))}</b><br>
+        <span class="muted small">${esc(tipoAutorApp(e))} · Emenda ${esc(String(e.codigo || ""))}${e.ano ? " · " + esc(String(e.ano)) : ""}${e.funcao ? " · " + esc(e.funcao) : ""}${e.municipio ? " · " + esc(e.municipio) + "/" + esc(e.uf || "") : ""}</span></span>
         <span class="valor">${moedaCurta(e.valorPago)}</span>
-      </div>`).join("")}` : ""}
+        <span class="chev">›</span>
+      </button>`).join("")}` : ""}
     <p class="muted small">${esc(emendas.observacao || "")}</p>
-    ${rastro}`;
+    ${caminhoEmenda}`;
 }
 function blocoObservatorioDinheiroHTML(r){
-  if(r.semRegiao) return `<h2>Observatório · sua cidade</h2>${conviteRegiaoHTML()}`;
+  if(r.semRegiao) return conviteRegiaoHTML();
   const cidades = [{ uf:r.uf, municipio:r.municipio }];
   const rotulo = r.municipio;
   const cta = `
     <button class="cta-gold" onclick="ir('observatorio')">
       <span class="qmark">R$</span>
-      <span><b>Observatório das prefeituras</b><br>
-      <span class="muted small">Contratos e fornecedores de ${esc(rotulo)}, com documento →</span></span>
+      <span><b>Ver os contratos da sua prefeitura</b><br>
+      <span class="muted small">Contratos de ${esc(rotulo)} por área, valor
+        e data, com documento oficial →</span></span>
     </button>`;
   if(observatorio === null)
-    return `<h2>Observatório · ${esc(rotulo)}</h2>
-      <p class="muted" aria-live="polite">Buscando os gastos oficiais da prefeitura…</p>${cta}`;
+    return `<p class="muted" aria-live="polite">Buscando os gastos oficiais da prefeitura…</p>${cta}`;
   const grupos = cidades.map(c => (observatorio || []).find(p =>
     normTxt(p.municipio) === normTxt(c.municipio) && (!p.uf || p.uf === c.uf)));
-  const comDados = grupos.filter(p => p && p.contratos && p.contratos.length);
+  const comDados = grupos.filter(p => p &&
+    ((p.contratos && p.contratos.length) || (p.areas || []).length));
   if(!comDados.length) return `
     <h2>Observatório · ${esc(rotulo)}</h2>
     <div class="note warn compacta"><b>Ainda não há contratos coletados de ${esc(rotulo)}.</b>
       O robô busca no PNCP; gasto de outra cidade não aparece como seu.</div>
     ${cta}`;
-  return `<h2>Observatório · ${esc(rotulo)}</h2>` + comDados.map(p => {
-    const total = p.contratos.reduce(
-      (soma, c) => soma + (numeroBR(c.valor) || 0), 0);
+  return comDados.map(p => {
+    /* Total de todas as áreas (o filtro da tela Observatório não
+       encolhe o número daqui); sem contagens do servidor, soma o
+       que foi mostrado, dito como tal no cartão. */
+    const total = Array.isArray(p.areas) && p.areas.length
+      ? p.areas.reduce((soma, a) => soma + (numeroBR(a.total) || 0), 0)
+      : p.contratos.reduce((soma, c) => soma + (numeroBR(c.valor) || 0), 0);
+    const qtd = p.totalSemFiltro ?? p.contratos.length;
     const porFornecedor = {};
     for(const c of p.contratos){
       const nome = c.fornecedor || "fornecedor não informado";
@@ -2184,7 +2982,7 @@ function blocoObservatorioDinheiroHTML(r){
       .sort((a, b) => b[1] - a[1])[0];
     return `<div class="card">
       <span class="tag">PREFEITURA DE ${esc(p.municipio.toUpperCase())}/${esc(p.uf)} · CONTRATOS COLETADOS</span>
-      <h3 style="font-size:21px;margin-top:8px">${moedaCurta(total)} em ${p.contratos.length} contratos</h3>
+      <h3 style="font-size:21px;margin-top:8px">${moedaCurta(total)} em ${qtd} contratos</h3>
       ${maior ? `<p class="muted">Maior fornecedor nos contratos mostrados:
         <b>${esc(maior[0])}</b> · ${moedaCurta(maior[1])}</p>` : ""}
       ${fonteHTML(p.fonte || "PNCP — Portal Nacional de Contratações Públicas",
@@ -2198,48 +2996,29 @@ function blocoObservatorioDinheiroHTML(r){
     <div class="note compacta"><b>${esc(c.municipio)}:</b> ainda sem contratos
       coletados.</div>`).join("") + cta;
 }
-TELAS.dinheiro = () => {
-  topSub.textContent = "Você vota. Ele vota. Você compara.";
-  const r = regiaoEfetiva();
-  if(dinheiroDados === null){
-    view.innerHTML = `<h1>Dinheiro público</h1>
-      <p class="muted" aria-live="polite">Buscando emendas e empresas na fonte oficial…</p>`;
-    carregarDinheiro().then(() => {
-      if(pilha[pilha.length - 1]?.tela === "dinheiro")
-        ir("dinheiro", null, false);
-    });
-    return;
-  }
-  if(observatorio === null && ONLINE)
-    carregarObservatorio().then(() => {
-      if(pilha[pilha.length - 1]?.tela === "dinheiro")
-        ir("dinheiro", null, false);
-    });
-  const empresas = dinheiroDados.empresas;
-  view.innerHTML = `
-    <h1>Dinheiro público</h1>
-    <p class="muted small subtitulo">Para onde vai — com fonte, sem acusação.</p>
-    ${blocoEmendasHTML(dinheiroDados.emendas)}
-    ${blocoObservatorioDinheiroHTML(r)}
-    <h2>Empresas que mais receberam</h2>
-    <p class="muted small subtitulo">Contrato, emenda e isenção são coisas diferentes —
-      cada ranking separado, com período e fonte. <b>Receber não é crime.</b></p>
-    ${empresas ? `
-      ${blocoEmpresasHTML("Contratos do governo (PNCP)", empresas.contratosPncp,
-        i => `${Number(i.contratos || 0).toLocaleString("pt-BR")} contrato(s) coletado(s)`)}
-      ${blocoEmpresasHTML("Emendas parlamentares recebidas", empresas.emendasFavorecido,
-        i => [i.municipio && i.uf ? i.municipio + "/" + i.uf : "",
-              i.emendas ? Number(i.emendas).toLocaleString("pt-BR") + " repasse(s)" : ""]
-             .filter(Boolean).join(" · "))}
-      ${blocoEmpresasHTML("Isenção e benefício fiscal", empresas.renunciasFiscais,
-        i => i.municipio && i.uf ? i.municipio + "/" + i.uf : "")}
-    ` : `<div class="note warn compacta"><b>Ranking de empresas ainda não chegou aqui.</b>
-      ${ONLINE ? "O robô coleta contratos (PNCP), emendas por favorecido e renúncias "
-        + "fiscais por empresa do Portal da Transparência; a primeira importação está a caminho."
-        : "Servidor fora do ar; o ranking coletado volta com ele."}
-      Nada inventado.</div>`}
-    <div class="note warn compacta"><b>Sinal para olhar:</b> doador de campanha que recebe contrato
-      de emenda do mesmo político aparece com a fonte. <b>Não é acusação.</b></div>
+/* Tela Dinheiro: exatamente 3 categorias claras, nesta ordem
+   (pedido da Sabrina, 29/12/2026). Nada fora delas: renúncia do agro
+   entra na terceira; cartão solto e "sinal para olhar" saíram. */
+let categoriaDinheiroAberta = "emendas";
+function alternarCategoriaDinheiro(categoria){
+  categoriaDinheiroAberta =
+    categoriaDinheiroAberta === categoria ? null : categoria;
+  redesenharAtual();
+}
+function categoriaDinheiroHTML(id, nome, explicacao, conteudo){
+  const aberta = categoriaDinheiroAberta === id;
+  return `
+    <button class="card row categoria-dinheiro" aria-expanded="${aberta}"
+      onclick="alternarCategoriaDinheiro('${id}')">
+      <span style="flex:1"><b>${esc(nome)}</b><br>
+      <span class="muted small">${esc(explicacao)}</span></span>
+      <span class="chev" aria-hidden="true">${aberta ? "▾" : "▸"}</span>
+    </button>
+    ${aberta ? `<div class="categoria-dinheiro-conteudo">${conteudo}</div>` : ""}`;
+}
+function blocoEmpresasDinheiroHTML(empresas){
+  const agro = `
+    <h3 style="margin-top:16px">Renúncia fiscal por setor (agro)</h3>
     <div class="card">
       <span class="tag">AGRO · RENÚNCIA POR SETOR · DADO REAL</span>
       <h3 style="font-size:21px;margin-top:8px">R$ 88,9 bilhões em renúncia fiscal do agro</h3>
@@ -2247,66 +3026,167 @@ TELAS.dinheiro = () => {
       imposto não pago por benefício fiscal, por setor; não é valor pago a uma empresa.</p>
       ${fonteHTML("Receita Federal — demonstrativo de renúncias do PLDO 2026",
                   "https://www.gov.br/receitafederal/pt-br", "24/12/2026")}
-    </div>
+    </div>`;
+  if(!empresas) return `
+    <div class="note warn compacta"><b>Ranking de empresas ainda não chegou aqui.</b>
+      ${ONLINE ? "O robô coleta contratos (PNCP), emendas por favorecido e renúncias "
+        + "fiscais por empresa do Portal da Transparência; a primeira importação está a caminho."
+        : "Servidor fora do ar; o ranking coletado volta com ele."}
+      Nada inventado.</div>${agro}`;
+  return `
+    <p class="muted small subtitulo">Contrato, emenda e isenção são coisas diferentes —
+      cada ranking separado, com período e fonte. <b>Receber não é crime.</b></p>
+    ${blocoEmpresasHTML("Contratos do governo (PNCP)", empresas.contratosPncp,
+      i => `${Number(i.contratos || 0).toLocaleString("pt-BR")} contrato(s) coletado(s)`)}
+    ${blocoEmpresasHTML("Emendas parlamentares recebidas", empresas.emendasFavorecido,
+      i => [i.municipio && i.uf ? i.municipio + "/" + i.uf : "",
+            i.emendas ? Number(i.emendas).toLocaleString("pt-BR") + " repasse(s)" : ""]
+           .filter(Boolean).join(" · "))}
+    ${blocoEmpresasHTML("Isenção e benefício fiscal", empresas.renunciasFiscais,
+      i => i.municipio && i.uf ? i.municipio + "/" + i.uf : "")}
+    ${agro}`;
+}
+TELAS.dinheiro = () => {
+  rotaAtual = { tela:"dinheiro", arg:null, hash:hashDaRota("dinheiro", null) };
+  topSub.textContent = "Você vota. Ele vota. Você compara.";
+  const r = regiaoEfetiva();
+  if(dinheiroDados === null){
+    view.innerHTML = `<h1>Dinheiro público</h1>
+      <p class="muted" aria-live="polite">Buscando emendas e empresas na fonte oficial…</p>`;
+    carregarDinheiro().then(() => {
+      if(aindaNaTela("dinheiro")) redesenharAtual();
+    });
+    return;
+  }
+  if(observatorio === null && ONLINE)
+    carregarObservatorio().then(() => {
+      if(aindaNaTela("dinheiro")) redesenharAtual();
+    });
+  view.innerHTML = `
+    <h1>Dinheiro público</h1>
+    <p class="muted small subtitulo">Para onde vai — com fonte, sem acusação.
+      Toque numa categoria para abrir.</p>
+    ${categoriaDinheiroHTML("emendas", "Emendas",
+      "Dinheiro que deputado e senador mandam para estados e cidades.",
+      blocoEmendasHTML(dinheiroDados.emendas))}
+    ${categoriaDinheiroHTML("observatorio", "Observatório das prefeituras",
+      "Contratos e gastos da prefeitura da sua cidade.",
+      blocoObservatorioDinheiroHTML(r))}
+    ${categoriaDinheiroHTML("empresas",
+      "Empresas que receberam dinheiro ou tiveram isenção",
+      "Quem recebeu contrato ou emenda, ou pagou menos imposto por benefício fiscal.",
+      blocoEmpresasDinheiroHTML(dinheiroDados.empresas))}
     `;
 };
 
+/* "Para onde foi o dinheiro da emenda": só emenda real da base
+   coletada (maioresEmendas do robô). Amostra fixa saiu. */
+function emendasReais(){
+  return (dinheiroDados && dinheiroDados.emendas &&
+          dinheiroDados.emendas.maioresEmendas) || [];
+}
+function garantirDinheiro(tela, arg){
+  if(dinheiroDados !== null) return true;
+  view.innerHTML = `<h1>Emendas</h1>
+    <p class="muted" aria-live="polite">Buscando as emendas coletadas na fonte oficial…</p>`;
+  carregarDinheiro().then(() => {
+    if(aindaNaTela(tela, arg)) redesenharAtual();
+  });
+  return false;
+}
 TELAS.emendas = () => {
-  topSub.textContent = "Para onde foi a emenda?";
+  topSub.textContent = "Dinheiro · Emendas";
+  if(!garantirDinheiro("emendas", null)) return;
+  const emendas = dinheiroDados.emendas;
+  const lista = emendasReais();
   view.innerHTML = `
-    <h1>Para onde foi a emenda?</h1>
-    <p class="muted small subtitulo">Emendas reais: quem indicou, para onde foi, quem recebeu.</p>
-    ${EMENDAS.map(e => `
-      <button class="card" onclick="ir('emendaDetalhe','${e.id}')">
-        <div class="spread"><span class="tag">EMENDA ${e.numero} · DADO REAL</span>
-          <b style="color:var(--navy)">${e.previsto}</b></div>
-        <h3 style="margin-top:8px">${e.objeto}</h3>
-        <p class="muted" style="margin:0">Indicada por <b>${e.autor}</b> (${e.cargo})
-          para <b>${e.destino}</b> · já pago: <b>${e.pago}</b></p>
-      </button>`).join("")}
-    <div class="note compacta">Amostra de 3 emendas rastreadas nos portais oficiais dos municípios.
-      O robô traz as do Portal da Transparência (CGU) com o mesmo rastro.</div>`;
+    <h1>Para onde foi o dinheiro da emenda</h1>
+    <p class="muted small subtitulo">As maiores emendas reais da base coletada: quem indicou, para onde foi e o tema.</p>
+    ${lista.length ? lista.map(e => `
+      <button class="card pessoa-card" onclick="ir('emendaDetalhe','${escAttr(String(e.codigo || ""))}')">
+        <div class="spread"><span class="tag">${esc(tipoAutorApp(e).toUpperCase())} · EMENDA ${esc(String(e.codigo || ""))}</span>
+          <b style="color:var(--navy)">${moedaCurta(e.valorPago)} pagos</b></div>
+        <h3 style="margin-top:8px">${esc(nomeAutorLegivel(e.autor))}</h3>
+        <p class="muted" style="margin:0">${e.funcao ? esc(e.funcao) + " · " : ""}${e.municipio
+          ? "destino identificado: <b>" + esc(e.municipio) + "/" + esc(e.uf || "") + "</b>"
+          : "destino sem cidade única no arquivo oficial (não atribuído a cidade nenhuma)"}${e.ano ? " · " + esc(String(e.ano)) : ""}</p>
+      </button>`).join("")
+    : `<div class="note warn compacta"><b>Emendas coletadas ainda não chegaram aqui.</b>
+        ${ONLINE ? "A primeira importação do robô está a caminho." : "Servidor fora do ar."}
+        Nada inventado.</div>`}
+    ${emendas ? fonteHTML(emendas.fonte || "Portal da Transparência (CGU)",
+      "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares", "") : ""}
+    <div class="note compacta"><b>Receber não é crime.</b> Confira na fonte oficial e tire sua conclusão.</div>
+    ${rodapeLegal()}`;
 };
-
-TELAS.emendaDetalhe = (id) => {
-  const e = EMENDAS.find(x => x.id === id) || EMENDAS[0];
-  topSub.textContent = "Rastro da emenda";
+TELAS.emendaDetalhe = (codigo) => {
+  topSub.textContent = "Dinheiro · Emenda";
+  if(!garantirDinheiro("emendaDetalhe", codigo)) return;
+  const e = emendasReais().find(x => String(x.codigo) === String(codigo));
+  if(!e){
+    view.innerHTML = `<h1>Emenda</h1>
+      <div class="note compacta"><b>Esta emenda não está entre as maiores coletadas aqui.</b>
+      A base completa fica no Portal da Transparência.</div>
+      <button class="btn block" onclick="ir('emendas')">Ver as maiores emendas</button>`;
+    return;
+  }
+  const emendas = dinheiroDados.emendas;
   view.innerHTML = `
-    <span class="tag">EMENDA ${e.numero} · DADO REAL</span>
-    <h1 style="font-size:26px;margin-top:12px">${e.objeto}</h1>
-    <p class="muted">${e.tipo}</p>
+    <span class="tag">${esc(tipoAutorApp(e).toUpperCase())} · EMENDA ${esc(String(e.codigo || ""))}${e.ano ? " · " + esc(String(e.ano)) : ""}</span>
+    <h1 style="font-size:26px;margin-top:12px">${esc(nomeAutorLegivel(e.autor))}</h1>
     <ol class="steps">
-      <li><b>Quem indicou</b><br>${e.autor} — ${e.cargo}</li>
-      <li><b>Para onde foi</b><br>${e.destino}<br>
-        <span class="muted">Quem executa: ${e.executor}</span></li>
-      <li><b>Quem recebeu</b><br>${e.recebeu}</li>
+      <li><b>Quem indicou</b><br>${esc(nomeAutorLegivel(e.autor))} (${esc(tipoAutorApp(e).toLowerCase())})</li>
+      <li><b>Para onde foi</b><br>${e.municipio
+        ? esc(e.municipio) + "/" + esc(e.uf || "")
+        : "O arquivo oficial não identifica uma cidade única para esta emenda — ela não é atribuída a cidade nenhuma aqui."}</li>
+      <li><b>Tema (função no arquivo oficial)</b><br>${esc(e.funcao || "Tema não informado no arquivo oficial")}</li>
     </ol>
     <div class="kv">
-      <div class="card"><b>${e.previsto}</b><span>valor da emenda</span></div>
-      <div class="card"><b>${e.repassado}</b><span>repassado ao município</span></div>
-      <div class="card"><b>${e.empenhado}</b><span>empenhado (reservado p/ pagar)</span></div>
-      <div class="card"><b>${e.pago}</b><span>já pago</span></div>
+      <div class="card"><b>${moedaCurta(e.valorEmpenhado)}</b><span>reservado para pagar (empenhado)</span></div>
+      <div class="card"><b>${moedaCurta(e.valorPago)}</b><span>já pago</span></div>
     </div>
-    <h2>Documentos do rastro</h2>
-    <p class="muted small subtitulo">Orçamento → licitação → contrato → pagamento → entrega.
-      <b>Documento não publicado não é acusação.</b></p>
-    <ol class="doc-chain">
-      ${e.documentos.map(d => `
-      <li class="doc-step ${d.estado}">
-        <div class="spread"><b>${d.etapa}</b>
-          <span class="doc-badge ${d.estado}">${
-            d.estado === "publicado" ? "✓ Documento publicado" :
-            d.estado === "parcial" ? "◐ Citado, arquivo não localizado" :
-            "○ Não publicado no portal consultado"}</span></div>
-        <p class="muted small" style="margin:6px 0">${d.explica}</p>
-        <p style="margin:6px 0;line-height:1.45">${d.detalhe}</p>
-        <p class="fonte" style="margin:6px 0">Fonte: ${d.fonte} · consultado em 24/12/2026</p>
-        <a class="btn ghost doc-link" href="${d.url}" target="_blank" rel="noopener">Ver documento oficial ↗</a>
-      </li>`).join("")}
-    </ol>
-    <div class="note compacta"><b>Receber não é crime.</b> Veja o rastro oficial e tire sua conclusão.</div>
-    <p class="fonte">${e.fonte}</p>
-    <button class="btn block" onclick="ir('emendas')">Testar outra emenda</button>`;
+    <div class="note compacta"><b>Receber não é crime.</b> Confira nos documentos oficiais e tire sua conclusão.</div>
+    ${fonteHTML((emendas && emendas.fonte) || "Portal da Transparência (CGU)",
+      "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares", "")}
+    <button class="btn ghost block" onclick="abrirAutorEmenda('${escAttr(String(e.autor || ""))}')">Ver as emendas deste autor</button>
+    <button class="btn block" onclick="ir('emendas')">Ver outra emenda</button>`;
+};
+TELAS.autorEmenda = (nome) => {
+  topSub.textContent = "Dinheiro · Autor de emendas";
+  if(!garantirDinheiro("autorEmenda", nome)) return;
+  const emendas = dinheiroDados.emendas;
+  const { politicos, coletivos } = autoresEmendas(emendas);
+  const a = [...politicos, ...coletivos]
+    .find(x => normTxt(x.autor) === normTxt(nome));
+  if(!a){
+    view.innerHTML = `<h1>${esc(nomeAutorLegivel(nome))}</h1>
+      <div class="note compacta"><b>Este autor não está entre os maiores coletados nesta base.</b>
+      Nada é atribuído sem o dado oficial.</div>
+      <button class="btn block" onclick="ir('dinheiro')">Voltar para Dinheiro</button>`;
+    return;
+  }
+  const coletivo = tipoAutorApp(a) !== "Político";
+  const anos = a.anos ? Object.keys(a.anos).join(" e ") : "";
+  view.innerHTML = `
+    ${cabecalhoFichaHTML(nomeAutorLegivel(a.autor),
+      coletivo ? tipoAutorApp(a) + " — não é uma pessoa"
+               : "Político · autor de emendas")}
+    <div class="card">
+      <span class="tag">EMENDAS INDICADAS · DADO OFICIAL</span>
+      <h3 style="font-size:22px;margin-top:8px">${moedaCurta(a.valorPago)} pagos</h3>
+      <p class="muted">${Number(a.emendas || 0).toLocaleString("pt-BR")} emendas coletadas
+        ${anos ? "de " + esc(anos) : ""} · reservado para pagar (empenhado): ${moedaCurta(a.valorEmpenhado)}</p>
+      ${(a.porTema || []).length ? `<h3 style="margin-top:12px">Para onde foi, por tema</h3>
+      ${a.porTema.slice(0, 8).map(t => `
+        <div class="status-line"><span style="flex:1">${esc(t.tema || "Tema não informado no arquivo oficial")}
+          <span class="muted small">· ${Number(t.emendas || 0).toLocaleString("pt-BR")} emenda(s)</span></span>
+          <b>${moedaCurta(t.valorPago)}</b></div>`).join("")}`
+      : `<p class="muted small">Tema por emenda ainda não veio nesta importação — entra na próxima rodada do robô.</p>`}
+      ${fonteHTML((emendas && emendas.fonte) || "Portal da Transparência (CGU)",
+        "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares", "")}
+    </div>
+    ${coletivo ? "" : `<div class="note compacta">Ficha completa (votos, cota e eleição) hoje só para a bancada exibida em <b>Políticos</b>; aqui ficam as emendas coletadas deste autor.</div>`}
+    <button class="btn block" onclick="ir('dinheiro')">Voltar para Dinheiro</button>`;
 };
 
 /* ---------- Observatório: gastos por prefeitura ----------
@@ -2317,6 +3197,96 @@ TELAS.emendaDetalhe = (id) => {
    honesto nomeando a cidade dela. Nunca inventa, nunca acusa. */
 let observatorio = null;      // null = ainda não buscou
 let observatorioErro = false;
+/* Filtro por áreas + ordenação (pedido da Sabrina, 29/12/2026).
+   Padrão: maiores valores primeiro. A área vem do servidor quando ele
+   já classifica; contrato antigo/sem área é classificado aqui pela
+   mesma regra transparente do robô e do worker: unidade/órgão
+   comprador do PNCP, depois categoria do processo, depois palavras
+   do objeto; sem segurança, "Outras / não classificada". */
+let filtroObservatorio = { area: "todas", ordem: "valor-desc" };
+const AREAS_OBS = [["saude", "Saúde"], ["educacao", "Educação"], ["obras", "Obras e infraestrutura"], ["transporte", "Transporte e mobilidade"], ["tecnologia", "Tecnologia"], ["assistencia", "Assistência social"], ["cultura", "Cultura e esporte"], ["meioambiente", "Meio ambiente"], ["seguranca", "Segurança"], ["administracao", "Administração"], ["outras", "Outras / não classificada"]];
+const AREA_ROTULOS_OBS = Object.fromEntries(AREAS_OBS);
+const PRIORIDADE_AREA_OBS = ["saude", "educacao", "assistencia", "seguranca", "meioambiente", "cultura", "transporte", "tecnologia", "obras", "administracao"];
+const PALAVRAS_AREA_OBS = {"saude": ["saude", "hospital", "upa", "ubs", "unidade basica", "pronto atendimento", "pronto socorro", "samu", "ambulator", "clinic", "medicament", "farmacia", "vacina", "enfermagem", "medic", "odontolog", "caps", "fisioterapia", "hemocentro", "vigilancia sanitaria", "epidemiolog", "zoonoses", "exames laboratoriais", "atencao basica", "saude mental"], "educacao": ["educacao", "escola", "escolar", "ensino", "creche", "cmei", "aluno", "merenda", "professor", "pedagog", "alfabetiza", "transporte escolar", "biblioteca escolar", "material escolar", "uniforme escolar"], "obras": ["obras", "infraestrutura", "paviment", "asfalt", "recape", "calcada", "drenagem", "saneamento", "esgoto", "abastecimento de agua", "construcao", "reforma predial", "edificacao", "ponte", "viaduto", "iluminacao publica", "urbanismo", "habitacao", "moradia", "engenharia", "arquitetura", "terraplenagem", "galeria pluvial", "meio fio", "tapa buraco", "manutencao predial", "servicos de engenharia"], "transporte": ["transporte", "mobilidade", "transito", "onibus", "frota", "veiculo", "combustivel", "semaforo", "sinalizacao viaria", "ciclovia", "terminal rodoviario", "estacionamento", "locacao de veiculos"], "tecnologia": ["tecnologia", "informatica", "software", "sistema de informacao", "plataforma digital", "smart", "internet", "computador", "notebook", "telefonia", "telecomunicacao", "digitaliza", "licenca de uso", "computacao em nuvem", "terminais inteligentes", "rede de computadores"], "assistencia": ["assistencia social", "cras", "creas", "acolhimento", "idoso", "conselho tutelar", "bolsa familia", "cadunico", "vulnerabilidade", "casa de passagem", "albergue", "situacao de rua", "auxilio funeral", "cesta basica", "banco de alimentos", "seguranca alimentar", "crianca e adolescente"], "cultura": ["cultura", "esporte", "lazer", "teatro", "museu", "festival", "ginasio", "quadra poliesportiva", "turismo", "patrimonio historico", "banda municipal", "orquestra", "biblioteca publica", "evento cultural"], "meioambiente": ["meio ambiente", "ambiental", "parque", "arborizacao", "poda de arvores", "residuos", "coleta de lixo", "reciclagem", "aterro sanitario", "limpeza urbana", "varricao", "agricultura", "agropecuaria", "produtor rural", "protecao animal", "bem estar animal", "nascente", "sustentabilidade"], "seguranca": ["seguranca publica", "guarda municipal", "policia", "defesa civil", "bombeiro", "videomonitoramento", "cameras de seguranca", "patrulha", "ordem publica"], "administracao": ["administracao", "fazenda", "financas", "gabinete", "procuradoria", "juridico", "recursos humanos", "gestao de pessoas", "planejamento", "almoxarifado", "contabilidade", "tributos", "arrecadacao", "comunicacao social", "publicidade", "imprensa", "ouvidoria", "controladoria", "previdencia", "folha de pagamento", "material de expediente", "papelaria"]};
+const CATEGORIA_AREA_OBS = {"informatica": "tecnologia", "obras": "obras", "servicos de engenharia": "obras", "servicos de saude": "saude"};
+function pontosAreaObs(texto){
+  const limpo = " " + normTxt(texto).replace(/[^a-z0-9]+/g, " ") + " ";
+  const pontos = {};
+  for(const [area, palavras] of Object.entries(PALAVRAS_AREA_OBS)){
+    const acertos = palavras.filter(p => limpo.includes(" " + p)).length;
+    if(acertos) pontos[area] = acertos;
+  }
+  return pontos;
+}
+function melhorAreaObs(pontos, excluir = []){
+  const candidatos = Object.keys(pontos).filter(a => !excluir.includes(a));
+  if(!candidatos.length) return null;
+  return candidatos.sort((a,b) => pontos[b] - pontos[a] ||
+    PRIORIDADE_AREA_OBS.indexOf(a) - PRIORIDADE_AREA_OBS.indexOf(b))[0];
+}
+function classificarAreaObs(c){
+  if(c && AREA_ROTULOS_OBS[c.area]) return c.area;
+  const pontosUnidade = pontosAreaObs([c && c.unidade, c && c.orgao]
+    .filter(Boolean).join(" "));
+  const especifica = melhorAreaObs(pontosUnidade, ["administracao"]);
+  if(especifica) return especifica;
+  const categoria = normTxt(c && c.categoria).trim();
+  for(const [chave, area] of Object.entries(CATEGORIA_AREA_OBS))
+    if(categoria.startsWith(chave)) return area;
+  const doObjeto = melhorAreaObs(pontosAreaObs(c && c.objeto),
+    ["administracao"]);
+  if(doObjeto) return doObjeto;
+  if(pontosUnidade.administracao ||
+     pontosAreaObs(c && c.objeto).administracao) return "administracao";
+  return "outras";
+}
+function areasDosContratosObs(contratos){
+  const porArea = new Map();
+  for(const c of contratos){
+    const area = classificarAreaObs(c);
+    const a = porArea.get(area) || { area, rotulo: AREA_ROTULOS_OBS[area],
+      contratos: 0, total: 0 };
+    a.contratos++; a.total += numeroBR(c.valor) || 0;
+    porArea.set(area, a);
+  }
+  return [...porArea.values()].sort((a,b) =>
+    (a.area === "outras") - (b.area === "outras") ||
+    b.contratos - a.contratos || a.rotulo.localeCompare(b.rotulo, "pt-BR"));
+}
+function ordenarContratosObs(contratos, ordem){
+  const dataDe = c => String(c.data_contrato || c.data || "");
+  const cmpData = (a,b,crescente) => {
+    if(!dataDe(a) && !dataDe(b)) return 0;
+    if(!dataDe(a)) return 1;
+    if(!dataDe(b)) return -1;
+    return crescente ? dataDe(a).localeCompare(dataDe(b))
+      : dataDe(b).localeCompare(dataDe(a));
+  };
+  const valorDe = c => numeroBR(c.valor) || 0;
+  return [...contratos].sort((a,b) => {
+    if(ordem === "valor-asc")
+      return valorDe(a) - valorDe(b) || cmpData(a,b,false);
+    if(ordem === "data-desc")
+      return cmpData(a,b,false) || valorDe(b) - valorDe(a);
+    if(ordem === "data-asc")
+      return cmpData(a,b,true) || valorDe(b) - valorDe(a);
+    return valorDe(b) - valorDe(a) || cmpData(a,b,false);
+  });
+}
+async function atualizarFiltroObservatorio(campo, valor){
+  filtroObservatorio[campo] = valor;
+  if(ONLINE){
+    observatorio = null;
+    if(aindaNaTela("observatorio")) redesenharAtual();
+    await carregarObservatorio();
+  }
+  /* Resposta atrasada não puxa a pessoa de volta: só redesenha
+     se ela ainda estiver no Observatório. */
+  if(aindaNaTela("observatorio")) redesenharAtual();
+  const chipOn = view.querySelector ? view.querySelector(".chips .chip.on") : null;
+  if(chipOn && chipOn.parentElement)
+    chipOn.parentElement.scrollLeft = Math.max(0, chipOn.offsetLeft - 16);
+}
 function fontesObservatorioHTML(lugar){
   const fontes = [
     ["PNCP — Portal Nacional de Contratações Públicas", "https://pncp.gov.br"],
@@ -2345,6 +3315,18 @@ function normalizarObservatorio(resp){
      O total é a soma dos contratos mostrados, dito como tal. */
   if(resp && Array.isArray(resp.contratos)){
     const porCidade = new Map();
+    /* Filtro de área sem contrato: o servidor manda as contagens das
+       outras áreas e a cidade — a tela mantém os chips p/ trocar. */
+    if(!resp.contratos.length && Array.isArray(resp.areas) &&
+       resp.areas.length && resp.municipio)
+      porCidade.set(normTxt(resp.municipio) + "|" + (resp.uf || ""), {
+        municipio: resp.municipio, uf: (resp.uf || "").toUpperCase(),
+        periodo:"", total:null, somaContratos:0, populacao:null,
+        contratos:[], fornecedores:[], mensal:[], fonte:"", fonteUrl:"",
+        fonteData:"", areas: resp.areas,
+        totalValorFiltro: resp.total_valor_filtro ?? null,
+        totalSemFiltro: resp.total_sem_filtro_area ?? null,
+        totalFiltro: resp.total ?? 0 });
     for(const c of resp.contratos){
       const chave = normTxt(c.municipio) + "|" + (c.uf || "").toUpperCase();
       if(!porCidade.has(chave)) porCidade.set(chave, {
@@ -2352,7 +3334,11 @@ function normalizarObservatorio(resp){
         periodo:"", total:null, somaContratos:0, populacao:null,
         contratos:[], fornecedores:[], mensal:[],
         fonte:c.fonte || "", fonteUrl:c.fonte_url || "",
-        fonteData:c.data_fonte || "" });
+        fonteData:c.data_fonte || "",
+        areas: Array.isArray(resp.areas) ? resp.areas : null,
+        totalValorFiltro: resp.total_valor_filtro ?? null,
+        totalSemFiltro: resp.total_sem_filtro_area ?? null,
+        totalFiltro: resp.total ?? null });
       const g = porCidade.get(chave);
       g.contratos.push(c);
       g.somaContratos += numeroBR(c.valor) || 0;
@@ -2383,21 +3369,40 @@ function normalizarObservatorio(resp){
     fonteData: p.consultado_em || p.fonte_data || p.data_consulta || ""
   })).filter(p => p.municipio);
 }
+let observatorioCarregando = null;   // {chave, promessa} — sem busca dupla
 async function carregarObservatorio(){
-  const r = regiaoEfetiva();
-  if(!ONLINE || r.semRegiao){ observatorio = []; return; }
-  const uf = r.uf;
-  try{
-    const cidade = r.municipio;
-    let resp = cidade
-      ? await api("/api/observatorio?uf=" + encodeURIComponent(uf) +
-                  "&municipio=" + encodeURIComponent(cidade) + "&limit=200")
-      : null;
-    if(!resp || !(resp.contratos || []).length)
-      resp = await api("/api/observatorio?uf=" + encodeURIComponent(uf) + "&limit=200");
-    observatorio = normalizarObservatorio(resp);
-    observatorioErro = false;
-  }catch(e){ observatorio = []; observatorioErro = true; }
+  const chave = filtroObservatorio.area + "|" + filtroObservatorio.ordem;
+  if(observatorioCarregando){
+    if(observatorioCarregando.chave === chave)
+      return observatorioCarregando.promessa;
+    await observatorioCarregando.promessa.catch(() => {});
+    return carregarObservatorio();
+  }
+  const promessa = (async () => {
+    const r = regiaoEfetiva();
+    if(!ONLINE || r.semRegiao){ observatorio = []; return; }
+    const uf = r.uf;
+    const filtro = "&area=" + encodeURIComponent(filtroObservatorio.area) +
+      "&ordem=" + encodeURIComponent(filtroObservatorio.ordem) + "&limit=200";
+    try{
+      const cidade = r.municipio;
+      let resp = cidade
+        ? await api("/api/observatorio?uf=" + encodeURIComponent(uf) +
+                    "&municipio=" + encodeURIComponent(cidade) + filtro)
+        : null;
+      if(!resp || (!(resp.contratos || []).length &&
+                   !(resp.areas || []).length))
+        resp = await api("/api/observatorio?uf=" + encodeURIComponent(uf) + filtro);
+      observatorio = normalizarObservatorio(resp);
+      observatorioErro = false;
+    }catch(e){ observatorio = []; observatorioErro = true; }
+  })();
+  observatorioCarregando = { chave, promessa };
+  try{ await promessa; }
+  finally{
+    if(observatorioCarregando && observatorioCarregando.chave === chave)
+      observatorioCarregando = null;
+  }
 }
 function itemGastoHTML(item){
   const nome = item.fornecedor || item.empresa || item.nome || item.contratado || "—";
@@ -2406,8 +3411,16 @@ function itemGastoHTML(item){
   const objeto = item.objeto || item.descricao || item.detalhe || "";
   const valor = item.valor ?? item.total ?? item.valor_contrato ?? null;
   const url = item.url || item.link || item.documento_url || item.fonte_url || "";
+  const data = dataBR(item.data_contrato || item.data || "");
+  const area = item.area_rotulo ||
+    (item.objeto ? AREA_ROTULOS_OBS[classificarAreaObs(item)] : "");
+  const unidade = item.unidade ||
+    (item.orgao && !/^prefeitura/i.test(item.orgao) ? item.orgao : "");
   return `<div class="card row">
     <span style="flex:1"><b>${esc(String(nome))}</b>
+      ${(area || data) ? `<br><span class="muted small">${area
+        ? `<span class="tag">${esc(area.toUpperCase())}</span>` : ""}${area && data ? " · " : ""}${data ? esc(data) : ""}</span>` : ""}
+      ${unidade ? `<br><span class="muted small">${esc(String(unidade))}</span>` : ""}
       ${doc ? `<br><span class="muted small">Documento: ${esc(String(doc))}</span>` : ""}
       ${objeto ? `<br><span class="muted small">${esc(String(objeto))}</span>` : ""}
       ${url ? `<br><a href="${escAttr(url)}" target="_blank" rel="noopener">Ver documento oficial ↗</a>` : ""}
@@ -2432,23 +3445,64 @@ function mensalHTML(mensal){
     </div>`).join("");
 }
 function prefeituraHTML(p){
-  const total = p.total !== null ? p.total : p.somaContratos;
+  /* Servidor novo já filtra/ordena e manda contagens por área; dado
+     antigo (sem areas) é filtrado/ordenado aqui, pela mesma regra. */
+  const doServidor = Array.isArray(p.areas);
+  const areas = doServidor ? p.areas : areasDosContratosObs(p.contratos);
+  const totalSemFiltro = p.totalSemFiltro ??
+    areas.reduce((soma, a) => soma + a.contratos, 0);
+  const filtrados = doServidor ? p.contratos
+    : ordenarContratosObs(filtroObservatorio.area === "todas"
+        ? p.contratos
+        : p.contratos.filter(c =>
+            classificarAreaObs(c) === filtroObservatorio.area),
+        filtroObservatorio.ordem);
+  const qtdFiltro = p.totalFiltro ?? filtrados.length;
+  const somaFiltro = p.totalValorFiltro ??
+    filtrados.reduce((soma, c) => soma + (numeroBR(c.valor) || 0), 0);
+  const areaAtiva = filtroObservatorio.area;
+  const rotuloArea = AREA_ROTULOS_OBS[areaAtiva] || "";
+  const total = p.total !== null ? p.total : somaFiltro;
+  const ordens = [["valor-desc", "Maiores valores"],
+    ["valor-asc", "Menores valores"], ["data-desc", "Mais recentes"],
+    ["data-asc", "Mais antigos"]];
+  const chip = (valor, rotulo, qtd) =>
+    `<button class="chip ${areaAtiva === valor ? "on" : ""}"
+      aria-pressed="${areaAtiva === valor}"
+      onclick="atualizarFiltroObservatorio('area','${valor}')">${esc(rotulo)} (${qtd})</button>`;
   return `
     <h2>Prefeitura de ${esc(p.municipio)}/${esc(p.uf)}</h2>
     ${total !== null && total !== undefined ? `<div class="card">
       <span class="tag">${p.total !== null
         ? "TOTAL DO PERÍODO" + (p.periodo ? " · " + esc(p.periodo) : "")
-        : "SOMA DOS CONTRATOS MOSTRADOS"}</span>
+        : areaAtiva === "todas" ? "SOMA DOS CONTRATOS MOSTRADOS"
+        : "SOMA · " + esc(rotuloArea.toUpperCase())}</span>
       <h3 style="font-size:26px;margin-top:10px">${moedaBR(total)}</h3>
+      <p class="muted small" style="margin:6px 0 0">${qtdFiltro} contrato(s)${areaAtiva !== "todas" ? " em " + esc(rotuloArea) : ""}${totalSemFiltro > filtrados.length && areaAtiva === "todas" ? " · mostrando " + filtrados.length + " de " + totalSemFiltro + " coletados" : ""}</p>
       ${p.populacao ? `<p class="muted">${moedaBR(numeroBR(total)/p.populacao)} por morador
         (${p.populacao.toLocaleString("pt-BR")} habitantes, fonte oficial)</p>` : ""}
     </div>` : ""}
-    ${p.contratos.length ? `<h3>Contratos</h3>${p.contratos.map(itemGastoHTML).join("")}` : ""}
+    ${areas.length ? `
+    <div class="chips" role="group" aria-label="Filtrar contratos por área">
+      ${chip("todas", "Todas", totalSemFiltro)}${areas.map(a =>
+        chip(a.area, a.rotulo, a.contratos)).join("")}
+    </div>
+    <label class="field" for="obsOrdem">Ordenar contratos</label>
+    <select id="obsOrdem" onchange="atualizarFiltroObservatorio('ordem',this.value)">
+      ${ordens.map(([valor, rotulo]) =>
+        `<option value="${valor}" ${filtroObservatorio.ordem === valor ? "selected" : ""}>${rotulo}</option>`).join("")}
+    </select>
+    <p class="muted small">Área pela secretaria compradora, categoria do PNCP ou objeto do contrato — classificação nossa, não oficial da prefeitura.</p>` : ""}
+    ${filtrados.length ? `<h3>Contratos</h3>${filtrados.map(itemGastoHTML).join("")}`
+      : areas.length ? `<div class="note compacta"><b>Nenhum contrato coletado em ${esc(rotuloArea)}.</b>
+          Troque a área nos filtros acima.</div>` : ""}
     ${p.fornecedores.length ? `<h3>Maiores fornecedores</h3>${p.fornecedores.map(itemGastoHTML).join("")}` : ""}
     ${mensalHTML(p.mensal)}
-    ${fonteHTML(p.fonte || "Portal oficial de transparência / PNCP", p.fonteUrl, p.fonteData)}`;
+    ${fonteHTML(p.fonte || "Portal oficial de transparência / PNCP", p.fonteUrl,
+      dataBR(p.fonteData) || p.fonteData)}`;
 }
 TELAS.observatorio = () => {
+  rotaAtual = { tela:"observatorio", arg:null, hash:hashDaRota("observatorio", null) };
   const r = regiaoEfetiva();
   const cidades = r.semRegiao ? [] : [{ uf:r.uf, municipio:r.municipio }];
   topSub.textContent = "Observatório" + (r.semRegiao ? "" : " · " + r.municipio);
@@ -2461,14 +3515,17 @@ TELAS.observatorio = () => {
   if(observatorio === null){
     view.innerHTML = `<h1>Observatório</h1>
       <p class="muted" aria-live="polite">Buscando os gastos oficiais da prefeitura…</p>`;
-    carregarObservatorio().then(() => ir("observatorio", null, false));
+    carregarObservatorio().then(() => {
+      if(aindaNaTela("observatorio")) redesenharAtual();
+    });
     return;
   }
   const porCidade = cidades.map(c =>
     observatorio.find(p => normTxt(p.municipio) === normTxt(c.municipio) &&
       (!p.uf || p.uf === c.uf)) || null);
   const comDados = porCidade.filter(p => p && (p.total !== null ||
-    p.somaContratos || p.contratos.length || p.fornecedores.length || p.mensal.length));
+    p.somaContratos || p.contratos.length || p.fornecedores.length ||
+    p.mensal.length || (p.areas || []).length));
   const rotuloCidades = cidades.map(c => c.municipio).join(" e ");
   view.innerHTML = `
     <h1>Observatório</h1>
@@ -2576,44 +3633,31 @@ TELAS.reclamo = () => {
 };
 
 TELAS.meuvoto = () => {
-  topSub.textContent = "Você vota. Ele vota. Você compara.";
-  const votadas = todasPautas().filter(p => S.votos[p.id]);
+  rotaAtual = { tela:"meuvoto", arg:null, hash:hashDaRota("meuvoto", null) };
+  const votadas = pautasVotadas();
+  const contagem = contagemVotosEsfera();
+  topSub.textContent = votadas.length
+    ? `${contagem.federal} federal · ${contagem.estadual} estadual · ${contagem.municipal} municipal`
+    : "Você vota. Ele vota. Você compara.";
+  const grupo = (nivel, titulo) => {
+    const lista = votadas.filter(p => p.nivel === nivel);
+    if(!lista.length) return "";
+    return `<h2>${titulo} (${lista.length})</h2>
+      ${lista.map(cardPautaVotadaHTML).join("")}`;
+  };
   view.innerHTML = `
     <h1>Meu voto</h1>
-    <div class="card">
-      <h3>Sua conta</h3>
-      <div class="status-line"><span class="dot ok"></span>
-        <span style="flex:1">Celular <b>cadastrado</b></span></div>
-      <div class="status-line"><span class="dot ${S.emailOk?"ok":"no"}"></span>
-        <span style="flex:1">E-mail ${S.emailOk?"<b>verificado</b>":"<b>não verificado</b>"}</span></div>
-      ${verificado()
-        ? `<div class="note good compacta" style="margin-bottom:0">✓ Conta verificada — pode votar.${S.ultimaValidacao ? " Última validação: " + S.ultimaValidacao + "." : ""}</div>`
-        : `<div class="note warn compacta" style="margin-bottom:0">🔒 Para votar, confirme seu <b>e-mail</b>.</div>`}
-      <div style="display:grid;gap:10px;margin-top:14px">
-        <button class="btn ${verificado()?"ghost":""}" onclick="ir('verificar')">
-          ${verificado() ? "Revalidar / trocar celular ou e-mail" : "Verificar minha conta"}</button>
-      </div>
-      <div class="status-line"><span class="dot wait"></span>
-        <span style="flex:1">${regiaoCadastrada()
-          ? `Sua região: <b>${esc(regiaoCadastrada().municipio)}/${esc(regiaoCadastrada().uf)}</b>`
-          : `Região não informada — <b>${rotuloAmostra()}</b>`}</span></div>
-      ${bannerRegiaoHTML()}
-      <p class="fonte">1 CPF = 1 e-mail = 1 celular, sem repetir.</p>
-    </div>
-    <h2>Seus votos e comprovantes</h2>
-    ${votadas.length ? votadas.map(p => `
-      <div class="card">
-        <b>${p.titulo}</b>
-        <p class="muted" style="margin:6px 0">Você votou
-          <b>${S.votos[p.id]==="favor" ? "✓ A FAVOR" : "✕ CONTRA"}</b></p>
-        <div class="hash">${(S.comprovantes && S.comprovantes[p.id]) || hashDemo(p.id + S.votos[p.id])}</div>
-        <p class="small muted" style="margin:0">Comprovante sem mostrar quem você é — identidade e voto separados.</p>
-      </div>`).join("")
+    <p class="muted small subtitulo">Suas pautas votadas e comprovantes, nas três esferas. Voto registrado não some daqui.</p>
+    ${verificado() ? "" : travaVoto()}
+    ${votadas.length
+      ? grupo("federal", "Meu país") + grupo("estadual", "Meu estado") +
+        grupo("municipal", "Minha cidade")
       : `<div class="card"><p class="muted" style="margin:0">Você ainda não votou em nenhuma pauta.</p>
-         <div style="margin-top:12px"><button class="btn" onclick="ir('votar')">Ver pautas da semana</button></div></div>`}
-    <p class="small muted">Seu voto é secreto — nem a gente sabe.</p>
-    ${rodapeLegal()}
-    `;
+         <div style="margin-top:12px"><button class="btn" onclick="ir('votar')">Ver pautas abertas</button></div></div>`}
+    <p class="small muted">Seu voto é secreto — nem a gente sabe.
+      Conta e região ficam na engrenagem, no topo.</p>
+    <button class="btn gold block" onclick="compartilhar()">Compartilhar o espelho</button>
+    ${rodapeLegal()}`;
 };
 
 /* Sem servidor não há cadastro nem código: a tela diz isso e só
@@ -2638,9 +3682,15 @@ TELAS.verificar = () => {
 /* Região nova: filtros e telas voltam a abrir nela. */
 function aplicarRegiaoNova(uf, municipio){
   S.regiao = { uf, municipio }; S.regiaoDefinida = true; salvar();
-  cidadeSel = null; estadoAmostra = false; bancadaAmostra = false;
-  observatorio = null; observatorioModo = "minha";
+  cidadeSel = null;
+  observatorio = null; filtroObservatorio = { area: "todas", ordem: "valor-desc" };
   filtroPautas.local = "minha-regiao";
+  votosPoliticos = { estadual:undefined, municipal:undefined };
+  mostrarTodosPoliticos = false;
+  if(ONLINE){
+    carregarPautasOnline();
+    carregarVotosPoliticosRegiao();
+  }
 }
 function salvarRegiaoLocal(prefixo){
   const uf = document.querySelector("#" + prefixo + "Uf").value;
@@ -2718,7 +3768,7 @@ function telaContaReal(){
     <h1>Sua conta</h1>
     ${conta.podeVotar
       ? `<div class="note good" style="margin-top:0">✓ E-mail confirmado. Você já pode votar.
-           <div style="margin-top:12px"><button class="btn" onclick="pilha=[];ir('votar')">Ir votar</button></div></div>`
+           <div style="margin-top:12px"><button class="btn" onclick="ir('votar')">Ir votar</button></div></div>`
       : `<div class="note warn" style="margin-top:0">🔒 Para votar, falta confirmar seu <b>e-mail</b>.
            ${conta.revalidacaoVencida ? "Sua confirmação venceu (revalidação a cada 6 meses) — confirme seu e-mail de novo para voltar a votar." : ""}
            Você pode ler tudo — só não vota ainda.</div>`}
@@ -2867,14 +3917,14 @@ TELAS.sobre = () => {
       <p><b>O que é:</b> o Exército do Povo é um aplicativo cívico gratuito.
         O povo vota nas pautas antes das assembleias (Câmara e Senado, assembleia
         do seu estado e câmara da sua cidade) e depois compara, um por um,
-        com o voto oficial de cada político. É o <b>Espelho do Povo</b>.
+        com o voto oficial de cada político — o <b>Espelho do Povo</b>, dentro de cada pauta e de cada ficha.
         Estado e cidade seguem a região que você cadastrou; sem região
         cadastrada, o app convida você a informar a sua — nenhuma cidade
         fixa aparece como se fosse a sua.</p>
       <p><b>O que não é:</b> não é partido, não é eleição oficial, não substitui
         o voto na urna, não pede dinheiro, não convoca ato e não tem ligação com
         partido, candidato ou órgão de governo. Também não recebe denúncia:
-        a aba <b>Canais oficiais</b> só ensina o caminho oficial.</p>
+        a tela <b>Canais oficiais</b> (no rodapé) só ensina o caminho oficial.</p>
       <p><b>De onde vêm os números:</b> só de fonte oficial (Câmara, Senado,
         assembleias estaduais, câmaras municipais, TSE, Portal da Transparência/CGU, PNCP, Receita Federal),
         sempre com link para a fonte e data de consulta. Dado sem fonte não entra,
@@ -2984,7 +4034,7 @@ TELAS.termos = () => {
       <p><b>Conduta:</b> conta falsa, robô ou tentativa de votar duas vezes
         perde o direito de votar.</p>
       <p><b>O que o app não é:</b> não é partido, não pede dinheiro, não convoca
-        ato e não recebe denúncia — a aba Canais oficiais ensina o caminho oficial.</p>
+        ato e não recebe denúncia — a tela Canais oficiais, no rodapé, ensina o caminho oficial.</p>
       <p class="fonte">${VERSAO_LEGAL}. Texto em linguagem de povo, em revisão
         jurídica antes do lançamento oficial. Dúvidas:
         <a href="mailto:${EMAIL_CORRECAO}">${EMAIL_CORRECAO}</a></p>
@@ -3018,7 +4068,7 @@ TELAS.metodologia = () => {
       <p><b>Placar do povo:</b> com menos de ${MIN_PLACAR} votos verificados,
         mostramos só a contagem absoluta e "ainda não há placar" — sem percentual,
         sem barra e sem dizer quem está na frente. ${AVISO_PLACAR}
-        Pauta encerrada sai do Votar e fica no arquivo do Espelho, com o
+        Pauta encerrada fica no arquivo (Votar → Refinar → Encerradas), com o
         resultado oficial e o placar congelado.</p>
       <p><b>Observatório:</b> gastos da prefeitura da sua cidade só com número
         oficial, documento e fonte; sem dado da sua cidade, vazio honesto
@@ -3066,25 +4116,24 @@ async function enviarCorrecao(){
 }
 
 /* ---------- abertura ---------- */
-/* Atualização sozinha (28/12/2026): o navegador confere o sw.js sem
-   cache HTTP a cada abertura e ao voltar para a aba; quando a versão
-   nova assume o controle, a página recarrega UMA vez — sem a pessoa
-   fechar aba nem limpar cache. Na primeira instalação não recarrega. */
+/* Service worker sem recarregar no meio do uso (reorganização
+   29/12/2026): a página é rede-primeiro, então a versão nova entra
+   na próxima abertura; trocar o controlador NÃO recarrega a tela
+   em que a pessoa está. */
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
-  const tinhaControlador = !!navigator.serviceWorker.controller;
-  let recarregou = false;
-  navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if(tinhaControlador && !recarregou){ recarregou = true; location.reload(); }
-  });
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" })
-    .then(reg => {
-      reg.update().catch(()=>{});
-      document.addEventListener("visibilitychange", () => {
-        if(document.visibilityState === "visible") reg.update().catch(()=>{});
-      });
-    }).catch(()=>{});
+    .then(reg => { reg.update().catch(()=>{}); }).catch(()=>{});
 }
-detectarBackend().finally(() => ir(S.entrou ? "inicio" : "abertura"));
+/* Primeira tela desenhada antes de qualquer chamada: rota do
+   endereço manda (recarregar mantém a tela); sem rota, quem já
+   entrou cai em Votar e quem não entrou vê a abertura. O backend
+   carrega em segundo plano e só redesenha a tela atual, com a
+   rolagem preservada. */
+const rotaInicial = rotaDoHash(
+  typeof location !== "undefined" ? location.hash : "");
+if(rotaInicial) renderizar(rotaInicial.tela, rotaInicial.arg, false);
+else renderizar(S.entrou ? "votar" : "abertura", null, false);
+detectarBackend().then(() => redesenharAtual());
 
 </script>
 </body>

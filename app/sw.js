@@ -10,11 +10,13 @@
      atualização em segundo plano (stale-while-revalidate).
    - /api nunca vai para o cache: placar e conta são sempre ao vivo.
    - install com skipWaiting + activate com clients.claim: a versão
-     nova assume sem fechar aba; o app recarrega uma vez ao trocar o
-     controlador (ver registro em app.js).
+     nova assume sem fechar aba, mas o app NÃO recarrega no meio do
+     uso (reorganização 29/12/2026): como a página é rede-primeiro,
+     a versão nova entra na próxima abertura, sem jogar a pessoa
+     para a tela inicial.
    Ao mudar este arquivo, o navegador detecta a troca e instala a
    versão nova; o nome do cache sobe junto para apagar o antigo. */
-const CACHE = "exercito-do-povo-v3";
+const CACHE = "exercito-do-povo-v4";
 const ARQUIVOS = [
   ".", "index.html", "styles.css", "app.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"

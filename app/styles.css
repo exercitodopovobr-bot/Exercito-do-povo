@@ -33,11 +33,6 @@ body{
   clip-path:polygon(0 0,100% 0,100% 58%,50% 100%,0 58%);
   padding-bottom:10px;
 }
-.demo-dot{width:11px;height:11px;border-radius:50%;background:var(--gold);flex:none}
-#demoBanner{
-  background:var(--gold);color:var(--navy);font-weight:700;font-size:11.5px;
-  text-align:center;padding:6px 10px;letter-spacing:.3px;
-}
 #view{flex:1;padding:20px 18px 110px;outline:none}
 h1{font-size:30px;color:var(--navy);margin:2px 0 16px;line-height:1.15}
 h2{font-size:20px;color:var(--navy);margin:26px 0 12px}
@@ -215,7 +210,6 @@ input.code{letter-spacing:8px;text-align:center;font-size:24px;font-weight:800}
 .texto-longo p{margin-bottom:12px}
 .texto-longo li{line-height:1.5;margin-bottom:8px}
 textarea{width:100%;padding:14px;border:1.5px solid #cfc8b8;border-radius:12px;font-size:16px;font-family:inherit;background:#fff;min-height:110px}
-#demoBanner.online{background:var(--green);color:#fff}
 
 /* 28/12/2026: acessibilidade, filtros, observatório, consentimento */
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
@@ -233,7 +227,6 @@ select{width:100%;padding:14px;border:1.5px solid #cfc8b8;border-radius:12px;
 .consent input{width:22px;height:22px;flex:none;margin-top:2px}
 .linklike{background:none;border:none;padding:0;font:inherit;font-weight:700;
   color:var(--navy2);text-decoration:underline;cursor:pointer}
-#demoBanner{line-height:1.45;font-size:12.5px}
 #tabbar button{font-size:10.5px;line-height:1.15}
 .mensal-linha{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13.5px}
 .mensal-mes{width:74px;flex:none;color:var(--muted);font-weight:700}
@@ -242,3 +235,108 @@ select{width:100%;padding:14px;border:1.5px solid #cfc8b8;border-radius:12px;
 .mensal-valor{flex:none;font-weight:700;color:var(--navy);white-space:nowrap}
 .texto-longo ul{margin:0 0 12px;padding-left:22px}
 .texto-longo h3{margin-top:18px}
+
+/* 28/12/2026 — layout enxuto (print da Sabrina): conteúdo primeiro,
+   banner sem corte, um seletor só, menos texto e repetição.
+   O cabeçalho inteiro (topo + faixa) é fixo: a faixa nunca fica
+   metade escondida atrás do topo ao rolar. */
+#cabecalho{position:sticky;top:0;z-index:20}
+#topbar{position:static;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));gap:10px}
+.brand{gap:10px;min-width:0}
+.brand strong{font-size:17px;white-space:nowrap}
+.brand small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shield{width:34px;height:38px;font-size:17px;padding-bottom:8px}
+#backBtn{font-size:22px;padding:4px 8px 4px 0;min-width:40px;min-height:40px}
+#view{padding:14px 16px 96px}
+h1{font-size:24px;margin:0 0 10px}
+h2{font-size:18px;margin:20px 0 10px}
+h3{font-size:16px}
+p{line-height:1.45}
+.subtitulo{margin:0 0 12px}
+.card{padding:14px;margin-bottom:10px;border-radius:14px}
+.note{padding:12px 14px;margin:10px 0;border-radius:12px;font-size:14.5px;line-height:1.45}
+.note.compacta{margin-top:0}
+.acoes-linha{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.acoes-linha .btn{flex:1;min-width:140px}
+.btn{padding:12px 18px;font-size:15.5px;min-height:48px;border-radius:12px}
+.btn-voltar{min-height:44px;padding:9px 16px}
+.btn-vote{padding:18px 10px;font-size:18px}
+.vote-grid{gap:12px;margin:12px 0 10px}
+.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px 6px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 14px;font-size:13.5px;min-height:42px;white-space:nowrap}
+.tag{font-size:11px;padding:3px 9px}
+.avatar{width:40px;height:40px;font-size:19px}
+.qmark{width:40px;height:40px;font-size:19px}
+.cta-navy{padding:16px;margin-bottom:10px;border-radius:14px}
+.cta-navy strong{font-size:18px;margin-bottom:2px}
+.cta-gold{padding:13px 14px;margin-bottom:10px;gap:12px;border-radius:14px}
+.cta-gold b{font-size:16.5px;color:var(--navy)}
+.esfera-card{display:flex;align-items:center;gap:12px;min-height:64px}
+.esfera-card b{font-size:17px;color:var(--navy)}
+.pessoa-card{min-height:60px}
+.pauta-card h3{margin:8px 0 4px;font-size:17px;line-height:1.3}
+.pauta-card .meta{margin:0}
+.pauta-card .fonte{margin-top:6px}
+.pauta-card .btn{margin-top:10px}
+.ja-votou{color:var(--green)}
+.fonte{margin-top:8px}
+label.field{margin:12px 0 5px;font-size:14px}
+input[type=text],input[type=email],input[type=tel],select,.busca{padding:12px;font-size:16px}
+.filtros label.field{margin-top:8px}
+#listaPautas{margin-top:12px}
+.steps li,.doc-step{padding:13px 14px 13px 56px;margin-bottom:10px}
+.steps li::before,.doc-step::before{left:13px;top:12px;width:30px;height:30px}
+.selo{padding:14px;font-size:17px}
+.kv{gap:10px;margin:12px 0}
+.splash{padding:26px 8px 6px}
+.splash .shield{width:72px;height:80px;font-size:36px;margin-bottom:16px;padding-bottom:18px}
+.splash h1{font-size:32px}
+.splash .slogan{font-size:18px}
+#tabbar button{padding:6px 0 8px}
+#tabbar .ic{width:34px;height:34px;font-size:17px}
+#toast{bottom:92px}
+.voto-row{padding:11px 14px;margin-bottom:8px}
+.status-line{padding:8px 0}
+.rodape-legal{margin:20px 0 4px}
+@media (min-width:560px){ #view{padding-top:18px} }
+
+button.card.row,button.card.esfera-card{display:flex;align-items:center;gap:12px}
+
+/* Dinheiro: 3 categorias expansíveis, nome grande e chevron */
+.categoria-dinheiro{min-height:64px;margin-bottom:10px}
+.categoria-dinheiro b{font-size:17px;color:var(--navy)}
+.categoria-dinheiro .chev{font-size:22px;color:var(--navy);flex:none}
+.categoria-dinheiro-conteudo{margin:2px 0 18px}
+
+/* Pauta em linguagem simples + Espelho das três esferas */
+.codigo-oficial{margin:2px 0 0;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.2px}
+.explicacao p{margin:10px 0 0;line-height:1.45}
+.explicacao p:first-child{margin-top:0}
+.ementa-oficial{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.ementa-oficial summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.ementa-oficial p{margin:8px 0 0;color:var(--muted);line-height:1.45}
+
+/* Reorganização 29/12/2026: 4 destinos, engrenagem, hierarquia */
+#tabbar{grid-template-columns:repeat(4,1fr)}
+#tabbar button{min-height:58px;font-size:12px;padding:6px 0 8px}
+#tabbar .ic{width:36px;height:36px}
+#contaBtn{background:none;border:none;color:#fff;font-size:21px;cursor:pointer;
+  min-width:44px;min-height:44px;padding:4px;flex:none}
+.chip{min-height:44px}
+.rodape-legal button{padding:10px 6px;min-height:44px}
+.avatar{font-weight:800;font-size:15px;letter-spacing:.4px}
+.avatar-grande{width:60px;height:60px;font-size:22px}
+button.card{transition:border-color .15s, box-shadow .15s}
+button.card:active{border-color:var(--gold);box-shadow:0 2px 10px rgba(10,42,68,.12)}
+.pauta-destaque{border-left:6px solid var(--gold);padding:16px}
+.pauta-destaque h3{font-size:19px}
+.pauta-compacta{padding:12px 14px;background:#fbf9f3}
+.pauta-compacta h3{font-size:15.5px}
+.refino{margin:10px 0 4px}
+.refino summary{cursor:pointer;font-weight:700;color:var(--navy);
+  padding:12px 2px;min-height:44px}
+.selo-ficha{background:var(--gold-soft);border-color:#ecd9a8}
+.selo-ficha h3{color:#8a6408}
+#listaPoliticos{margin-top:12px}
