@@ -84,6 +84,45 @@ def normalizar_nome(valor) -> str:
     return re.sub(r"\s+", " ", texto.upper()).strip()
 
 
+# Tema da emenda = campo oficial "funcao" do Portal. Vazio (ou o
+# "Sem informação" do próprio arquivo) nunca vira tema inventado:
+# entra neste rótulo, para a soma continuar fechando com o total.
+TEMA_NAO_INFORMADO = "Tema não informado no arquivo oficial"
+
+
+def tema_da_emenda(dados) -> str:
+    tema = str((dados or {}).get("funcao") or "").strip()
+    if not tema or normalizar_nome(tema) == "SEM INFORMACAO":
+        return TEMA_NAO_INFORMADO
+    return tema
+
+
+def por_tema_das_emendas(emendas) -> list:
+    """Soma emendas por tema (funcao oficial), maior valorPago primeiro.
+
+    Compartilhado pela ficha do político e pelos rankings de autor do
+    resumo (resumo.py importa daqui para não duplicar a regra do tema
+    vazio). Cada item: tema, emendas, valorEmpenhado, valorPago."""
+    por_tema = {}
+    for dados in emendas:
+        tema = tema_da_emenda(dados)
+        agregado = por_tema.setdefault(tema, {
+            "tema": tema, "emendas": 0,
+            "valorEmpenhado": 0.0, "valorPago": 0.0})
+        agregado["emendas"] += 1
+        for campo in ("valorEmpenhado", "valorPago"):
+            valor = numero_br(dados.get(campo))
+            if valor is not None:
+                agregado[campo] += valor
+    lista = [{**agregado,
+              "valorEmpenhado": round(agregado["valorEmpenhado"], 2),
+              "valorPago": round(agregado["valorPago"], 2)}
+             for agregado in por_tema.values()]
+    lista.sort(key=lambda x: (-x["valorPago"], -x["valorEmpenhado"],
+                              x["tema"]))
+    return lista
+
+
 def _candidato_tse(banco, politico):
     """Registro do TSE do exibido: urna normalizada + UF + cargo, único.
     Sem unicidade, devolve None (não chuta pessoa)."""
@@ -128,6 +167,7 @@ def _emendas_do_politico(banco, politico, candidato):
         return {
             "localizadas": 0,
             "periodoBase": periodo,
+            "porTema": [],
             "aviso": ("Sem emenda localizada nesta base"
                       + (f" (emendas coletadas de {periodo})" if periodo else "")
                       + ". Emenda parlamentar só existe para quem já "
@@ -140,6 +180,7 @@ def _emendas_do_politico(banco, politico, candidato):
         return {
             "localizadas": 0,
             "periodoBase": periodo,
+            "porTema": [],
             "aviso": ("Há emendas com este nome de autor, mas com códigos "
                       "de autor diferentes no arquivo oficial — sem "
                       "certeza de que são da mesma pessoa, nada é "
@@ -170,6 +211,9 @@ def _emendas_do_politico(banco, politico, candidato):
             numero_br(d.get("valorEmpenhado")) or 0.0 for d in emendas), 2),
         "totalPago": round(sum(
             numero_br(d.get("valorPago")) or 0.0 for d in emendas), 2),
+        # Tema = funcao oficial; vazio entra como TEMA_NAO_INFORMADO
+        # (ver por_tema_das_emendas), nunca como tema chutado.
+        "porTema": por_tema_das_emendas(emendas),
         "maiores": [{
             "codigo": d.get("codigoEmenda"),
             "ano": d.get("ano"),

@@ -17,16 +17,19 @@ guardados, rotuladas como soma do que foi coletado até agora.
 from __future__ import annotations
 
 import json
+import re
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
 from .base import Banco, agora_iso, numero_br
 from .esferas import status_assembleias, status_municipios
-from .fichas import agregar_fichas
+from .fichas import agregar_fichas, por_tema_das_emendas
 from .observatorio import LIMITACOES as LIMITACOES_OBSERVATORIO
 from .observatorio import PREFEITURAS, agregar_observatorio
 from .pautas import (TAMANHO_PAGINA, escrever_pautas, gerar_pautas,
                      nome_arquivo_pautas)
+from .votos_politicos import agregar_votos_estadual, agregar_votos_municipal
 
 
 def _item(registro):
@@ -47,7 +50,67 @@ def _secao(banco, fonte, tipo, limite=20, aviso_vazio=None):
     return secao
 
 
+# Tipo do autor da emenda, para separar político individual de
+# comissão/bancada/relator na tela Dinheiro (29/12/2026: o ranking
+# misturado era dominado por "COM. DA SAUDE" e nenhum político
+# individual aparecia). A chave interna é minúscula sem acento; o
+# rótulo que vai para o app é o legível da direita.
+ROTULOS_TIPO_AUTOR = {
+    "individual": "Individual",
+    "comissao": "Comissão",
+    "bancada": "Bancada",
+    "relator": "Relator",
+    "outro": "Outro",
+}
+
+
+def _sem_acento_maiusculo(valor) -> str:
+    texto = unicodedata.normalize("NFKD", str(valor or ""))
+    texto = "".join(c for c in texto if not unicodedata.combining(c))
+    return texto.upper()
+
+
+def classificar_tipo_autor(tipo_emenda, nome_autor=None) -> str:
+    """Classifica UMA emenda pelo tipo do autor: individual, comissao,
+    bancada, relator ou outro.
+
+    Fonte da verdade é o campo oficial tipoEmenda do Portal (ex.:
+    "Emenda Individual - Transferências com Finalidade Definida",
+    "Emenda de Comissão", "Emenda de Bancada", "Emenda de Relator";
+    a API também traz só "Individual"), normalizado sem acento/caixa.
+    Tipo presente mas sem palavra conhecida — ou com mais de uma
+    (ambíguo) — é "outro": nunca chute, e o nome NÃO é consultado
+    nesse caso. O padrão de nome (prefixo "COM."/"COMISSÃO" =
+    comissão, prefixo "BANCADA" = bancada) só entra como fallback
+    quando tipoEmenda está ausente (None/vazio); sem tipo e sem esse
+    padrão, "outro" — inclusive autor com nome de pessoa, que sem o
+    campo oficial não é confirmado como individual."""
+    tipo = str(tipo_emenda or "").strip()
+    if tipo:
+        palavras = set(re.sub(r"[^A-Z0-9]+", " ",
+                              _sem_acento_maiusculo(tipo)).split())
+        achados = [chave for chave, palavra in (
+            ("individual", "INDIVIDUAL"), ("comissao", "COMISSAO"),
+            ("bancada", "BANCADA"), ("relator", "RELATOR"))
+            if palavra in palavras]
+        return achados[0] if len(achados) == 1 else "outro"
+    nome = re.sub(r"\s+", " ", _sem_acento_maiusculo(nome_autor)).strip()
+    if nome.startswith("COM.") or re.match(r"COMISSAO(\s|$)", nome):
+        return "comissao"
+    if re.match(r"BANCADA(\s|$)", nome):
+        return "bancada"
+    return "outro"
+
+
 def _emendas_agregadas(banco):
+    # Desenho dos rankings separados (porPolitico/porComissaoBancada):
+    # agregação por (autor, tipoAutor), classificando emenda a emenda.
+    # Um mesmo nome com tipos diferentes aparece uma vez em cada
+    # ranking, só com a soma das emendas daquele tipo — rótulo
+    # "predominante" atribuiria dinheiro de comissão a político (ou o
+    # contrário). Autor "outro" (sem tipo confirmado) fica fora dos
+    # dois rankings separados e continua só no porAutor misturado,
+    # que segue existindo por compatibilidade.
     emendas = banco.buscar("transparencia", "emenda", limite=100_000)
 
     def novo_agregado():
@@ -55,6 +118,9 @@ def _emendas_agregadas(banco):
                 "valorLiquidado": 0.0, "valorPago": 0.0}
 
     por_autor = defaultdict(novo_agregado)
+    # (autor, tipoAutor) para os rankings separados; guarda as emendas
+    # do grupo para o porTema reusar a regra de fichas.py.
+    por_autor_tipo = {}
     por_uf = defaultdict(novo_agregado)
     por_municipio = defaultdict(novo_agregado)
     origens = Counter()
@@ -86,6 +152,25 @@ def _emendas_agregadas(banco):
                 valor = numero_br(dados.get(campo))
                 if valor is not None:
                     agregado[campo] += valor
+        tipo_autor = classificar_tipo_autor(dados.get("tipoEmenda"), autor)
+        grupo = por_autor_tipo.setdefault((str(autor), tipo_autor), {
+            "emendas": 0, "valorEmpenhado": 0.0, "valorPago": 0.0,
+            "codigosAutor": {}, "anos": Counter(), "dados": []})
+        grupo["emendas"] += 1
+        grupo["dados"].append(dados)
+        if dados.get("ano"):
+            grupo["anos"][dados["ano"]] += 1
+        codigo_autor = dados.get("codigoAutor")
+        if codigo_autor not in (None, ""):
+            # Único = um só código distinto no grupo; guarda o valor
+            # como veio do arquivo (texto no download, pode vir
+            # número da API).
+            grupo["codigosAutor"].setdefault(str(codigo_autor),
+                                             codigo_autor)
+        for campo in ("valorEmpenhado", "valorPago"):
+            valor = numero_br(dados.get(campo))
+            if valor is not None:
+                grupo[campo] += valor
 
     def lista_ordenada(mapa, campo_nome):
         lista = [{campo_nome: nome,
@@ -95,6 +180,40 @@ def _emendas_agregadas(banco):
                  for nome, valores in mapa.items()]
         lista.sort(key=lambda x: x["valorPago"], reverse=True)
         return lista[:50]
+
+    def ranking_autores(tipos, limite):
+        """Ranking separado por tipo de autor, maior valorPago primeiro.
+
+        Cada item: autor, tipoAutor (rótulo legível), codigoAutor (só
+        quando o grupo tem um único código no arquivo; senão None),
+        emendas, valorEmpenhado, valorPago, anos {ano: qtd} e porTema
+        [{tema, emendas, valorPago}] desc (tema = funcao oficial;
+        vazio = "Tema não informado no arquivo oficial")."""
+        lista = []
+        for (autor, tipo_autor), grupo in por_autor_tipo.items():
+            if tipo_autor not in tipos:
+                continue
+            codigos = grupo["codigosAutor"]
+            lista.append({
+                "autor": autor,
+                "tipoAutor": ROTULOS_TIPO_AUTOR[tipo_autor],
+                "codigoAutor": (next(iter(codigos.values()))
+                                if len(codigos) == 1 else None),
+                "emendas": grupo["emendas"],
+                "valorEmpenhado": round(grupo["valorEmpenhado"], 2),
+                "valorPago": round(grupo["valorPago"], 2),
+                "anos": {str(ano): qtd for ano, qtd
+                         in sorted(grupo["anos"].items(),
+                                   key=lambda par: str(par[0]))},
+                "porTema": [{"tema": tema["tema"],
+                             "emendas": tema["emendas"],
+                             "valorPago": tema["valorPago"]}
+                            for tema in por_tema_das_emendas(
+                                grupo["dados"])],
+            })
+        lista.sort(key=lambda x: (-x["valorPago"], -x["valorEmpenhado"],
+                                  x["autor"], x["tipoAutor"]))
+        return lista[:limite]
 
     # Rótulo da fonte que de fato alimentou estes números — API com
     # chave e download oficial nunca se misturam sem dizer qual foi.
@@ -129,6 +248,14 @@ def _emendas_agregadas(banco):
             "autor": d.get("nomeAutor") or d.get("autor"),
             "ano": d.get("ano"),
             "tipo": d.get("tipoEmenda"),
+            # tipoAutor legível (Individual/Comissão/Bancada/Relator/
+            # Outro) e funcao = tema oficial da emenda (None quando o
+            # arquivo não traz — nunca tema chutado).
+            "tipoAutor": ROTULOS_TIPO_AUTOR[classificar_tipo_autor(
+                d.get("tipoEmenda"),
+                d.get("nomeAutor") or d.get("autor"))],
+            "funcao": (str(d["funcao"]).strip()
+                       if str(d.get("funcao") or "").strip() else None),
             "municipio": d.get("municipio"),
             "uf": d.get("uf"),
             "valorPago": numero_br(d.get("valorPago")),
@@ -143,8 +270,19 @@ def _emendas_agregadas(banco):
                        "Por município só entra emenda com cidade única "
                        "identificada no dado oficial; a maior parte do "
                        "arquivo é \"Múltiplo\" ou \"Sem informação\" e "
-                       "não é atribuída a cidade nenhuma."),
+                       "não é atribuída a cidade nenhuma. "
+                       "porPolitico só traz autor de emenda individual "
+                       "confirmada pelo tipo oficial da emenda; "
+                       "comissão, bancada e relator vão separados em "
+                       "porComissaoBancada, rotulados. Nome com tipos "
+                       "diferentes aparece em cada ranking só com a "
+                       "soma daquele tipo; autor sem tipo confirmado "
+                       "(\"Outro\") fica fora dos dois rankings "
+                       "separados e continua só em porAutor."),
         "porAutor": lista_ordenada(por_autor, "autor"),
+        "porPolitico": ranking_autores({"individual"}, 50),
+        "porComissaoBancada": ranking_autores(
+            {"comissao", "bancada", "relator"}, 20),
         "porUf": lista_ordenada(por_uf, "uf"),
         "porMunicipio": lista_ordenada(por_municipio, "municipio"),
     }
@@ -365,6 +503,40 @@ def _pautas_resumo(banco, esfera=None):
     }
 
 
+def _votos_politicos_resumo(banco, esfera):
+    """Seção de votos nominais estadual/municipal do resumo.
+
+    Sem coleta, o bloco vem nulo com o aviso honesto e a fonte
+    oficial — nunca voto inventado nem dado de outro lugar."""
+    if esfera == "estadual":
+        bloco = agregar_votos_estadual(banco)
+        if bloco:
+            return {"votosDeputadosEstaduaisParana": bloco}
+        return {"votosDeputadosEstaduaisParana": None,
+                "avisoVotosEstaduais": (
+                    "nenhum voto nominal de deputado estadual coletado "
+                    "ainda — a ALEP publica planilhas oficiais por "
+                    "sessão no Controle de Votações, sem listagem "
+                    "estruturada das sessões recentes; o robô coleta "
+                    "as planilhas configuradas "
+                    "(ALEP_VOTACOES_ZIP_URLS). Fonte: "
+                    "https://transparencia.assembleia.pr.leg.br/"
+                    "plenario/controle-de-votacao")}
+    if esfera == "municipal":
+        bloco = agregar_votos_municipal(banco)
+        if bloco:
+            return {"votosVereadoresMaringa": bloco}
+        return {"votosVereadoresMaringa": None,
+                "avisoVotosMunicipais": (
+                    "nenhum voto nominal de vereador de Maringá "
+                    "coletado ainda — o SAPL publica registrovotacao "
+                    "e votoparlamentar; rode: python3 robo.py "
+                    "municipal. Paiçandu segue sem fonte aberta "
+                    "coletável (vazio honesto, "
+                    "https://cmpaicandu.pr.gov.br).")}
+    return {}
+
+
 def nome_arquivo_resumo(esfera: str = None) -> str:
     return f"resumo-{esfera}.json" if esfera else "resumo.json"
 
@@ -403,9 +575,8 @@ def gerar_resumo(banco: Banco, coletores, esfera: str = None, env=None) -> dict:
         pautas["proposicoesEstaduaisParana"] = _secao(
             banco, "alep", "proposicao_estadual",
             aviso_vazio=("nenhuma pauta estadual coletada ainda — o robô "
-                         "coleta da API de Dados Abertos da ALEP "
-                         "(transparencia.assembleia.pr.leg.br/servicos/"
-                         "dados-abertos); rode: python3 robo.py estadual"))
+                         "coleta do webservice oficial de proposições "
+                         "da ALEP; rode: python3 robo.py estadual"))
     if quer("municipal"):
         pautas["materiasMunicipaisMaringa"] = _secao(
             banco, "maringa", "materia_municipal",
@@ -475,6 +646,10 @@ def gerar_resumo(banco: Banco, coletores, esfera: str = None, env=None) -> dict:
         }
     resumo["parlamentares"] = parlamentares
     resumo["pautasVotacao"] = _pautas_resumo(banco, esfera)
+    if quer("estadual"):
+        resumo.update(_votos_politicos_resumo(banco, "estadual"))
+    if quer("municipal"):
+        resumo.update(_votos_politicos_resumo(banco, "municipal"))
     if quer("municipal"):
         resumo["observatorio"] = _observatorio(banco)
     if quer("federal"):

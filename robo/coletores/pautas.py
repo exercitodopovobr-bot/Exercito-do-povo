@@ -32,6 +32,7 @@ import json
 from pathlib import Path
 
 from .base import Banco, agora_iso
+from .linguagem import explicar_pauta
 
 TAMANHO_PAGINA = 50
 
@@ -45,16 +46,15 @@ LIMITACOES = {
         "dessas janelas/tetos não aparece — volume e corte ficam "
         "registrados no status/avisos da coleta."),
     "estadual": (
-        "ALEP: proposições da API de Dados Abertos (endpoint de listagem "
-        "ainda a confirmar na documentação — ver coletores/alep.py). "
-        "Nenhuma agenda de sessões/data de votação da ALEP foi "
-        "confirmada em 28/12/2026; data prevista só aparece se a fonte "
-        "mandar o campo."),
+        "ALEP: proposições do webservice oficial (ano atual e anterior; "
+        "tipos legislativos em tramitação até o teto ALEP_PAUTAS_LIMITE, "
+        "mais as proposições das votações nominais coletadas). Data "
+        "prevista só aparece se a fonte mandar o campo."),
     "municipalMaringa": (
-        "Maringá (SAPL): matérias paginadas até o teto "
-        "(SAPL_PAGINAS_MATERIAS) + sessões/ordem do dia em melhor "
-        "esforço; se a ordem do dia não responder nessa instalação, a "
-        "pauta sai da matéria em tramitação, sem data prevista."),
+        "Maringá (SAPL): matérias legislativas em tramitação dos "
+        "últimos 365 dias até o teto SAPL_PAUTAS_LIMITE, mais as "
+        "matérias das votações nominais coletadas; sessões/ordem do "
+        "dia dão a data prevista quando a fonte traz."),
     "municipalPaicandu": (
         "Paiçandu: nenhuma API/dado aberto legislativo localizado em "
         "28/12/2026 (portal via ingadigital) — vazio honesto, nada "
@@ -76,7 +76,9 @@ def _pauta(base, **campos):
     pauta = {
         "id": None, "esfera": None, "local": None, "casa": None,
         "titulo": None, "ementa": None, "tema": None, "autor": None,
-        "situacao": None, "emTramitacao": None,
+        "situacao": None, "situacaoOficial": None, "localAtual": None,
+        "resultadoOficial": None, "emTramitacao": None,
+        "tituloComum": None, "codigoOficial": None, "explicacao": None,
         "dataApresentacao": None, "dataVotacaoPrevista": None,
         "origem": None, "fonte": None, "linkOficial": None,
         "urlConsultada": None, "coletadoEm": None,
@@ -93,18 +95,81 @@ def _de_registro(registro, **campos):
         **campos)
 
 
+def _com_explicacao(pauta, **campos):
+    """Anexa título comum + explicação fiel à ementa oficial.
+
+    O título oficial/código continua guardado; quem exibe usa
+    tituloComum e mostra codigoOficial pequeno. Autor/situação que a
+    fonte não deu ficam ditos como não informados, nunca chutados."""
+    explicacao = explicar_pauta(
+        ementa=pauta.get("ementa"),
+        autor=pauta.get("autor"),
+        situacao_oficial=pauta.get("situacaoOficial") or pauta.get("situacao"),
+        local_atual=pauta.get("localAtual"),
+        data_prevista=pauta.get("dataVotacaoPrevista"),
+        em_tramitacao=pauta.get("emTramitacao"),
+        resultado=pauta.get("resultadoOficial"),
+        **campos)
+    pauta["explicacao"] = explicacao
+    pauta["tituloComum"] = explicacao["tituloComum"]
+    pauta["codigoOficial"] = explicacao["codigoOficial"]
+    if explicacao.get("ementaOficial"):
+        pauta["ementa"] = explicacao["ementaOficial"]
+    if not pauta.get("autor"):
+        pauta["autor"] = explicacao["autor"]
+    return pauta
+
+
+def _campo_aninhado(objeto, chaves):
+    if isinstance(objeto, dict):
+        for chave in chaves:
+            valor = objeto.get(chave)
+            if isinstance(valor, str) and valor.strip():
+                return valor.strip()
+        for valor in objeto.values():
+            achado = _campo_aninhado(valor, chaves)
+            if achado:
+                return achado
+    elif isinstance(objeto, list):
+        for valor in objeto:
+            achado = _campo_aninhado(valor, chaves)
+            if achado:
+                return achado
+    return None
+
+
 def _pautas_camara(banco):
+    detalhes = {str(r["dados"].get("id")): r["dados"] for r in
+                banco.buscar("camara", "proposicao_detalhe_camara",
+                             limite=100_000)}
+    autores = {str(r["dados"].get("id")): r["dados"] for r in
+               banco.buscar("camara", "autores_proposicao_camara",
+                            limite=100_000)}
     pautas = {}
     for r in banco.buscar("camara", "proposicao", limite=100_000):
         d = r["dados"]
-        pautas[str(d.get("id"))] = _de_registro(
+        detalhe = detalhes.get(str(d.get("id")), {})
+        autor = (autores.get(str(d.get("id")), {}) or {}).get("autor")
+        pauta = _de_registro(
             r, id=f"camara:{d.get('id')}", esfera="federal", local="Brasil",
             casa="Câmara dos Deputados",
             titulo=_titulo(d.get("siglaTipo"), d.get("numero"), d.get("ano")),
-            ementa=d.get("ementa"), tema=d.get("keywords"),
-            dataApresentacao=d.get("dataApresentacao"),
+            ementa=detalhe.get("ementa") or d.get("ementa"),
+            tema=detalhe.get("keywords") or d.get("keywords"),
+            autor=autor,
+            situacaoOficial=detalhe.get("situacao"),
+            localAtual=detalhe.get("localAtual"),
+            dataApresentacao=(detalhe.get("dataApresentacao")
+                              or d.get("dataApresentacao")),
             origem="proposicao_recente",
-            linkOficial=d.get("uri") or r["url"])
+            linkOficial=detalhe.get("urlInteiroTeor") or detalhe.get("uri")
+            or d.get("uri") or r["url"])
+        pautas[str(d.get("id"))] = _com_explicacao(
+            pauta, tipo=d.get("siglaTipo") or detalhe.get("descricaoTipo"),
+            numero=d.get("numero"), ano=d.get("ano"),
+            ementa_detalhada=(detalhe.get("ementaDetalhada")
+                              or d.get("ementaDetalhada")),
+            relacionada=detalhe.get("relacionada"))
     for r in banco.buscar("camara", "pauta_evento_camara", limite=100_000):
         d = r["dados"]
         prop = d.get("proposicao") or {}
@@ -114,17 +179,40 @@ def _pautas_camara(banco):
             # Agenda oficial enriquece a proposição com a data prevista.
             existente["dataVotacaoPrevista"] = d.get("dataHoraInicio")
             existente["origem"] = "agenda_oficial"
-            existente["situacao"] = d.get("situacaoItem") or existente["situacao"]
+            if d.get("situacaoItem"):
+                existente["situacaoOficial"] = d.get("situacaoItem")
+            detalhe = detalhes.get(chave, {})
+            _com_explicacao(
+                existente,
+                tipo=prop.get("siglaTipo") or detalhe.get("siglaTipo"),
+                numero=prop.get("numero") or detalhe.get("numero"),
+                ano=prop.get("ano") or detalhe.get("ano"),
+                ementa_detalhada=detalhe.get("ementaDetalhada"),
+                relacionada=detalhe.get("relacionada"))
         else:
-            pautas[chave] = _de_registro(
+            detalhe = detalhes.get(chave, {})
+            autor = (autores.get(chave, {}) or {}).get("autor")
+            pauta = _de_registro(
                 r, id=f"camara:{chave}", esfera="federal", local="Brasil",
                 casa="Câmara dos Deputados",
                 titulo=_titulo(prop.get("siglaTipo"), prop.get("numero"),
                                prop.get("ano"), d.get("titulo")),
-                ementa=prop.get("ementa"), situacao=d.get("situacaoItem"),
+                ementa=detalhe.get("ementa") or prop.get("ementa"),
+                tema=detalhe.get("keywords"), autor=autor,
+                situacaoOficial=d.get("situacaoItem") or detalhe.get("situacao"),
+                localAtual=detalhe.get("localAtual"),
+                dataApresentacao=detalhe.get("dataApresentacao"),
                 dataVotacaoPrevista=d.get("dataHoraInicio"),
                 origem="agenda_oficial",
-                linkOficial=prop.get("uri") or r["url"])
+                linkOficial=detalhe.get("urlInteiroTeor")
+                or detalhe.get("uri") or prop.get("uri") or r["url"])
+            pautas[chave] = _com_explicacao(
+                pauta, tipo=prop.get("siglaTipo") or detalhe.get("siglaTipo"),
+                numero=prop.get("numero") or detalhe.get("numero"),
+                ano=prop.get("ano") or detalhe.get("ano"),
+                titulo_oficial=d.get("titulo"),
+                ementa_detalhada=detalhe.get("ementaDetalhada"),
+                relacionada=detalhe.get("relacionada"))
     return list(pautas.values())
 
 
@@ -132,12 +220,17 @@ def _pautas_senado(banco):
     pautas = {}
     for r in banco.buscar("senado", "materia_senado", limite=100_000):
         d = r["dados"]
-        pautas[str(d.get("codigoMateria"))] = _de_registro(
+        pauta = _de_registro(
             r, id=f"senado:{d.get('codigoMateria')}", esfera="federal",
             local="Brasil", casa="Senado Federal",
             titulo=_titulo(d.get("sigla"), d.get("numero"), d.get("ano")),
             ementa=d.get("ementa"), autor=d.get("autor"),
+            situacaoOficial=d.get("situacao"),
+            localAtual=d.get("localAtual"),
             emTramitacao=True, origem="proposicao_em_tramitacao")
+        pautas[str(d.get("codigoMateria"))] = _com_explicacao(
+            pauta, tipo=d.get("sigla"), numero=d.get("numero"),
+            ano=d.get("ano"))
     for r in banco.buscar("senado", "pauta_agenda_senado", limite=100_000):
         d = r["dados"]
         chave = str(d.get("codigoMateria"))
@@ -147,13 +240,27 @@ def _pautas_senado(banco):
         if existente:
             existente["dataVotacaoPrevista"] = prevista
             existente["origem"] = "agenda_oficial"
+            _com_explicacao(
+                existente, tipo=d.get("sigla"), numero=d.get("numero"),
+                ano=d.get("ano"))
         else:
-            pautas[chave] = _de_registro(
-                r, id=f"senado:{chave}", esfera="federal", local="Brasil",
-                casa="Senado Federal",
+            original = d.get("original") or {}
+            pauta = _de_registro(
+                r, id=f"senado:{chave}", esfera="federal",
+                local="Brasil", casa="Senado Federal",
                 titulo=_titulo(d.get("sigla"), d.get("numero"), d.get("ano")),
                 ementa=d.get("ementa"), autor=d.get("autor"),
+                situacaoOficial=_campo_aninhado(original, [
+                    "DescricaoSituacaoMateria", "DescricaoSituacao",
+                    "SituacaoAtualMateria",
+                    "DescricaoIdentificacaoSituacao"]),
+                localAtual=_campo_aninhado(original, [
+                    "DescricaoLocalMateria", "LocalAtualMateria",
+                    "NomeLocalMateria", "SiglaLocalMateria"]),
                 dataVotacaoPrevista=prevista, origem="agenda_oficial")
+            pautas[chave] = _com_explicacao(
+                pauta, tipo=d.get("sigla"), numero=d.get("numero"),
+                ano=d.get("ano"))
     return list(pautas.values())
 
 
@@ -161,15 +268,21 @@ def _pautas_alep(banco):
     pautas = []
     for r in banco.buscar("alep", "proposicao_estadual", limite=100_000):
         d = r["dados"]
-        pautas.append(_de_registro(
+        pauta = _de_registro(
             r, id=f"alep:{r['chave']}", esfera="estadual", local="Paraná",
             casa="Assembleia Legislativa do Paraná (ALEP)",
-            titulo=_titulo("Proposição", d.get("numero"), d.get("ano")),
+            titulo=_titulo(d.get("tipoProposicao") or "Proposição",
+                           d.get("numero"), d.get("ano")),
             ementa=d.get("ementa"), tema=d.get("tema"), autor=d.get("autor"),
-            situacao=d.get("status") or d.get("localAtual"),
+            situacaoOficial=d.get("status"),
+            localAtual=d.get("localAtual"),
+            emTramitacao=(str(d.get("status") or "").upper() == "TRAMITANDO"),
             dataApresentacao=d.get("dataApresentacao"),
             dataVotacaoPrevista=d.get("dataVotacaoPrevista"),
-            origem="proposicao_em_tramitacao"))
+            origem="proposicao_em_tramitacao")
+        pautas.append(_com_explicacao(
+            pauta, tipo=d.get("tipoProposicao"), numero=d.get("numero"),
+            ano=d.get("ano")))
     return pautas
 
 
@@ -180,19 +293,61 @@ def _pautas_municipal(banco, fonte, local, casa):
         d = r["dados"]
         if d.get("materiaId") is not None and d.get("dataOrdem"):
             previstas[str(d["materiaId"])] = d["dataOrdem"]
+    tipos = {r["dados"].get("id"): r["dados"] for r in
+             banco.buscar(fonte, "tipo_materia_municipal", limite=100_000)}
+    autores = {}
+    for r in banco.buscar(fonte, "autoria_municipal", limite=100_000):
+        d = r["dados"]
+        if d.get("nomeAutor"):
+            autores.setdefault(d.get("materiaId"), []).append(
+                (0 if d.get("primeiroAutor") else 1, d["nomeAutor"]))
+    resultados = {r["dados"].get("id"): r["dados"].get("nome") for r in
+                  banco.buscar(fonte, "resultado_votacao_municipal",
+                               limite=100_000)}
+    # Resultado da votação nominal mais recente de cada matéria.
+    resultado_por_materia = {}
+    for r in banco.buscar(fonte, "votacao_municipal", limite=100_000):
+        d = r["dados"]
+        resultado = resultados.get(d.get("resultadoId"))
+        if d.get("materiaId") is None or not resultado:
+            continue
+        atual = resultado_por_materia.get(d["materiaId"])
+        if not atual or str(d.get("dataHora") or "") > atual[0]:
+            resultado_por_materia[d["materiaId"]] = (
+                str(d.get("dataHora") or ""), resultado)
     pautas = []
     for r in banco.buscar(fonte, "materia_municipal", limite=100_000):
         d = r["dados"]
         prevista = previstas.get(str(d.get("id")))
-        pautas.append(_de_registro(
+        tipo = tipos.get(d.get("tipo")) or {}
+        nomes_autores = [nome for _ordem, nome in
+                         sorted(autores.get(d.get("id"), []))]
+        resultado = resultado_por_materia.get(d.get("id"), (None, None))[1]
+        if not resultado and isinstance(d.get("resultado"), str):
+            resultado = d.get("resultado")
+        if not resultado and d.get("resultado") in resultados:
+            resultado = resultados[d.get("resultado")]
+        pauta = _de_registro(
             r, id=f"{fonte}:{r['chave']}", esfera="municipal", local=local,
             casa=casa,
-            titulo=_titulo("Matéria", d.get("numero"), d.get("ano")),
+            titulo=d.get("tituloOficial") or _titulo(
+                tipo.get("sigla") or "Matéria", d.get("numero"), d.get("ano")),
             ementa=d.get("ementa"), tema=d.get("tema"),
+            autor=", ".join(nomes_autores) if nomes_autores else None,
+            situacaoOficial=resultado,
+            resultadoOficial=(resultado if resultado in
+                              ("Aprovado", "Rejeitado") else None),
             emTramitacao=d.get("emTramitacao"),
             dataApresentacao=d.get("dataApresentacao"),
             dataVotacaoPrevista=prevista,
-            origem="agenda_oficial" if prevista else "proposicao_em_tramitacao"))
+            origem="agenda_oficial" if prevista else "proposicao_em_tramitacao",
+            linkOficial=(f"https://sapl.cmm.pr.gov.br/materia/{d.get('id')}"
+                         if fonte == "maringa" and d.get("id") is not None
+                         else r["url"]))
+        pautas.append(_com_explicacao(
+            pauta, tipo=tipo.get("sigla") or tipo.get("descricao"),
+            numero=d.get("numero"), ano=d.get("ano"),
+            titulo_oficial=d.get("tituloOficial")))
     return pautas
 
 

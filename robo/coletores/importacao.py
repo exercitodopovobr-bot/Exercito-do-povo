@@ -9,18 +9,31 @@ compatibilidade — este módulo não muda o worker):
   Upsert por esfera+id_oficial (votos nunca são apagados).
 - POST /api/admin/observatorio {contratos: [1..500]} header x-admin-secret
   cada contrato: uf, municipio, objeto, valor, fonte, data_fonte
-  obrigatórios; chave_externa, orgao, fornecedor, data_contrato e
-  fonte_url (https) opcionais. Upsert por chave_externa.
+  obrigatórios; chave_externa, orgao, unidade, categoria, area,
+  fornecedor, data_contrato e fonte_url (https) opcionais (unidade/
+  categoria/area alimentam o filtro por áreas da tela; sem a migração
+  de áreas no banco, o worker guarda a unidade junto do órgão e
+  classifica na leitura). Upsert por chave_externa.
 
 - POST /api/admin/dados        {itens: [{chave, conteudo}]} idem
-  agregados públicos da tela Dinheiro e das fichas dos políticos
-  exibidos (chaves "emendas", "empresas" e "fichas"), só com dado
-  coletado e fonte/data dentro do conteúdo.
+  agregados públicos da tela Dinheiro, das fichas dos políticos
+  exibidos e dos votos nominais estadual/municipal (chaves
+  "emendas", "empresas", "fichas", "votos-estadual" e
+  "votos-municipal"), só com dado coletado e fonte/data dentro do
+  conteúdo. Sem migração: dados_publicos já existe.
+
+A explicação em linguagem simples da pauta viaja dentro do campo
+texto já existente, com o marcador EDP_EXPLICACAO_V1: + JSON
+(explicação + ementa oficial completa); o worker separa e devolve
+explicacao/codigo_oficial/autor. Título importado é o título comum;
+o código oficial vai dentro da explicação.
 
 Quem importa o quê:
 - robô federal   -> pautas federais + agregados da tela Dinheiro
 - robô estadual  -> pautas estaduais (uf da Assembleia cadastrada)
-- robô municipal -> pautas municipais + contratos do Observatório
+                    + votos nominais dos deputados estaduais
+- robô municipal -> pautas municipais + votos nominais dos vereadores
+                    + contratos do Observatório
   (licitação do Observatório NÃO entra: o endpoint é de contratos e
   valor de licitação é estimado — fica só no resumo-municipal.json)
 
@@ -43,7 +56,9 @@ from .base import USER_AGENT, Banco, numero_br
 from .esferas import UFS_BRASIL, municipios_cadastrados, status_assembleias
 from .pautas import gerar_pautas
 from .fichas import agregar_fichas
+from .observatorio import AREA_ROTULOS, classificar_area
 from .resumo import _emendas_agregadas, _empresas_ranking
+from .votos_politicos import agregar_votos_estadual, agregar_votos_municipal
 
 TAMANHO_LOTE = 100  # endpoint aceita até 500; 100 mantém o corpo < 1 MB
 SITUACOES = {"aberta", "encerrada", "adiada", "aprovada", "rejeitada",
@@ -86,13 +101,72 @@ def _uf_da_pauta(pauta, env):
     return None
 
 
+MARCADOR_EXPLICACAO = "EDP_EXPLICACAO_V1:"
+
+
+def _situacao_importacao(pauta):
+    """Enum do worker a partir do que a fonte disse. Resultado oficial
+    manda; arquivada/encerrada só quando a fonte diz; em tramitação
+    confirmado = aberta. Sem sinal, devolve None e o worker assume
+    aberta (comportamento anterior, nunca fecha pauta por chute)."""
+    resultado = str(pauta.get("resultadoOficial") or "").strip().lower()
+    if resultado.startswith("aprovad"):
+        return "aprovada"
+    if resultado.startswith("rejeitad"):
+        return "rejeitada"
+    oficial = str(pauta.get("situacaoOficial") or pauta.get("situacao")
+                  or "").strip().lower()
+    if oficial in SITUACOES:
+        return oficial
+    if "arquiv" in oficial:
+        return "arquivada"
+    if "rejeit" in oficial:
+        return "rejeitada"
+    if "aprov" in oficial or "sancion" in oficial or "promulg" in oficial:
+        return "aprovada"
+    if "adiad" in oficial:
+        return "adiada"
+    if "encerr" in oficial or "conclu" in oficial:
+        return "encerrada"
+    if pauta.get("emTramitacao") is True or "tramit" in oficial:
+        return "aberta"
+    if pauta.get("emTramitacao") is False:
+        return "encerrada"
+    return None
+
+
+def _texto_pauta(pauta):
+    """Texto importado: explicação estruturada + ementa oficial.
+
+    O campo texto do worker aceita até 4.000 caracteres; a ementa é
+    cortada por último e o corte fica dito dentro da explicação —
+    nunca some em silêncio."""
+    explicacao = pauta.get("explicacao")
+    ementa = str(pauta.get("ementa") or "").strip()
+    if not isinstance(explicacao, dict):
+        return ementa[:4000]
+    bloco = dict(explicacao)
+    bloco["ementaOficial"] = ementa
+    texto = MARCADOR_EXPLICACAO + json.dumps(bloco, ensure_ascii=False)
+    if len(texto) <= 4000:
+        return texto
+    # Encurta só a ementa repetida dentro do bloco.
+    excesso = len(texto) - 4000
+    corte = max(0, len(ementa) - excesso - 80)
+    bloco["ementaOficial"] = (ementa[:corte].rstrip() +
+                              " […ementa cortada na importação; "
+                              "texto completo na fonte oficial]")
+    texto = MARCADOR_EXPLICACAO + json.dumps(bloco, ensure_ascii=False)
+    return texto[:4000]
+
+
 def payload_pautas(banco: Banco, esfera: str, env=None):
     """Pautas da esfera no formato de POST /api/admin/pautas.
     Devolve (itens, puladas) — pulada = sem título/fonte/data ou sem
     UF/município conferível; o motivo fica contado, nada é inventado."""
     itens, puladas = [], 0
     for pauta in gerar_pautas(banco, esfera)["itens"]:
-        titulo = _texto(pauta.get("titulo"), 300)
+        titulo = _texto(pauta.get("tituloComum") or pauta.get("titulo"), 300)
         fonte = _texto(pauta.get("casa") or pauta.get("fonte"), 300)
         data_fonte = _texto(pauta.get("coletadoEm"), 30)
         id_oficial = _texto(pauta.get("id"), 100)
@@ -103,7 +177,7 @@ def payload_pautas(banco: Banco, esfera: str, env=None):
             "id_oficial": id_oficial,
             "esfera": esfera,
             "titulo": titulo,
-            "texto": _texto(pauta.get("ementa"), 4000) or "",
+            "texto": _texto_pauta(pauta),
             "fonte": fonte,
             "data_fonte": data_fonte,
         }
@@ -128,8 +202,8 @@ def payload_pautas(banco: Banco, esfera: str, env=None):
         prevista = str(pauta.get("dataVotacaoPrevista") or "").strip()
         if prevista and _ISO_DATA.match(prevista):
             item["data_prevista"] = prevista[:30]
-        situacao = str(pauta.get("situacao") or "").strip().lower()
-        if situacao in SITUACOES:
+        situacao = _situacao_importacao(pauta)
+        if situacao:
             item["situacao"] = situacao
         itens.append(item)
     return itens, puladas
@@ -154,12 +228,20 @@ def payload_observatorio(banco: Banco):
                 or not uf or valor is None or valor < 0):
             pulados += 1
             continue
+        # Área: a gravada na coleta; registro antigo sem área é
+        # classificado aqui pela mesma regra (unidade/categoria/objeto).
+        area = dados.get("area") if dados.get("area") in AREA_ROTULOS else \
+            classificar_area(dados.get("unidade"), dados.get("orgao"),
+                             dados.get("categoria"), objeto)[0]
         item = {
             "chave_externa": _texto(
                 dados.get("numeroControlePNCP") or registro.get("chave"), 200),
             "municipio": municipio,
             "uf": uf.upper(),
             "orgao": _texto(dados.get("orgao") or dados.get("prefeitura"), 200),
+            "unidade": _texto(dados.get("unidade"), 200),
+            "categoria": _texto(dados.get("categoria"), 100),
+            "area": area,
             "fornecedor": _texto(dados.get("fornecedor"), 200),
             "objeto": objeto,
             "valor": valor,
@@ -193,6 +275,9 @@ def payload_dinheiro(banco: Banco):
             "coletadoEm": emendas["coletadoEm"],
             "observacao": emendas["observacao"],
             "porAutor": emendas["porAutor"][:10],
+            "porPolitico": emendas.get("porPolitico", [])[:50],
+            "porComissaoBancada":
+                emendas.get("porComissaoBancada", [])[:20],
             "maioresEmendas": emendas["maioresEmendas"],
         }})
     empresas = _empresas_ranking(banco)
@@ -206,6 +291,23 @@ def payload_dinheiro(banco: Banco):
            for f in fichas["fichas"].values()):
         itens.append({"chave": "fichas", "conteudo": fichas})
     return itens
+
+
+def payload_votos_politicos(banco: Banco, esfera: str):
+    """Bloco de votos nominais da esfera para POST /api/admin/dados.
+
+    Estadual = deputados estaduais do Paraná (ALEP); municipal =
+    vereadores de Maringá (SAPL). Sem coleta, lista vazia e nada é
+    enviado — o app mostra o vazio honesto da região da pessoa."""
+    if esfera == "estadual":
+        bloco = agregar_votos_estadual(banco)
+        chave = "votos-estadual"
+    elif esfera == "municipal":
+        bloco = agregar_votos_municipal(banco)
+        chave = "votos-municipal"
+    else:
+        return []
+    return [{"chave": chave, "conteudo": bloco}] if bloco else []
 
 
 def enviar_http(url, corpo: dict, segredo: str, timeout: float = 30.0) -> dict:
@@ -283,6 +385,11 @@ def importar_esfera(banco: Banco, esfera: str, base_url, segredo,
         resultado["dinheiro"] = enviar_lotes(
             base_url, "/api/admin/dados", "itens",
             payload_dinheiro(banco), segredo, enviar, timeout)
+    if esfera in ("estadual", "municipal"):
+        resultado["votosPoliticos"] = enviar_lotes(
+            base_url, "/api/admin/dados", "itens",
+            payload_votos_politicos(banco, esfera), segredo, enviar,
+            timeout)
     if esfera == "municipal":
         contratos, contratos_pulados = payload_observatorio(banco)
         resultado["observatorio"] = {

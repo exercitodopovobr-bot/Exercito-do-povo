@@ -92,6 +92,10 @@ LIMITACOES = [
      "dispensa e inexigibilidade) e até o teto de páginas por rodada."),
     ("Valor de licitação é estimado; valor de contrato é o publicado no "
      "PNCP. Nunca somados juntos."),
+    ("Área do contrato é classificação nossa, transparente: unidade/"
+     "órgão comprador do PNCP, depois categoria do processo, depois "
+     "palavras do objeto; sem segurança, 'Outras / não classificada' — "
+     "não é classificação oficial da prefeitura."),
     ("TCE-PR tem download de dados municipais por ano (todos os "
      "municípios, semanal) no Portal Informação para Todos, mas nenhuma "
      "API com filtro por município foi confirmada em 28/12/2026 — não "
@@ -99,6 +103,145 @@ LIMITACOES = [
     ("Portais municipais de transparência: nenhuma API de contratos "
      "confirmada em 28/12/2026 — nada raspado de HTML."),
 ]
+
+
+# --- Área do contrato (filtro da tela Observatório, pedido 29/12/2026) ---
+# Regra transparente, igual no robô, no worker e no app — sem chute:
+#   1. unidade/órgão comprador do PNCP (nomeUnidade/razaoSocial), quando
+#      indica uma área específica (ex.: Secretaria de Saúde -> Saúde);
+#   2. categoria do processo do PNCP, quando ela é temática
+#      (Informática (TIC) -> Tecnologia; Obras/Serviços de Engenharia ->
+#      Obras e infraestrutura; Serviços de Saúde -> Saúde; Compras,
+#      Serviços, Mão de Obra etc. não dizem a área);
+#   3. palavras do objeto do contrato;
+#   4. unidade genérica de gestão (administração, fazenda, gabinete...)
+#      -> Administração;
+#   5. nada disso com segurança -> "outras" (Outras / não classificada).
+# A base da classificação vai junto (areaBase) para a tela poder dizer
+# como a área foi definida. Palavras sem acento, casadas pelo começo.
+AREAS = [
+    ("saude", "Saúde"),
+    ("educacao", "Educação"),
+    ("obras", "Obras e infraestrutura"),
+    ("transporte", "Transporte e mobilidade"),
+    ("tecnologia", "Tecnologia"),
+    ("assistencia", "Assistência social"),
+    ("cultura", "Cultura e esporte"),
+    ("meioambiente", "Meio ambiente"),
+    ("seguranca", "Segurança"),
+    ("administracao", "Administração"),
+    ("outras", "Outras / não classificada"),
+]
+AREA_ROTULOS = dict(AREAS)
+# Desempate quando o mesmo texto cita duas áreas: a mais específica ganha.
+_PRIORIDADE_AREA = ["saude", "educacao", "assistencia", "seguranca",
+                    "meioambiente", "cultura", "transporte", "tecnologia",
+                    "obras", "administracao"]
+_PALAVRAS_AREA = {
+    "saude": ["saude", "hospital", "upa", "ubs", "unidade basica",
+              "pronto atendimento", "pronto socorro", "samu", "ambulator",
+              "clinic", "medicament", "farmacia", "vacina", "enfermagem",
+              "medic", "odontolog", "caps", "fisioterapia", "hemocentro",
+              "vigilancia sanitaria", "epidemiolog", "zoonoses",
+              "exames laboratoriais", "atencao basica", "saude mental"],
+    "educacao": ["educacao", "escola", "escolar", "ensino", "creche",
+                 "cmei", "aluno", "merenda", "professor", "pedagog",
+                 "alfabetiza", "transporte escolar", "biblioteca escolar",
+                 "material escolar", "uniforme escolar"],
+    "obras": ["obras", "infraestrutura", "paviment", "asfalt", "recape",
+              "calcada", "drenagem", "saneamento", "esgoto",
+              "abastecimento de agua", "construcao", "reforma predial",
+              "edificacao", "ponte", "viaduto", "iluminacao publica",
+              "urbanismo", "habitacao", "moradia", "engenharia",
+              "arquitetura", "terraplenagem", "galeria pluvial",
+              "meio fio", "tapa buraco", "manutencao predial",
+              "servicos de engenharia"],
+    "transporte": ["transporte", "mobilidade", "transito", "onibus",
+                   "frota", "veiculo", "combustivel", "semaforo",
+                   "sinalizacao viaria", "ciclovia", "terminal rodoviario",
+                   "estacionamento", "locacao de veiculos"],
+    "tecnologia": ["tecnologia", "informatica", "software",
+                   "sistema de informacao", "plataforma digital",
+                   "smart", "internet", "computador", "notebook",
+                   "telefonia", "telecomunicacao", "digitaliza",
+                   "licenca de uso", "computacao em nuvem",
+                   "terminais inteligentes", "rede de computadores"],
+    "assistencia": ["assistencia social", "cras", "creas", "acolhimento",
+                    "idoso", "conselho tutelar", "bolsa familia",
+                    "cadunico", "vulnerabilidade", "casa de passagem",
+                    "albergue", "situacao de rua", "auxilio funeral",
+                    "cesta basica", "banco de alimentos",
+                    "seguranca alimentar", "crianca e adolescente"],
+    "cultura": ["cultura", "esporte", "lazer", "teatro", "museu",
+                "festival", "ginasio", "quadra poliesportiva", "turismo",
+                "patrimonio historico", "banda municipal", "orquestra",
+                "biblioteca publica", "evento cultural"],
+    "meioambiente": ["meio ambiente", "ambiental", "parque",
+                     "arborizacao", "poda de arvores", "residuos",
+                     "coleta de lixo", "reciclagem", "aterro sanitario",
+                     "limpeza urbana", "varricao", "agricultura",
+                     "agropecuaria", "produtor rural", "protecao animal",
+                     "bem estar animal", "nascente", "sustentabilidade"],
+    "seguranca": ["seguranca publica", "guarda municipal", "policia",
+                  "defesa civil", "bombeiro", "videomonitoramento",
+                  "cameras de seguranca", "patrulha", "ordem publica"],
+    "administracao": ["administracao", "fazenda", "financas", "gabinete",
+                      "procuradoria", "juridico", "recursos humanos",
+                      "gestao de pessoas", "planejamento",
+                      "almoxarifado", "contabilidade", "tributos",
+                      "arrecadacao", "comunicacao social", "publicidade",
+                      "imprensa", "ouvidoria", "controladoria",
+                      "previdencia", "folha de pagamento",
+                      "material de expediente", "papelaria"],
+}
+_CATEGORIA_AREA = {
+    "informatica": "tecnologia",
+    "obras": "obras",
+    "servicos de engenharia": "obras",
+    "servicos de saude": "saude",
+}
+
+
+def _pontos_area(texto):
+    """{area: nº de palavras da regra encontradas} no texto sem acento."""
+    limpo = " " + re.sub(r"[^a-z0-9]+", " ", _sem_acento(texto)) + " "
+    pontos = {}
+    for area, palavras in _PALAVRAS_AREA.items():
+        acertos = sum(1 for p in palavras if (" " + p) in limpo)
+        if acertos:
+            pontos[area] = acertos
+    return pontos
+
+
+def _melhor_area(pontos, excluir=()):
+    candidatos = [a for a in pontos if a not in excluir]
+    if not candidatos:
+        return None
+    return max(candidatos,
+               key=lambda a: (pontos[a], -_PRIORIDADE_AREA.index(a)))
+
+
+def classificar_area(unidade=None, orgao=None, categoria=None, objeto=None):
+    """(area, rotulo, base) pela regra documentada acima. `base` diz de
+    onde veio: unidade | categoria | objeto | gestao | nenhuma."""
+    pontos_unidade = _pontos_area(" ".join(
+        str(x) for x in (unidade, orgao) if x))
+    # "Prefeitura Municipal de ..." sozinha não indica área nenhuma.
+    especifica = _melhor_area(pontos_unidade, excluir=("administracao",))
+    if especifica:
+        return especifica, AREA_ROTULOS[especifica], "unidade"
+    categoria_limpa = _sem_acento(categoria).strip()
+    for chave, area in _CATEGORIA_AREA.items():
+        if categoria_limpa.startswith(chave):
+            return area, AREA_ROTULOS[area], "categoria"
+    do_objeto = _melhor_area(_pontos_area(objeto),
+                             excluir=("administracao",))
+    if do_objeto:
+        return do_objeto, AREA_ROTULOS[do_objeto], "objeto"
+    if "administracao" in pontos_unidade or \
+            "administracao" in _pontos_area(objeto):
+        return "administracao", AREA_ROTULOS["administracao"], "gestao"
+    return "outras", AREA_ROTULOS["outras"], "nenhuma"
 
 
 def _digitos(valor) -> str:
@@ -138,10 +281,20 @@ def criterio_prefeitura(item, prefeitura):
     return None
 
 
+def _categoria_pncp(item):
+    categoria = item.get("categoriaProcesso") or {}
+    if isinstance(categoria, dict):
+        return categoria.get("nome"), categoria.get("id")
+    return (str(categoria) if categoria else None), None
+
+
 def _base_dados(prefeitura, item, url, filtro, coletado_em):
     orgao = item.get("orgaoEntidade") or {}
     unidade = item.get("unidadeOrgao") or {}
+    categoria, categoria_id = _categoria_pncp(item)
     return {
+        "categoria": categoria,
+        "categoriaId": categoria_id,
         "prefeitura": prefeitura["prefeitura"],
         "municipio": prefeitura["municipio"],
         "uf": prefeitura["uf"],
@@ -155,6 +308,13 @@ def _base_dados(prefeitura, item, url, filtro, coletado_em):
         "urlConsultada": url,
         "dataColeta": coletado_em,
     }
+
+
+def _area_dados(dados, objeto):
+    area, rotulo, base = classificar_area(
+        unidade=dados.get("unidade"), orgao=dados.get("orgao"),
+        categoria=dados.get("categoria"), objeto=objeto)
+    return {"area": area, "areaRotulo": rotulo, "areaBase": base}
 
 
 def parse_contratos_prefeitura(resposta, url, prefeitura, coletado_em=None):
@@ -180,6 +340,7 @@ def parse_contratos_prefeitura(resposta, url, prefeitura, coletado_em=None):
             "fornecedor": item.get("nomeRazaoSocialFornecedor"),
             "fornecedorDocumento": item.get("niFornecedor"),
             "objeto": item.get("objetoContrato"),
+            **_area_dados(dados, item.get("objetoContrato")),
             "valor": valor,
             "valorCampo": valor_campo if valor is not None else None,
             "valorInicial": valor_inicial,
@@ -212,6 +373,7 @@ def parse_licitacoes_prefeitura(resposta, url, prefeitura, coletado_em=None):
             "fornecedor": None,  # licitação ainda não tem fornecedor
             "fornecedorDocumento": None,
             "objeto": item.get("objetoCompra"),
+            **_area_dados(dados, item.get("objetoCompra")),
             "valor": valor,
             "valorCampo": "valorTotalEstimado" if valor is not None else None,
             "modalidade": item.get("modalidadeNome"),
@@ -264,6 +426,23 @@ def agregar_observatorio(dados_lista):
             por_mes[mes]["totalContratado"] + (numero_br(d.get("valor")) or 0.0), 2)
     evolucao = [{"mes": mes, **por_mes[mes]} for mes in sorted(por_mes)]
 
+    # Por área (filtro da tela): registro antigo sem área é classificado
+    # aqui pela mesma regra, a partir de unidade/órgão/categoria/objeto.
+    por_area = {}
+    for d in contratos:
+        area = d.get("area") if d.get("area") in AREA_ROTULOS else \
+            classificar_area(d.get("unidade"), d.get("orgao"),
+                             d.get("categoria"), d.get("objeto"))[0]
+        agregado = por_area.setdefault(area, {
+            "area": area, "rotulo": AREA_ROTULOS[area],
+            "contratos": 0, "totalContratado": 0.0})
+        agregado["contratos"] += 1
+        agregado["totalContratado"] = round(
+            agregado["totalContratado"] + (numero_br(d.get("valor")) or 0.0), 2)
+    areas = sorted(por_area.values(),
+                   key=lambda a: (a["area"] == "outras", -a["contratos"],
+                                  a["rotulo"]))
+
     datas = sorted(str(d["data"])[:10] for d in dados_lista if _mes(d.get("data")))
     return {
         "observacao": ("Soma apenas dos registros já coletados nesta base "
@@ -281,6 +460,9 @@ def agregar_observatorio(dados_lista):
             "prefeitura": d.get("prefeitura"),
             "fornecedor": d.get("fornecedor"),
             "objeto": d.get("objeto"),
+            "area": d.get("area") if d.get("area") in AREA_ROTULOS else
+                classificar_area(d.get("unidade"), d.get("orgao"),
+                                 d.get("categoria"), d.get("objeto"))[0],
             "valor": numero_br(d.get("valor")),
             "data": d.get("data"),
             "numeroControlePNCP": d.get("numeroControlePNCP"),
@@ -289,6 +471,11 @@ def agregar_observatorio(dados_lista):
             "dataColeta": d.get("dataColeta"),
         } for d in maiores_contratos],
         "maioresFornecedores": maiores_fornecedores[:10],
+        "porArea": areas,
+        "regraArea": ("Área pela unidade/órgão comprador do PNCP; sem "
+                      "indicação nela, pela categoria do processo; depois "
+                      "pelas palavras do objeto; sem segurança, "
+                      "'Outras / não classificada'."),
         "evolucaoMensal": evolucao,
     }
 
