@@ -1,0 +1,1 @@
+{"_fixture":"FIXTURE DE TESTE — dado inventado para testar o parser, NÃO é dado real. Formato: paginado DRF do SAPL (count/next/results).","count":1,"next":null,"previous":null,"results":[{"ano":2026,"data_apresentacao":"2026-12-20","em_tramitacao":true,"ementa":"Ementa municipal fictícia de teste","id":555001,"numero":1,"tipo":1}]}

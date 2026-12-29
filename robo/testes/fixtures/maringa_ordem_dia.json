@@ -1,0 +1,1 @@
+{"_fixture":"FIXTURE DE TESTE — dado inventado para testar o parser, NÃO é dado real. Formato: paginado DRF do SAPL (count/next/results).","count":1,"next":null,"previous":null,"results":[{"data_ordem":"2027-02-02","id":610001,"materia":555001,"numero_ordem":1,"observacao":null,"sessao_plenaria":600001}]}
