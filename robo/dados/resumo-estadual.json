@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-28T23:24:49-03:00",
+  "geradoEm": "2026-12-29T07:04:56-03:00",
   "esfera": "estadual",
   "regra": "Só dado oficial com fonte e data. Sinal para olhar, nunca acusação. Seção vazia = ainda não coletado, não é zero.",
   "fontes": {
@@ -8,7 +8,7 @@
       "fonteOficial": "API de Dados Abertos da ALEP — https://transparencia.assembleia.pr.leg.br/servicos/dados-abertos",
       "registrosNaBase": 0,
       "ultimaColeta": {
-        "terminadoEm": "2026-12-28T23:24:49-03:00",
+        "terminadoEm": "2026-12-29T07:04:56-03:00",
         "status": "erro",
         "qtdRegistros": 0,
         "erro": "nenhum endpoint candidato da ALEP respondeu no formato documentado (sucesso/valor). Confirmar o caminho exato de listagem em https://transparencia.assembleia.pr.leg.br/servicos/dados-abertos e ajustar ENDPOINTS_PROPOSICOES em coletores/alep.py (ou definir ALEP_API_BASE). Tentativas: https://transparencia.assembleia.pr.leg.br/api/proposicoes -> HTTP 404 Not Found — {\n    \"message\": \"The route api/proposicoes could not be found.\"\n} | https://transparencia.assembleia.pr.leg.br/servicos/dados-abertos/proposicoes -> HTTP 404 Not Found — <!DOCTYPE html>\n<html lang=\"pt-br\">\n    <head>\n        <meta charset=\"UTF-8\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n        <meta http-equiv=\"X-UA-Compatible\"  | https://transparencia.assembleia.pr.leg.br/api/dados-abertos/proposicoes -> HTTP 404 Not Found — {\n    \"message\": \"The route api/dados-abertos/proposicoes could not be found.\"\n} | https://transparencia.assembleia.pr.leg.br/dados-abertos/proposicoes -> HTTP 404 Not Found — <!DOCTYPE html>\n<html lang=\"pt-br\">\n    <head>\n        <meta charset=\"UTF-8\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n        <meta http-equiv=\"X-UA-Compatible\" ",
