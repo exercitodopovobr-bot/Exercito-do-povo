@@ -18,7 +18,7 @@ falha fica registrado sem abortar os demais:
 
 | Robô | Workflow | Horário | Coleta | Arquivos |
 |---|---|---|---|---|
-| **Federal** | `robo-federal.yml` | 6h00 (09:00 UTC) | Câmara, Senado, Portal da Transparência/emendas, empresas que mais recebem (renúncias + emendas por favorecido), PNCP federal, Receita, TSE + pautas federais | `dados/resumo-federal.json`, `dados/pautas-federal.json` |
+| **Federal** | `robo-federal.yml` | 6h00 (09:00 UTC) | Câmara, Senado, Portal da Transparência/emendas, empresas que mais recebem (renúncias + emendas por favorecido), fichas dos políticos exibidos (emendas do autor, votos/cota da Câmara, situação TSE), PNCP federal, Receita, TSE + pautas federais | `dados/resumo-federal.json`, `dados/pautas-federal.json` |
 | **Estadual** | `robo-estadual.yml` | 6h20 (09:20 UTC) | Assembleias cadastradas (hoje ALEP/PR) + pautas estaduais | `dados/resumo-estadual.json`, `dados/pautas-estadual.json` |
 | **Municipal** | `robo-municipal.yml` | 6h40 (09:40 UTC) | Câmaras cadastradas (Maringá SAPL; Paiçandu sem fonte aberta = vazio honesto) + Observatório das prefeituras (PNCP) + pautas municipais | `dados/resumo-municipal.json`, `dados/pautas-municipal.json` |
 
