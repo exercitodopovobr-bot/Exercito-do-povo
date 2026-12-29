@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-29T07:04:56-03:00",
+  "geradoEm": "2026-12-29T11:23:26-03:00",
   "esfera": "estadual",
   "regra": "Pauta só de proposição/agenda oficial coletada, com fonte, link e data de coleta. Data de votação prevista só quando a agenda oficial dá. Esfera vazia = sem coleta/sem fonte, nunca pauta inventada.",
   "total": 0,
@@ -16,7 +16,7 @@
       "statusFontes": {
         "alep": "erro"
       },
-      "limitacao": "ALEP: proposições da API de Dados Abertos (endpoint de listagem ainda a confirmar na documentação — ver coletores/alep.py). Nenhuma agenda de sessões/data de votação da ALEP foi confirmada em 28/12/2026; data prevista só aparece se a fonte mandar o campo.",
+      "limitacao": "ALEP: proposições do webservice oficial (ano atual e anterior; tipos legislativos em tramitação até o teto ALEP_PAUTAS_LIMITE, mais as proposições das votações nominais coletadas). Data prevista só aparece se a fonte mandar o campo.",
       "aviso": "nenhuma pauta estadual coletada ainda — rode: python3 robo.py estadual (endpoint a confirmar, ver limitação)"
     }
   },
