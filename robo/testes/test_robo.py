@@ -531,6 +531,32 @@ class TesteEsferasEstadualMunicipal(unittest.TestCase):
         self.assertIn("dados-abertos", resultado["erro"])
         self.assertEqual(self.banco.contar("alep"), 0)
 
+    def test_contexto_padrao_tem_baixar_json_post(self):
+        # Regressão 29/12/2026: a rodada estadual publicada quebrou com
+        # AttributeError 'Contexto' object has no attribute
+        # 'baixar_json_post' (alep.py chama, base.py publicado era antigo).
+        ctx = Contexto(dados_dir=self.pasta, env={})
+        self.assertTrue(callable(ctx.baixar_json_post))
+
+    def test_alep_sem_baixar_json_post_nao_perde_votos_coletados(self):
+        # Mesmo se um Contexto antigo (sem o método) chegar ao coletor,
+        # o voto nominal já coletado do zip não pode ser perdido nem a
+        # importação estadual abortada: vira falha parcial registrada.
+        def baixar(url, headers=None, timeout=None, max_bytes=None):
+            return _zip_alep_fixture(), url, "application/zip"
+
+        def baixar_json(url, headers=None, timeout=None):
+            raise AssertionError("ALEP não usa GET JSON neste coletor")
+
+        ctx = self._ctx(baixar_json, baixar=baixar)
+        del ctx.baixar_json_post  # simula o base.py antigo publicado
+        resultado = executar_coletor(self.banco, ColetorAlep(), ctx)
+        self.assertEqual(resultado["status"], "ok")
+        self.assertEqual(self.banco.contar("alep", "votacao_estadual"), 1)
+        self.assertEqual(self.banco.contar("alep", "voto_estadual"), 2)
+        self.assertTrue(any("proposições" in a
+                            for a in resultado["avisos"]))
+
     def test_maringa_parse_sapl_drf(self):
         materias, proxima = parse_materias_sapl(
             fixture_json("maringa_materias.json"), "url-teste")
