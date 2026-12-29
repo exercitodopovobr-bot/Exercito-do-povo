@@ -9,8 +9,8 @@ Regras que valem para todas as fontes:
 
 Base local: um único SQLite (dados/robo.db). Motivo: permite cruzar fontes
 (ex.: emenda x contrato), guardar o histórico de coletas/erros e continua
-sendo um arquivo só, fácil de copiar e espelhar. A saída que o app lê é
-dados/resumo.json (gerado a partir da base, ver resumo.py).
+sendo um arquivo só, fácil de copiar e espelhar. A saída que o app lê é o
+resumo por esfera, dados/resumo-<esfera>.json (ver resumo.py).
 """
 
 from __future__ import annotations
@@ -63,7 +63,7 @@ class Resultado:
     registros: list = field(default_factory=list)        # list[Registro]
     urls_consultadas: list = field(default_factory=list)
     avisos: list = field(default_factory=list)           # falhas parciais, limites
-    status: str = "ok"                                   # ok | sem_chave
+    status: str = "ok"                                   # ok | sem_chave | sem_fonte
     mensagem: str = ""
 
 
@@ -120,6 +120,10 @@ def baixar_json_http(url, headers=None, timeout=20.0):
     if headers:
         cabecalhos.update(headers)
     corpo, url_final, _ = baixar_http(url, headers=cabecalhos, timeout=timeout)
+    if not corpo.strip():
+        # Corpo vazio (ex.: HTTP 204 do PNCP = zero itens no período).
+        # Devolve None; cada coletor decide o que vazio significa na fonte.
+        return None, url_final
     try:
         return json.loads(corpo.decode("utf-8", "replace")), url_final
     except json.JSONDecodeError as e:
@@ -167,7 +171,7 @@ class Banco:
                 fonte TEXT NOT NULL,
                 iniciado_em TEXT NOT NULL,
                 terminado_em TEXT NOT NULL,
-                status TEXT NOT NULL,          -- ok | erro | sem_chave
+                status TEXT NOT NULL,          -- ok | erro | sem_chave | sem_fonte
                 qtd_registros INTEGER NOT NULL DEFAULT 0,
                 urls_json TEXT NOT NULL DEFAULT '[]',
                 avisos_json TEXT NOT NULL DEFAULT '[]',

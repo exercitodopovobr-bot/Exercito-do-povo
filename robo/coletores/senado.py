@@ -1,8 +1,11 @@
 """Senado Federal — Dados Abertos (sem chave).
 
 Base: https://legis.senado.leg.br/dadosabertos
-Busca: matérias em tramitação, votações do Plenário dos últimos 60 dias e
-senadores em exercício. A API devolve JSON quando pedimos Accept: application/json;
+Busca: matérias em tramitação, agenda do Plenário do mês atual e do
+próximo (/plenario/agenda/mes/{AAAAMM}.json — sessões com a pauta de
+matérias previstas; é daí que sai a data de votação prevista),
+votações do Plenário dos últimos 60 dias e senadores em exercício.
+A API devolve JSON quando pedimos Accept: application/json;
 a estrutura é aninhada e varia por serviço, por isso o parser procura as listas
 conhecidas e guarda o item como veio (sem reescrever campo).
 Documentação oficial: https://legis.senado.leg.br/dadosabertos/docs/
@@ -70,6 +73,67 @@ def parse_materias(resposta, url, limite=1000):
             break
         registros.append(Registro("materia_senado", str(dados["codigoMateria"]), dados, url))
     return registros, cortou
+
+
+def _materias_da_sessao(objeto, achadas=None):
+    """Matérias citadas dentro de uma sessão da agenda (estrutura aninhada
+    e variável): qualquer objeto com CodigoMateria vira item de pauta,
+    guardado como veio."""
+    achadas = [] if achadas is None else achadas
+    if isinstance(objeto, dict):
+        if objeto.get("CodigoMateria") is not None:
+            achadas.append(objeto)
+        for valor in objeto.values():
+            _materias_da_sessao(valor, achadas)
+    elif isinstance(objeto, list):
+        for valor in objeto:
+            _materias_da_sessao(valor, achadas)
+    return achadas
+
+
+def parse_agenda(resposta, url):
+    """Agenda do Plenário: uma pauta por matéria prevista em cada sessão.
+    Sessão sem matéria identificável vira registro da sessão (agenda
+    existe, pauta não detalhada na resposta) — nada é inventado."""
+    sessoes = _achar_lista(resposta, ["Sessao", "Sessoes", "Reuniao", "Reunioes"])
+    if sessoes is None:
+        raise ErroFonte("resposta do Senado sem a lista de sessões da agenda esperada", url)
+    registros = []
+    for sessao in sessoes:
+        if not isinstance(sessao, dict):
+            continue
+        codigo = (sessao.get("CodigoSessao") or sessao.get("Codigo")
+                  or sessao.get("DataSessao") or sessao.get("Data") or "")
+        data = sessao.get("DataSessao") or sessao.get("Data")
+        hora = sessao.get("HoraSessao") or sessao.get("Hora")
+        materias = _materias_da_sessao(sessao)
+        if not materias:
+            registros.append(Registro(
+                "agenda_senado", str(codigo),
+                {"codigo": codigo, "data": data, "hora": hora,
+                 "tipo": sessao.get("DescricaoTipoSessao") or sessao.get("TipoSessao"),
+                 "situacao": sessao.get("SituacaoSessao") or sessao.get("Situacao"),
+                 "original": sessao}, url))
+            continue
+        vistos = set()
+        for materia in materias:
+            codigo_materia = materia.get("CodigoMateria")
+            if codigo_materia in vistos:
+                continue
+            vistos.add(codigo_materia)
+            registros.append(Registro(
+                "pauta_agenda_senado", f"{codigo}:{codigo_materia}",
+                {"sessaoCodigo": codigo, "data": data, "hora": hora,
+                 "tipoSessao": sessao.get("DescricaoTipoSessao") or sessao.get("TipoSessao"),
+                 "situacaoSessao": sessao.get("SituacaoSessao") or sessao.get("Situacao"),
+                 "codigoMateria": codigo_materia,
+                 "sigla": materia.get("SiglaSubtipoMateria") or materia.get("SiglaMateria"),
+                 "numero": materia.get("NumeroMateria"),
+                 "ano": materia.get("AnoMateria"),
+                 "ementa": materia.get("EmentaMateria"),
+                 "autor": materia.get("NomeAutor"),
+                 "original": materia}, url))
+    return registros
 
 
 def parse_votacoes(resposta, url):
@@ -140,16 +204,31 @@ class ColetorSenado(Coletor):
             return ctx.baixar_json(url)
 
         url = f"{BASE}/materia/tramitando"
+        limite = max(1, int(ctx.env.get("SENADO_MATERIAS_LIMITE") or 5000))
         try:
             resposta, _ = buscar(url)
-            materias, cortou = parse_materias(resposta, url)
+            materias, cortou = parse_materias(resposta, url, limite=limite)
             resultado.registros += materias
             if cortou:
                 resultado.avisos.append(
-                    "matérias em tramitação passaram do teto de 1000 nesta coleta; "
-                    "o restante fica para a próxima rodada")
+                    f"matérias em tramitação passaram do teto de {limite} "
+                    "nesta coleta (SENADO_MATERIAS_LIMITE); o restante "
+                    "fica para a próxima rodada")
         except ErroFonte as e:
             falhas.append(f"matérias: {e.mensagem}")
+
+        # Agenda do Plenário: mês atual e próximo (pauta prevista oficial).
+        hoje = hoje_brasilia()
+        meses = [hoje]
+        meses.append((hoje.replace(day=28) + timedelta(days=4)).replace(day=1))
+        for mes in meses:
+            url = f"{BASE}/plenario/agenda/mes/{mes:%Y%m}.json"
+            try:
+                resposta, _ = buscar(url)
+                resultado.registros += parse_agenda(resposta, url)
+            except ErroFonte as e:
+                resultado.avisos.append(
+                    f"agenda do Plenário {mes:%Y-%m} não coletada: {e.mensagem}")
 
         fim = hoje_brasilia()
         inicio = fim - timedelta(days=60)
