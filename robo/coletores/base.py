@@ -75,6 +75,9 @@ class Contexto:
     # Funções de rede injetáveis: os testes offline trocam por fixtures.
     baixar: object = None        # (url, headers, timeout, max_bytes) -> (bytes, url_final, tipo)
     baixar_json: object = None   # (url, headers, timeout) -> (objeto, url_final)
+    # POST JSON p/ fonte oficial que só filtra assim (ALEP). Testes
+    # injetam fixture; sem injeção, usa a rede de verdade.
+    baixar_json_post: object = None  # (url, corpo, headers, timeout) -> (objeto, url_final)
 
     def __post_init__(self):
         if self.baixar is None:
@@ -83,14 +86,24 @@ class Contexto:
             self.baixar_json = lambda url, headers=None, timeout=None: baixar_json_http(
                 url, headers=headers, timeout=timeout or self.timeout
             )
+        if self.baixar_json_post is None:
+            self.baixar_json_post = (
+                lambda url, corpo, headers=None, timeout=None:
+                baixar_json_post_http(
+                    url, corpo, headers=headers,
+                    timeout=timeout or self.timeout))
 
 
-def baixar_http(url, headers=None, timeout=20.0, max_bytes=60_000_000):
-    """Baixa bytes de uma URL oficial. Levanta ErroFonte com o erro exato."""
+def baixar_http(url, headers=None, timeout=20.0, max_bytes=60_000_000,
+                dados=None):
+    """Baixa bytes de uma URL oficial. Levanta ErroFonte com o erro exato.
+
+    Com `dados` (bytes), vira POST — usado só onde a fonte oficial
+    exige POST para filtrar (webservice da ALEP)."""
     cabecalhos = {"User-Agent": USER_AGENT}
     if headers:
         cabecalhos.update(headers)
-    pedido = urllib.request.Request(url, headers=cabecalhos)
+    pedido = urllib.request.Request(url, headers=cabecalhos, data=dados)
     try:
         with urllib.request.urlopen(pedido, timeout=timeout) as resposta:
             corpo = resposta.read(max_bytes + 1)
@@ -126,6 +139,23 @@ def baixar_json_http(url, headers=None, timeout=20.0):
         return None, url_final
     try:
         return json.loads(corpo.decode("utf-8", "replace")), url_final
+    except json.JSONDecodeError as e:
+        raise ErroFonte(f"a fonte não devolveu JSON válido: {e}", url)
+
+
+def baixar_json_post_http(url, corpo, headers=None, timeout=20.0):
+    """POST JSON em fonte oficial (filtro da ALEP) e lê o JSON de volta."""
+    cabecalhos = {"Accept": "application/json",
+                  "Content-Type": "application/json"}
+    if headers:
+        cabecalhos.update(headers)
+    dados = json.dumps(corpo, ensure_ascii=False).encode("utf-8")
+    resposta, url_final, _ = baixar_http(
+        url, headers=cabecalhos, timeout=timeout, dados=dados)
+    if not resposta.strip():
+        return None, url_final
+    try:
+        return json.loads(resposta.decode("utf-8", "replace")), url_final
     except json.JSONDecodeError as e:
         raise ErroFonte(f"a fonte não devolveu JSON válido: {e}", url)
 

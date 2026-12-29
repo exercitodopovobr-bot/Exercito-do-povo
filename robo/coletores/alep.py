@@ -410,6 +410,11 @@ class ColetorAlep(Coletor):
                 resultado.registros += novos
             except ErroFonte as e:
                 falhas.append(f"votações nominais ({url}): {e.mensagem}")
+            except AttributeError as e:
+                # Contexto antigo sem o método (base.py desencontrado do
+                # alep.py, 29/12/2026): falha parcial registrada, nunca
+                # aborta o coletor nem perde o que já foi coletado.
+                falhas.append(f"votações nominais ({url}): {e}")
         if votacoes:
             resultado.avisos.append(
                 "voto nominal estadual coletado das planilhas oficiais "
@@ -431,13 +436,23 @@ class ColetorAlep(Coletor):
         for ano in (ano_atual, ano_atual - 1):
             resultado.urls_consultadas.append(WEBSERVICE_PROPOSICOES)
             try:
-                resposta, _ = ctx.baixar_json_post(
+                baixar_post = getattr(ctx, "baixar_json_post", None)
+                if not callable(baixar_post):
+                    raise ErroFonte(
+                        "Contexto sem baixar_json_post — base.py "
+                        "desencontrado do alep.py; publicar os dois "
+                        "juntos", WEBSERVICE_PROPOSICOES)
+                resposta, _ = baixar_post(
                     WEBSERVICE_PROPOSICOES, {"ano": ano},
                     timeout=max(ctx.timeout, 60.0))
                 proposicoes += parse_proposicoes_alep(
                     resposta, WEBSERVICE_PROPOSICOES)
             except ErroFonte as e:
                 falhas.append(f"proposições {ano}: {e.mensagem}")
+            except AttributeError as e:
+                # Idem: sem baixar_json_post no Contexto, as proposições
+                # viram falha parcial e o voto nominal coletado importa.
+                falhas.append(f"proposições {ano}: {e}")
         if proposicoes:
             limite = max(1, int(ctx.env.get("ALEP_PAUTAS_LIMITE")
                                 or LIMITE_PAUTAS_PADRAO))
