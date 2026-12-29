@@ -19,8 +19,8 @@ falha fica registrado sem abortar os demais:
 | Robô | Workflow | Horário | Coleta | Arquivos |
 |---|---|---|---|---|
 | **Federal** | `robo-federal.yml` | 6h00 (09:00 UTC) | Câmara, Senado, Portal da Transparência/emendas, empresas que mais recebem (renúncias + emendas por favorecido), fichas dos políticos exibidos (emendas do autor, votos/cota da Câmara, situação TSE), PNCP federal, Receita, TSE + pautas federais | `dados/resumo-federal.json`, `dados/pautas-federal.json` |
-| **Estadual** | `robo-estadual.yml` | 6h20 (09:20 UTC) | Assembleias cadastradas (hoje ALEP/PR) + pautas estaduais | `dados/resumo-estadual.json`, `dados/pautas-estadual.json` |
-| **Municipal** | `robo-municipal.yml` | 6h40 (09:40 UTC) | Câmaras cadastradas (Maringá SAPL; Paiçandu sem fonte aberta = vazio honesto) + Observatório das prefeituras (PNCP) + pautas municipais | `dados/resumo-municipal.json`, `dados/pautas-municipal.json` |
+| **Estadual** | `robo-estadual.yml` | 6h20 (09:20 UTC) | Assembleias cadastradas (hoje ALEP/PR: proposições + planilhas oficiais de votação nominal) + pautas estaduais explicadas | `dados/resumo-estadual.json`, `dados/pautas-estadual.json` |
+| **Municipal** | `robo-municipal.yml` | 6h40 (09:40 UTC) | Câmaras cadastradas (Maringá SAPL com votações nominais e presença; Paiçandu sem fonte aberta = vazio honesto) + Observatório das prefeituras (PNCP) + pautas municipais explicadas | `dados/resumo-municipal.json`, `dados/pautas-municipal.json` |
 
 Horários em America/Sao_Paulo; os três também têm botão "Run workflow"
 (`workflow_dispatch`). No repositório real os workflows ficam em
@@ -74,13 +74,13 @@ desconhecido.
 |---|---|---|---|---|
 | **Câmara** | Proposições recentes paginadas (pautas), agenda de eventos dos próximos dias + pauta oficial dos eventos deliberativos, votações recentes com votos nominais das 5 mais novas, deputados em exercício | `dadosabertos.camara.leg.br/api/v2` | Diária (em dia de sessão, pode rodar de hora em hora) | Não |
 | **Senado** | Matérias em tramitação, agenda do Plenário do mês atual e do próximo (pauta prevista), votações do Plenário (60 dias), senadores em exercício | `legis.senado.leg.br/dadosabertos` | Diária | Não |
-| **ALEP (Paraná)** | Proposições estaduais (pautas do Paraná) e deputados estaduais | `transparencia.assembleia.pr.leg.br/servicos/dados-abertos` | Diária | Não |
-| **Câmara de Maringá** | Matérias municipais paginadas (pautas da cidade), sessões plenárias e ordem do dia (melhor esforço) e vereadores | `sapl.cmm.pr.gov.br/api/` (SAPL/Interlegis) | Diária | Não |
+| **ALEP (Paraná)** | Proposições estaduais (pautas do Paraná) pelo webservice oficial e votos nominais das planilhas oficiais de sessão (zip XLSX) | `webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar` + `storage2.assembleia.pr.leg.br` (Controle de Votações) | Diária | Não |
+| **Câmara de Maringá** | Matérias municipais, autorias, votações nominais por vereador, sessões/ordem do dia, presença e vereadores ativos | `sapl.cmm.pr.gov.br/api/` (SAPL/Interlegis) | Diária | Não |
 | **Câmara de Paiçandu** | Esfera pronta, ainda sem coleta: nenhuma API/dado aberto legislativo localizado em 28/12/2026 (transparência via ingadigital) — registra `sem_fonte`, não raspa HTML nem inventa | `cmpaicandu.pr.gov.br` | Diária (revisar a fonte) | Não |
 | **Portal da Transparência (CGU)** | Emendas parlamentares (autor, tipo, localidade, município/UF, função, empenhado/liquidado/pago) e, pela API, contratos federais recentes | API: `api.portaldatransparencia.gov.br/api-de-dados`; plano B sem chave: download oficial `portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares` (zip `EmendasParlamentares.zip` em `dadosabertos-download.cgu.gov.br`) | Diária | Não (chave gratuita é o caminho preferencial, abaixo) |
 | **Empresas que mais recebem** | Ranking da tela Dinheiro, três fontes separadas e nunca somadas: renúncias fiscais por beneficiário (isenção por empresa, ano mais recente publicado — 2024 em 28/12/2026), emendas por favorecido (só natureza empresarial privada; fundo/município/pessoa física fora) e contratos PNCP já coletados (amostra rotulada) | Download oficial sem chave do Portal da Transparência: `download-de-dados/renuncias` (`{ano}_RenunciasFiscais.zip`) e o CSV por favorecido do zip de emendas, em `dadosabertos-download.cgu.gov.br` | Diária (renúncia é anual, com defasagem rotulada) | Não |
 | **PNCP** | Licitações publicadas nos últimos 3 dias (pregão eletrônico) e contratos recentes | `pncp.gov.br/api/consulta` | Diária | Não |
-| **Observatório (prefeituras)** | Contratos e licitações das prefeituras de Maringá e Paiçandu no PNCP, filtrados pelo CNPJ oficial de cada prefeitura (Maringá 76.282.656/0001-06; Paiçandu 76.282.664/0001-52 — confirmados em fonte oficial em 28/12/2026) e conferidos item a item; agregados por prefeitura (total contratado, maiores contratos/fornecedores, evolução mensal) só dos registros coletados | `pncp.gov.br/api/consulta` (`/v1/contratos?cnpjOrgao=…` e `/v1/contratacoes/publicacao?cnpj=…`) | Diária | Não |
+| **Observatório (prefeituras)** | Contratos e licitações das prefeituras de Maringá e Paiçandu no PNCP, filtrados pelo CNPJ oficial de cada prefeitura (Maringá 76.282.656/0001-06; Paiçandu 76.282.664/0001-52 — confirmados em fonte oficial em 28/12/2026) e conferidos item a item; agregados por prefeitura (total contratado, maiores contratos/fornecedores, evolução mensal, **por área**) só dos registros coletados. **Área do contrato** (filtro da tela, 29/12/2026): classificação nossa e transparente — unidade/órgão comprador do PNCP (`unidadeOrgao.nomeUnidade`), depois categoria do processo (`categoriaProcesso.nome`, quando temática), depois palavras do objeto; sem segurança, `outras` (Outras / não classificada). Mesma regra no robô, no worker e no app; contrato antigo é classificado na leitura, sem reimportação | `pncp.gov.br/api/consulta` (`/v1/contratos?cnpjOrgao=…` e `/v1/contratacoes/publicacao?cnpj=…`) | Diária | Não |
 | **Receita Federal** | Demonstrativo de Gastos Tributários (renúncia fiscal): baixa a planilha mais recente e extrai os totais por função orçamentária | `gov.br/receitafederal` (página do DGT/PLOA) | Mensal basta (é anual) | Não |
 | **TSE** | Candidatos da eleição: nome, cargo, UF, partido e a situação oficial da candidatura | `dadosabertos.tse.jus.br` / arquivo `consulta_cand_<ano>.zip` | Semanal em ano eleitoral; mensal fora dele | Não |
 
@@ -168,12 +168,29 @@ Cada robô importa a sua esfera nos endpoints admin do worker
   (só se a fonte deu um valor do enum do worker; senão o worker assume
   "aberta"). Estadual leva `uf`; municipal leva `uf` + `municipio`.
   Upsert por esfera+`id_oficial` — votos nunca são apagados.
+- **Estadual/municipal** também → `POST /api/admin/dados` com
+  `votos-estadual`/`votos-municipal`: bloco agregado com políticos,
+  contagem/recentes, votações nominais ligadas à pauta e cobertura/janela.
+  Leitura pública `GET /api/votos-politicos?esfera=...&uf=...` (municipal
+  exige `municipio`) só devolve bloco da região pedida; outra região recebe
+  vazio honesto. Sem migração nova: usa `dados_publicos` existente.
+- **Pauta explicada:** o título importado é em linguagem comum; `texto`
+  leva `EDP_EXPLICACAO_V1:` + JSON (o que é, como impacta, autor, situação,
+  próximo passo, código oficial e ementa completa) e o worker separa na
+  leitura. Resumo por regra a partir da ementa oficial, rotulado; ementa
+  vaga diz que não detalha o impacto. Sem migração.
 - **Municipal** também → `POST /api/admin/observatorio` com
   `{contratos: [...]}`: só **contratos** das prefeituras (licitação é
   valor estimado e fica só no `resumo-municipal.json`), com
   `chave_externa` (número de controle PNCP), `uf`, `municipio`, `orgao`,
-  `fornecedor`, `objeto`, `valor`, `data_contrato`, `fonte`, `fonte_url`,
-  `data_fonte`. Upsert por `chave_externa`.
+  `unidade`, `categoria`, `area`, `fornecedor`, `objeto`, `valor`,
+  `data_contrato`, `fonte`, `fonte_url`, `data_fonte`. Upsert por
+  `chave_externa`. Leitura pública `GET /api/observatorio` aceita
+  `area` (filtro) e `ordem` (`valor-desc` padrão, `valor-asc`,
+  `data-desc`, `data-asc`) e devolve contagens/soma por área. A
+  migração `cloudflare/migracao-observatorio-areas.sql` é **opcional**:
+  sem ela o worker guarda a unidade junto do órgão e classifica na
+  leitura; com ela, unidade/categoria/area ficam guardadas.
 
 Regras: header `x-admin-secret` com `ADMIN_SECRET` vindo **só do secret
 do GitHub** (`secrets.ADMIN_SECRET`; nenhum valor no código); base da API
@@ -205,6 +222,33 @@ fonte oficial consultada pessoa a pessoa, pelo **DivulgaCandContas**
 (https://divulgacandcontas.tse.jus.br — situação do registro, bens e contas
 de campanha). Enquanto não houver consulta registrada, o app mostra
 "situação não consultada". Nunca selo chutado.
+
+## Votos nominais estadual/municipal e linguagem simples (29/12/2026)
+
+- **ALEP:** proposições pelo webservice oficial
+  (`POST webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar`,
+  ano atual + anterior; teto `ALEP_PAUTAS_LIMITE`, padrão 500, mais a
+  proposição exata de cada votação nominal). Voto nominal vem das
+  planilhas oficiais de sessão em zip XLSX do Controle de Votações
+  (`storage2.assembleia.pr.leg.br`); `ALEP_VOTACOES_ZIP_URLS` aceita URLs
+  oficiais separadas por vírgula/ponto-e-vírgula/linha e só esse host
+  HTTPS é aceito. Limite honesto: a página do Controle de Votações não
+  expôs listagem/API de sessões na investigação de 29/12/2026 e a URL do
+  zip tem trecho variável — o robô **não adivinha** URL de sessão nova;
+  coleta a semente/configuradas e declara a janela. “NÃO VOTOU” é
+  preservado e nunca vira falta. Presença/faltas e emendas estaduais por
+  deputado não têm fonte estruturada confirmada: vazio honesto com link.
+- **Maringá SAPL:** `registrovotacao` + `votoparlamentar` dão o voto de
+  cada vereador; matéria/autoria/tipo ligam à pauta; filiação/partido dão
+  o partido na data do voto mais recente coletado; presença vem de
+  `sessaoplenariapresenca` (não constar não diz motivo/justificativa).
+  Janelas: pautas em tramitação de 365 dias (`SAPL_PAUTAS_LIMITE`, padrão
+  300) e votações de 180 dias (`SAPL_VOTACOES_DIAS`/`SAPL_VOTACOES_LIMITE`,
+  padrão 60). Paiçandu segue sem fonte: vazio honesto, link oficial.
+- **Linguagem simples:** `coletores/linguagem.py` traduz sigla/tipo e
+  monta título comum, “o que é”, “como impacta você”, autor, situação e
+  próximo passo só da ementa oficial. Sem opinião; impacto só quando a
+  ementa sustenta, senão “a ementa oficial não detalha o impacto”.
 
 ## Limites honestos por fonte
 
@@ -325,6 +369,8 @@ robo/
 │   ├── camara.py  senado.py  alep.py  maringa.py  paicandu.py
 │   ├── transparencia.py  pncp.py  observatorio.py  receita.py  tse.py
 │   ├── pautas.py            pautas por esfera -> dados/pautas-<esfera>.json
+│   ├── linguagem.py         pauta em linguagem simples (regra, sem opinião)
+│   ├── votos_politicos.py   agregados de voto nominal estadual/municipal
 │   ├── resumo.py            gera dados/resumo-<esfera>.json (+ pautas)
 │   └── importacao.py        pautas/observatório -> endpoints admin da API
 ├── testes/                  testes offline + fixtures rotuladas
