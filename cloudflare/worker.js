@@ -645,6 +645,29 @@ async function api(req, env, url) {
     }
     return responder(200, saida);
   }
+  if (metodo === "GET" && caminho === "/api/fichas") {
+    // Fichas dos políticos exibidos, agregadas pelo robô federal das
+    // fontes oficiais (emendas do autor, votos/cota da Câmara,
+    // situação no TSE). Sem importação: null honesto, nunca selo
+    // chutado. Ficha limpa/suja só com consulta oficial registrada
+    // dentro do conteúdo importado.
+    const vazio = { fichas: null, atualizado_em: null,
+      mensagem: "Ainda não há ficha de político importada aqui. Quando o robô trouxer da fonte oficial, aparece com fonte e data." };
+    let linha;
+    try {
+      const linhas = await qAll(env,
+        "SELECT chave, conteudo, atualizado_em FROM dados_publicos WHERE chave IN ('fichas')");
+      linha = linhas.find(x => x.chave === "fichas");
+    } catch (e) {
+      if (/no such table/i.test(String(e && e.message || e))) return responder(200, vazio);
+      throw e;
+    }
+    if (!linha) return responder(200, vazio);
+    let conteudo = null;
+    try { conteudo = JSON.parse(linha.conteudo); } catch {}
+    return responder(200, { fichas: conteudo ? conteudo.fichas : null,
+      atualizado_em: linha.atualizado_em });
+  }
   if (metodo === "GET" && partes.length === 4 && partes[0] === "api" && partes[1] === "pautas" && partes[3] === "placar") {
     if (!await q1(env, "SELECT 1 AS x FROM pautas WHERE id=? AND ativa=1", partes[2]))
       throw new ErroApi(404, "Essa pauta não existe ou já fechou.", "pauta_nao_achada");
@@ -1045,7 +1068,7 @@ async function api(req, env, url) {
     return responder(200, { mensagem: "Pautas importadas.", inseridas, atualizadas });
   }
 
-  // Importação dos agregados da tela Dinheiro pelo robô federal (só
+  // Importação dos agregados da tela Dinheiro e das fichas pelo robô federal (só
   // ADMIN_SECRET). Chave fechada e conteúdo objeto com fonte/data
   // dentro; upsert por chave substitui o agregado anterior inteiro.
   if (metodo === "POST" && caminho === "/api/admin/dados") {
@@ -1057,10 +1080,10 @@ async function api(req, env, url) {
       throw new ErroApi(400, "Mande de 1 a 10 blocos por vez, em {itens:[{chave,conteudo}]}.", "lote_invalido");
     const limpos = itens.map((item, i) => {
       const chave = String((item && item.chave) || "").trim();
-      if (!["emendas", "empresas"].includes(chave) ||
+      if (!["emendas", "empresas", "fichas"].includes(chave) ||
           !item.conteudo || typeof item.conteudo !== "object" ||
           Array.isArray(item.conteudo))
-        throw new ErroApi(400, `Bloco ${i + 1} inválido: chave precisa ser emendas ou empresas, com conteudo objeto.`, "bloco_invalido");
+        throw new ErroApi(400, `Bloco ${i + 1} inválido: chave precisa ser emendas, empresas ou fichas, com conteudo objeto.`, "bloco_invalido");
       const conteudo = JSON.stringify(item.conteudo);
       if (conteudo.length > 200000)
         throw new ErroApi(400, `Bloco ${i + 1} grande demais para agregado.`, "bloco_invalido");
@@ -1089,12 +1112,19 @@ export default {
     if (!url.pathname.startsWith("/api/")) {
       if (env.ASSETS) {
         const resp = await env.ASSETS.fetch(req);
-        // Página HTML sai com CSP + cabeçalhos de segurança; arquivo
-        // estático comum (js/css/imagem) passa como veio.
-        if ((resp.headers.get("Content-Type") || "").includes("text/html")) {
+        // Página HTML sai com CSP + cabeçalhos de segurança. HTML e
+        // sw.js saem SEM cache HTTP (no-cache): versão nova publicada
+        // precisa aparecer na próxima abertura, nunca presa no cache
+        // do aparelho (correção 28/12/2026). Estático comum passa
+        // como veio (o service worker atualiza em segundo plano).
+        const ehHtml = (resp.headers.get("Content-Type") || "").includes("text/html");
+        const ehSw = url.pathname.endsWith("/sw.js");
+        if (ehHtml || ehSw) {
           const comCabecalhos = new Response(resp.body, resp);
-          for (const [nome, valor] of Object.entries(CABECALHOS_SEGURANCA))
-            comCabecalhos.headers.set(nome, valor);
+          if (ehHtml)
+            for (const [nome, valor] of Object.entries(CABECALHOS_SEGURANCA))
+              comCabecalhos.headers.set(nome, valor);
+          comCabecalhos.headers.set("Cache-Control", "no-cache");
           return comCabecalhos;
         }
         return resp;
