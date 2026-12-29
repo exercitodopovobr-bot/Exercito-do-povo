@@ -1,0 +1,70 @@
+{
+  "geradoEm": "2026-12-28T21:21:23-03:00",
+  "esfera": "estadual",
+  "regra": "Só dado oficial com fonte e data. Sinal para olhar, nunca acusação. Seção vazia = ainda não coletado, não é zero.",
+  "fontes": {
+    "alep": {
+      "titulo": "Assembleia Legislativa do Paraná (ALEP)",
+      "fonteOficial": "API de Dados Abertos da ALEP — https://transparencia.assembleia.pr.leg.br/servicos/dados-abertos",
+      "registrosNaBase": 0,
+      "ultimaColeta": {
+        "terminadoEm": "2026-12-28T21:21:23-03:00",
+        "status": "erro",
+        "qtdRegistros": 0,
+        "erro": "nenhum endpoint candidato da ALEP respondeu no formato documentado (sucesso/valor). Confirmar o caminho exato de listagem em https://transparencia.assembleia.pr.leg.br/servicos/dados-abertos e ajustar ENDPOINTS_PROPOSICOES em coletores/alep.py (ou definir ALEP_API_BASE). Tentativas: https://transparencia.assembleia.pr.leg.br/api/proposicoes -> HTTP 404 Not Found — {\n    \"message\": \"The route api/proposicoes could not be found.\"\n} | https://transparencia.assembleia.pr.leg.br/servicos/dados-abertos/proposicoes -> HTTP 404 Not Found — <!DOCTYPE html>\n<html lang=\"pt-br\">\n    <head>\n        <meta charset=\"UTF-8\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n        <meta http-equiv=\"X-UA-Compatible\"  | https://transparencia.assembleia.pr.leg.br/api/dados-abertos/proposicoes -> HTTP 404 Not Found — {\n    \"message\": \"The route api/dados-abertos/proposicoes could not be found.\"\n} | https://transparencia.assembleia.pr.leg.br/dados-abertos/proposicoes -> HTTP 404 Not Found — <!DOCTYPE html>\n<html lang=\"pt-br\">\n    <head>\n        <meta charset=\"UTF-8\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n        <meta http-equiv=\"X-UA-Compatible\" ",
+        "avisos": []
+      }
+    }
+  },
+  "pautas": {
+    "proposicoesEstaduaisParana": {
+      "totalNaBase": 0,
+      "itens": [],
+      "aviso": "nenhuma pauta estadual coletada ainda — o robô coleta da API de Dados Abertos da ALEP (transparencia.assembleia.pr.leg.br/servicos/dados-abertos); rode: python3 robo.py estadual"
+    }
+  },
+  "esferas": {
+    "estadual": {
+      "nivel": "estadual",
+      "local": "Paraná",
+      "ativa": true,
+      "fonteOficial": "https://transparencia.assembleia.pr.leg.br/servicos/dados-abertos",
+      "pautasNaBase": 0,
+      "statusPorUf": {
+        "PR": {
+          "uf": "PR",
+          "estado": "Paraná",
+          "casa": "Assembleia Legislativa do Paraná (ALEP)",
+          "coletor": "alep",
+          "fonte_oficial": "https://transparencia.assembleia.pr.leg.br/servicos/dados-abertos",
+          "status": "com_fonte"
+        }
+      }
+    }
+  },
+  "parlamentares": {
+    "deputadosEstaduaisParana": 0
+  },
+  "pautasVotacao": {
+    "total": 0,
+    "paginacao": {
+      "tamanhoPagina": 50,
+      "totalItens": 0,
+      "totalPaginas": 0,
+      "ordenacao": "data de votação prevista (agenda oficial) primeiro, mais próxima antes; depois apresentação mais recente"
+    },
+    "porEsfera": {
+      "estadual": {
+        "total": 0,
+        "comDataVotacaoPrevista": 0,
+        "statusFontes": {
+          "alep": "erro"
+        },
+        "limitacao": "ALEP: proposições da API de Dados Abertos (endpoint de listagem ainda a confirmar na documentação — ver coletores/alep.py). Nenhuma agenda de sessões/data de votação da ALEP foi confirmada em 28/12/2026; data prevista só aparece se a fonte mandar o campo.",
+        "aviso": "nenhuma pauta estadual coletada ainda — rode: python3 robo.py estadual (endpoint a confirmar, ver limitação)"
+      }
+    },
+    "arquivoCompleto": "dados/pautas-estadual.json",
+    "primeiraPagina": []
+  }
+}
