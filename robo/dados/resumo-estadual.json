@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-29T11:54:25-03:00",
+  "geradoEm": "2026-12-30T07:00:18-03:00",
   "esfera": "estadual",
   "regra": "Só dado oficial com fonte e data. Sinal para olhar, nunca acusação. Seção vazia = ainda não coletado, não é zero.",
   "fontes": {
@@ -8,7 +8,7 @@
       "fonteOficial": "Webservice de proposições + Controle de Votações da ALEP — https://transparencia.assembleia.pr.leg.br/servicos/dados-abertos",
       "registrosNaBase": 1002,
       "ultimaColeta": {
-        "terminadoEm": "2026-12-29T11:54:25-03:00",
+        "terminadoEm": "2026-12-30T07:00:18-03:00",
         "status": "ok",
         "qtdRegistros": 1380,
         "erro": "",
@@ -44,7 +44,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -66,7 +66,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -88,7 +88,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -110,7 +110,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -132,7 +132,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -154,7 +154,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -176,7 +176,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -198,7 +198,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -220,7 +220,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -242,7 +242,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -264,7 +264,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -286,7 +286,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -308,7 +308,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -320,7 +320,7 @@
             "autor": "DEPUTADO ALEXANDRE CURI, DEPUTADA FLÁVIA FRANCISCHINI, DEPUTADA MARIA VICTORIA, DEPUTADO ALEXANDRE AMARO, DEPUTADO GILSON DE SOUZA, DEPUTADO GOURA, DEPUTADO GUGU BUENO, DEPUTADO MOACYR FADEL , DEPUTADO REQUIÃO FILHO, MESA EXECUTIVA, DEPUTADO DELEGADO JACOVÓS",
             "ementa": "ALTERA A LEI Nº 21.348, DE 27 DE DEZEMBRO DE 2022, QUE FIXA OS SUBSÍDIOS DO GOVERNADOR, DO VICE-GOVERNADOR, DOS SECRETÁRIOS DE ESTADO E DOS MEMBROS DA ASSEMBLEIA LEGISLATIVA.",
             "status": "TRAMITANDO",
-            "localAtual": "DAP - COORDENADORIA DE AUTOGRAFIA",
+            "localAtual": "DL - ENVIO PARA SANÇÃO",
             "tipoProposicao": "PROJETO DE LEI",
             "tema": "REMUNERAÇÃO",
             "dataApresentacao": "2026-12-14T17:00:25.000+0000",
@@ -330,7 +330,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -352,7 +352,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -374,7 +374,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -396,7 +396,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -418,7 +418,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -440,7 +440,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         },
         {
           "dados": {
@@ -462,7 +462,7 @@
           },
           "fonte": "alep",
           "url": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-          "coletadoEm": "2026-12-29T11:54:25-03:00"
+          "coletadoEm": "2026-12-30T07:00:18-03:00"
         }
       ]
     }
@@ -543,7 +543,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132776",
@@ -579,7 +579,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132775",
@@ -615,7 +615,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132774",
@@ -651,7 +651,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132770",
@@ -687,7 +687,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132769",
@@ -723,7 +723,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132768",
@@ -759,7 +759,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132767",
@@ -795,7 +795,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132766",
@@ -831,7 +831,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132771",
@@ -867,7 +867,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132755",
@@ -880,7 +880,7 @@
         "autor": "DEPUTADO ALEXANDRE CURI, DEPUTADA FLÁVIA FRANCISCHINI, DEPUTADA MARIA VICTORIA, DEPUTADO ALEXANDRE AMARO, DEPUTADO GILSON DE SOUZA, DEPUTADO GOURA, DEPUTADO GUGU BUENO, DEPUTADO MOACYR FADEL , DEPUTADO REQUIÃO FILHO, MESA EXECUTIVA, DEPUTADO DELEGADO JACOVÓS",
         "situacao": null,
         "situacaoOficial": "TRAMITANDO",
-        "localAtual": "DAP - COORDENADORIA DE AUTOGRAFIA",
+        "localAtual": "DL - ENVIO PARA SANÇÃO",
         "resultadoOficial": null,
         "emTramitacao": true,
         "tituloComum": "Mudar lei nº 21.348, de 27 de dezembro de 2022, que fixa os subsídios do governador, do vice-governador, dos…",
@@ -893,7 +893,7 @@
           "comoImpacta": "Na prática, mudaria a regra atual citada na ementa. Isso só vale se for aprovado e virar regra.",
           "autor": "DEPUTADO ALEXANDRE CURI, DEPUTADA FLÁVIA FRANCISCHINI, DEPUTADA MARIA VICTORIA, DEPUTADO ALEXANDRE AMARO, DEPUTADO GILSON DE SOUZA, DEPUTADO GOURA, DEPUTADO GUGU BUENO, DEPUTADO MOACYR FADEL , DEPUTADO REQUIÃO FILHO, MESA EXECUTIVA, DEPUTADO DELEGADO JACOVÓS",
           "situacao": "TRAMITANDO",
-          "proximoPasso": "A fonte indica que está em DAP - COORDENADORIA DE AUTOGRAFIA. A data da próxima votação não foi informada na fonte coletada.",
+          "proximoPasso": "A fonte indica que está em DL - ENVIO PARA SANÇÃO. A data da próxima votação não foi informada na fonte coletada.",
           "ementaOficial": "ALTERA A LEI Nº 21.348, DE 27 DE DEZEMBRO DE 2022, QUE FIXA OS SUBSÍDIOS DO GOVERNADOR, DO VICE-GOVERNADOR, DOS SECRETÁRIOS DE ESTADO E DOS MEMBROS DA ASSEMBLEIA LEGISLATIVA.",
           "rotulo": "Resumo em linguagem simples a partir da ementa oficial"
         },
@@ -903,7 +903,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132763",
@@ -939,7 +939,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132764",
@@ -975,7 +975,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132765",
@@ -1011,7 +1011,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132602",
@@ -1047,7 +1047,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132749",
@@ -1083,7 +1083,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132617",
@@ -1119,7 +1119,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132615",
@@ -1155,7 +1155,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132614",
@@ -1191,7 +1191,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132613",
@@ -1227,7 +1227,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132729",
@@ -1263,7 +1263,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132722",
@@ -1299,7 +1299,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132705",
@@ -1335,7 +1335,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132704",
@@ -1371,7 +1371,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132702",
@@ -1407,7 +1407,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132500",
@@ -1443,7 +1443,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132459",
@@ -1479,7 +1479,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132691",
@@ -1515,7 +1515,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132666",
@@ -1551,7 +1551,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132616",
@@ -1587,7 +1587,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132661",
@@ -1600,7 +1600,7 @@
         "autor": "DEPUTADO ALEXANDRE CURI, DEPUTADO HUSSEIN BAKRI, DEPUTADA MARIA VICTORIA",
         "situacao": null,
         "situacaoOficial": "TRAMITANDO",
-        "localAtual": "DAP - COORDENADORIA DE AUTOGRAFIA",
+        "localAtual": "DL - ENVIO PARA SANÇÃO",
         "resultadoOficial": null,
         "emTramitacao": true,
         "tituloComum": "Autorizar o poder executivo a transferir ao município de campina grande do sul a gestão integral, a circunscrição e o…",
@@ -1613,7 +1613,7 @@
           "comoImpacta": "Pela ementa, afeta principalmente a prefeitura e os serviços do município. Na prática, autorizaria o poder público a fazer o que a ementa descreve. Isso só vale se for aprovado e virar regra.",
           "autor": "DEPUTADO ALEXANDRE CURI, DEPUTADO HUSSEIN BAKRI, DEPUTADA MARIA VICTORIA",
           "situacao": "TRAMITANDO",
-          "proximoPasso": "A fonte indica que está em DAP - COORDENADORIA DE AUTOGRAFIA. A data da próxima votação não foi informada na fonte coletada.",
+          "proximoPasso": "A fonte indica que está em DL - ENVIO PARA SANÇÃO. A data da próxima votação não foi informada na fonte coletada.",
           "ementaOficial": "AUTORIZA O PODER EXECUTIVO A TRANSFERIR AO MUNICÍPIO DE CAMPINA GRANDE DO SUL A GESTÃO INTEGRAL, A CIRCUNSCRIÇÃO E O DOMÍNIO DO TRECHO URBANO DA RODOVIA PR-506 (RODOVIA DO CAQUI / RODOVIA MAURI FRANZOLOSO), E DÁ OUTRAS PROVIDÊNCIAS.",
           "rotulo": "Resumo em linguagem simples a partir da ementa oficial"
         },
@@ -1623,7 +1623,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132577",
@@ -1659,7 +1659,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132426",
@@ -1695,7 +1695,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132323",
@@ -1731,7 +1731,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132321",
@@ -1767,7 +1767,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132612",
@@ -1803,7 +1803,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132610",
@@ -1839,7 +1839,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132597",
@@ -1875,7 +1875,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132328",
@@ -1911,7 +1911,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132589",
@@ -1947,7 +1947,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132587",
@@ -1983,7 +1983,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132562",
@@ -2019,7 +2019,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132440",
@@ -2055,7 +2055,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132505",
@@ -2091,7 +2091,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132494",
@@ -2127,7 +2127,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132507",
@@ -2163,7 +2163,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132515",
@@ -2199,7 +2199,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132504",
@@ -2235,7 +2235,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132502",
@@ -2271,7 +2271,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       },
       {
         "id": "alep:132499",
@@ -2307,7 +2307,7 @@
         "fonte": "alep",
         "linkOficial": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
         "urlConsultada": "http://webservices.assembleia.pr.leg.br/api/public/proposicao/filtrar",
-        "coletadoEm": "2026-12-29T11:54:25-03:00"
+        "coletadoEm": "2026-12-30T07:00:18-03:00"
       }
     ]
   },
@@ -2319,7 +2319,7 @@
     "casa": "Assembleia Legislativa do Paraná (ALEP)",
     "fonte": "ALEP — Controle de Votações (planilhas oficiais por sessão) e webservice de proposições",
     "fonteUrl": "https://transparencia.assembleia.pr.leg.br/plenario/controle-de-votacao",
-    "coletadoEm": "2026-12-29T11:54:25-03:00",
+    "coletadoEm": "2026-12-30T07:00:18-03:00",
     "janela": "2026-04-01 a 2026-04-01",
     "cobertura": "8 votação(ões) nominal(is) de 1 sessão(ões) coletada(s) das planilhas oficiais configuradas. A ALEP não expõe listagem estruturada das sessões recentes; isto não é o histórico completo do mandato.",
     "politicos": [
