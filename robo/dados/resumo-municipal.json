@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2027-01-01T07:36:07-03:00",
+  "geradoEm": "2027-01-02T07:18:40-03:00",
   "esfera": "municipal",
   "regra": "Só dado oficial com fonte e data. Sinal para olhar, nunca acusação. Seção vazia = ainda não coletado, não é zero.",
   "fontes": {
@@ -8,7 +8,7 @@
       "fonteOficial": "SAPL da Câmara de Maringá — https://sapl.cmm.pr.gov.br/api/",
       "registrosNaBase": 2504,
       "ultimaColeta": {
-        "terminadoEm": "2027-01-01T07:28:32-03:00",
+        "terminadoEm": "2027-01-02T07:14:17-03:00",
         "status": "ok",
         "qtdRegistros": 2289,
         "erro": "",
@@ -23,7 +23,7 @@
       "fonteOficial": "Site oficial da Câmara de Paiçandu — https://cmpaicandu.pr.gov.br (sem API/dado aberto legislativo localizado em 28/12/2026)",
       "registrosNaBase": 0,
       "ultimaColeta": {
-        "terminadoEm": "2027-01-01T07:28:32-03:00",
+        "terminadoEm": "2027-01-02T07:14:17-03:00",
         "status": "sem_fonte",
         "qtdRegistros": 0,
         "erro": "sem fonte oficial coletável ainda: a Câmara de Paiçandu (cmpaicandu.pr.gov.br) tem portal da transparência via ingadigital, mas na pesquisa de 28/12/2026 nenhuma API/dado aberto legislativo (matérias e vereadores) foi localizado. Nada é raspado de HTML nem inventado. A esfera está pronta: quando houver SAPL/API oficial, definir PAICANDU_SAPL_BASE com o endereço e o robô coleta igual a Maringá. Acompanhar pelo site oficial: https://cmpaicandu.pr.gov.br",
@@ -33,9 +33,9 @@
     "observatorio": {
       "titulo": "Observatório de gastos das prefeituras (Maringá e Paiçandu)",
       "fonteOficial": "PNCP — https://pncp.gov.br/api/consulta/v1 (contratos e licitações por CNPJ da prefeitura)",
-      "registrosNaBase": 532,
+      "registrosNaBase": 533,
       "ultimaColeta": {
-        "terminadoEm": "2027-01-01T07:36:07-03:00",
+        "terminadoEm": "2027-01-02T07:18:40-03:00",
         "status": "ok",
         "qtdRegistros": 503,
         "erro": "",
@@ -75,8 +75,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=4&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=4&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -98,8 +98,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=4&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=4&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -121,8 +121,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-01",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-02",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -144,8 +144,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -167,8 +167,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -190,8 +190,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -213,8 +213,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -236,8 +236,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -259,8 +259,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -282,8 +282,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -305,8 +305,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -328,8 +328,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -351,8 +351,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -374,8 +374,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -397,8 +397,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -420,8 +420,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -443,8 +443,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -466,8 +466,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -489,8 +489,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         },
         {
           "dados": {
@@ -512,8 +512,8 @@
             "tema": null
           },
           "fonte": "maringa",
-          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-          "coletadoEm": "2027-01-01T07:28:32-03:00"
+          "url": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+          "coletadoEm": "2027-01-02T07:14:17-03:00"
         }
       ]
     },
@@ -635,8 +635,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68420",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68419",
@@ -671,8 +671,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68419",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=8&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=8&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68418",
@@ -707,8 +707,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68418",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=8&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=8&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:67942",
@@ -743,8 +743,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/67942",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=8&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=8&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:67899",
@@ -779,8 +779,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/67899",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=8&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=8&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:67897",
@@ -815,8 +815,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/67897",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=8&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=8&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68240",
@@ -851,8 +851,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68240",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=4&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=4&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68031",
@@ -887,8 +887,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68031",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=8&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=8&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68030",
@@ -923,8 +923,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68030",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=8&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=8&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68022",
@@ -959,8 +959,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68022",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=4&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=4&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68013",
@@ -995,8 +995,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68013",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=4&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=4&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:67695",
@@ -1031,8 +1031,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/67695",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=4&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=4&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68520",
@@ -1067,8 +1067,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68520",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=5&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=5&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68519",
@@ -1103,8 +1103,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68519",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=5&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=5&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68517",
@@ -1139,8 +1139,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68517",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68475",
@@ -1175,8 +1175,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68475",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=8&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=8&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68072",
@@ -1211,8 +1211,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68072",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=8&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=8&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:67902",
@@ -1247,8 +1247,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/67902",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=4&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=4&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:65787",
@@ -1284,7 +1284,7 @@
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/65787",
         "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&id__in=56754%2C65284%2C65787%2C66065%2C66393%2C66578%2C68447%2C68450",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:56754",
@@ -1320,7 +1320,7 @@
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/56754",
         "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&id__in=56754%2C65284%2C65787%2C66065%2C66393%2C66578%2C68447%2C68450",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68590",
@@ -1355,8 +1355,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68590",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-01",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-02",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68588",
@@ -1391,8 +1391,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68588",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=5&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=5&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68587",
@@ -1427,8 +1427,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68587",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=5&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=5&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68586",
@@ -1463,8 +1463,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68586",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-01",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-02",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68585",
@@ -1499,8 +1499,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68585",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=5&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=5&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68584",
@@ -1535,8 +1535,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68584",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=5&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=5&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68583",
@@ -1571,8 +1571,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68583",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68551",
@@ -1607,8 +1607,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68551",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-01",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-02",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68550",
@@ -1643,8 +1643,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68550",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-01",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-02",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68547",
@@ -1679,8 +1679,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68547",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68545",
@@ -1715,8 +1715,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68545",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=9&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=9&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68522",
@@ -1751,8 +1751,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68522",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=5&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=5&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68518",
@@ -1787,8 +1787,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68518",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-01",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-02",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68478",
@@ -1823,8 +1823,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68478",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=5&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=5&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68147",
@@ -1859,8 +1859,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68147",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=8&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=8&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68078",
@@ -1895,8 +1895,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68078",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=8&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=8&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:67971",
@@ -1931,8 +1931,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/67971",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=4&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=4&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:67387",
@@ -1967,8 +1967,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/67387",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=4&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=4&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:66578",
@@ -2004,7 +2004,7 @@
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/66578",
         "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&id__in=56754%2C65284%2C65787%2C66065%2C66393%2C66578%2C68447%2C68450",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:66393",
@@ -2040,7 +2040,7 @@
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/66393",
         "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&id__in=56754%2C65284%2C65787%2C66065%2C66393%2C66578%2C68447%2C68450",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:66065",
@@ -2076,7 +2076,7 @@
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/66065",
         "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&id__in=56754%2C65284%2C65787%2C66065%2C66393%2C66578%2C68447%2C68450",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:65284",
@@ -2112,7 +2112,7 @@
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/65284",
         "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&id__in=56754%2C65284%2C65787%2C66065%2C66393%2C66578%2C68447%2C68450",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68625",
@@ -2147,8 +2147,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68625",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-01",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-02",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68624",
@@ -2183,8 +2183,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68624",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-01",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-02",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68622",
@@ -2219,8 +2219,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68622",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-01",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-02",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68621",
@@ -2255,8 +2255,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68621",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=5&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=5&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68620",
@@ -2291,8 +2291,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68620",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=5&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=5&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68619",
@@ -2327,8 +2327,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68619",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-01",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?page_size=100&em_tramitacao=True&data_apresentacao__gte=2026-01-02",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68618",
@@ -2363,8 +2363,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68618",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=5&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=5&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       },
       {
         "id": "maringa:68617",
@@ -2399,8 +2399,8 @@
         "origem": "agenda_oficial",
         "fonte": "maringa",
         "linkOficial": "https://sapl.cmm.pr.gov.br/materia/68617",
-        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-01&em_tramitacao=True&page=5&page_size=100",
-        "coletadoEm": "2027-01-01T07:28:32-03:00"
+        "urlConsultada": "https://sapl.cmm.pr.gov.br/api/materia/materialegislativa/?data_apresentacao__gte=2026-01-02&em_tramitacao=True&page=5&page_size=100",
+        "coletadoEm": "2027-01-02T07:14:17-03:00"
       }
     ]
   },
@@ -2412,7 +2412,7 @@
     "casa": "Câmara Municipal de Maringá",
     "fonte": "Câmara Municipal de Maringá — SAPL (votações nominais, matérias, vereadores e presença)",
     "fonteUrl": "https://sapl.cmm.pr.gov.br",
-    "coletadoEm": "2027-01-01T07:28:32-03:00",
+    "coletadoEm": "2027-01-02T07:14:17-03:00",
     "janela": "2026-12-14 a 2026-12-16",
     "cobertura": "60 votação(ões) nominal(is) mais recente(s) coletada(s) do SAPL. Contagem de cada vereador é dessa janela, não do mandato inteiro.",
     "politicos": [
@@ -11610,7 +11610,7 @@
   "observatorio": {
     "status": "ok",
     "ultimaColeta": {
-      "terminadoEm": "2027-01-01T07:36:07-03:00",
+      "terminadoEm": "2027-01-02T07:18:40-03:00",
       "status": "ok",
       "qtdRegistros": 503,
       "erro": "",
@@ -11624,9 +11624,9 @@
         "Portais municipais de transparência: nenhuma API de contratos confirmada em 28/12/2026 — nada raspado de HTML."
       ]
     },
-    "totalNaBase": 532,
+    "totalNaBase": 533,
     "qtdContratos": 262,
-    "qtdLicitacoes": 270,
+    "qtdLicitacoes": 271,
     "agregados": {
       "observacao": "Soma apenas dos registros já coletados nesta base (janela e tetos da coleta — ver limitações). Licitação é valor estimado, fora do total contratado.",
       "periodo": {
@@ -11634,9 +11634,9 @@
         "fim": "2026-12-29"
       },
       "qtdContratos": 262,
-      "qtdLicitacoes": 270,
+      "qtdLicitacoes": 271,
       "totalContratado": 210787478.34,
-      "valorEstimadoLicitacoes": 607664887.57,
+      "valorEstimadoLicitacoes": 607671087.57,
       "contratosSemValor": 0,
       "contratosSemData": 0,
       "maioresContratos": [
@@ -11648,9 +11648,9 @@
           "valor": 78064808.64,
           "data": "2026-10-29",
           "numeroControlePNCP": "76282656000106-2-000683/2026",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=2&tamanhoPagina=50",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=2&tamanhoPagina=50",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "dataColeta": "2027-01-01T07:28:32-03:00"
+          "dataColeta": "2027-01-02T07:14:17-03:00"
         },
         {
           "prefeitura": "Prefeitura Municipal de Maringá",
@@ -11660,9 +11660,9 @@
           "valor": 22601205.56,
           "data": "2026-12-01",
           "numeroControlePNCP": "76282656000106-2-000746/2026",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=3&tamanhoPagina=50",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=3&tamanhoPagina=50",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "dataColeta": "2027-01-01T07:28:32-03:00"
+          "dataColeta": "2027-01-02T07:14:17-03:00"
         },
         {
           "prefeitura": "Prefeitura Municipal de Maringá",
@@ -11672,9 +11672,9 @@
           "valor": 17799241.28,
           "data": "2026-10-22",
           "numeroControlePNCP": "76282656000106-2-000682/2026",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=2&tamanhoPagina=50",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=2&tamanhoPagina=50",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "dataColeta": "2027-01-01T07:28:32-03:00"
+          "dataColeta": "2027-01-02T07:14:17-03:00"
         },
         {
           "prefeitura": "Prefeitura Municipal de Maringá",
@@ -11684,9 +11684,9 @@
           "valor": 10653476.92,
           "data": "2026-12-01",
           "numeroControlePNCP": "76282656000106-2-000747/2026",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=3&tamanhoPagina=50",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=3&tamanhoPagina=50",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "dataColeta": "2027-01-01T07:28:32-03:00"
+          "dataColeta": "2027-01-02T07:14:17-03:00"
         },
         {
           "prefeitura": "Prefeitura Municipal de Maringá",
@@ -11696,9 +11696,9 @@
           "valor": 9646615.98,
           "data": "2026-11-10",
           "numeroControlePNCP": "76282656000106-2-000718/2026",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=3&tamanhoPagina=50",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=3&tamanhoPagina=50",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "dataColeta": "2027-01-01T07:28:32-03:00"
+          "dataColeta": "2027-01-02T07:14:17-03:00"
         },
         {
           "prefeitura": "Prefeitura Municipal de Maringá",
@@ -11708,9 +11708,9 @@
           "valor": 8489725.34,
           "data": "2026-12-01",
           "numeroControlePNCP": "76282656000106-2-000782/2026",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=4&tamanhoPagina=50",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=4&tamanhoPagina=50",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "dataColeta": "2027-01-01T07:28:32-03:00"
+          "dataColeta": "2027-01-02T07:14:17-03:00"
         },
         {
           "prefeitura": "Prefeitura Municipal de Maringá",
@@ -11720,9 +11720,9 @@
           "valor": 7484400.0,
           "data": "2026-10-08",
           "numeroControlePNCP": "76282656000106-2-000629/2026",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=1&tamanhoPagina=50",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=1&tamanhoPagina=50",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "dataColeta": "2027-01-01T07:28:32-03:00"
+          "dataColeta": "2027-01-02T07:14:17-03:00"
         },
         {
           "prefeitura": "Prefeitura Municipal de Maringá",
@@ -11732,9 +11732,9 @@
           "valor": 7400000.0,
           "data": "2026-12-08",
           "numeroControlePNCP": "76282656000106-2-000856/2026",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "dataColeta": "2027-01-01T07:28:32-03:00"
+          "dataColeta": "2027-01-02T07:14:17-03:00"
         },
         {
           "prefeitura": "Prefeitura Municipal de Maringá",
@@ -11744,9 +11744,9 @@
           "valor": 6830000.0,
           "data": "2026-12-07",
           "numeroControlePNCP": "76282656000106-2-000854/2026",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "dataColeta": "2027-01-01T07:28:32-03:00"
+          "dataColeta": "2027-01-02T07:14:17-03:00"
         },
         {
           "prefeitura": "Prefeitura Municipal de Maringá",
@@ -11756,9 +11756,9 @@
           "valor": 5983000.0,
           "data": "2026-12-07",
           "numeroControlePNCP": "76282656000106-2-000853/2026",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "dataColeta": "2027-01-01T07:28:32-03:00"
+          "dataColeta": "2027-01-02T07:14:17-03:00"
         }
       ],
       "maioresFornecedores": [
@@ -11914,9 +11914,9 @@
           "fim": "2026-12-29"
         },
         "qtdContratos": 256,
-        "qtdLicitacoes": 261,
+        "qtdLicitacoes": 262,
         "totalContratado": 210787478.34,
-        "valorEstimadoLicitacoes": 606643708.2,
+        "valorEstimadoLicitacoes": 606649908.2,
         "contratosSemValor": 0,
         "contratosSemData": 0,
         "maioresContratos": [
@@ -11928,9 +11928,9 @@
             "valor": 78064808.64,
             "data": "2026-10-29",
             "numeroControlePNCP": "76282656000106-2-000683/2026",
-            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=2&tamanhoPagina=50",
+            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=2&tamanhoPagina=50",
             "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-            "dataColeta": "2027-01-01T07:28:32-03:00"
+            "dataColeta": "2027-01-02T07:14:17-03:00"
           },
           {
             "prefeitura": "Prefeitura Municipal de Maringá",
@@ -11940,9 +11940,9 @@
             "valor": 22601205.56,
             "data": "2026-12-01",
             "numeroControlePNCP": "76282656000106-2-000746/2026",
-            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=3&tamanhoPagina=50",
+            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=3&tamanhoPagina=50",
             "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-            "dataColeta": "2027-01-01T07:28:32-03:00"
+            "dataColeta": "2027-01-02T07:14:17-03:00"
           },
           {
             "prefeitura": "Prefeitura Municipal de Maringá",
@@ -11952,9 +11952,9 @@
             "valor": 17799241.28,
             "data": "2026-10-22",
             "numeroControlePNCP": "76282656000106-2-000682/2026",
-            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=2&tamanhoPagina=50",
+            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=2&tamanhoPagina=50",
             "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-            "dataColeta": "2027-01-01T07:28:32-03:00"
+            "dataColeta": "2027-01-02T07:14:17-03:00"
           },
           {
             "prefeitura": "Prefeitura Municipal de Maringá",
@@ -11964,9 +11964,9 @@
             "valor": 10653476.92,
             "data": "2026-12-01",
             "numeroControlePNCP": "76282656000106-2-000747/2026",
-            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=3&tamanhoPagina=50",
+            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=3&tamanhoPagina=50",
             "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-            "dataColeta": "2027-01-01T07:28:32-03:00"
+            "dataColeta": "2027-01-02T07:14:17-03:00"
           },
           {
             "prefeitura": "Prefeitura Municipal de Maringá",
@@ -11976,9 +11976,9 @@
             "valor": 9646615.98,
             "data": "2026-11-10",
             "numeroControlePNCP": "76282656000106-2-000718/2026",
-            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=3&tamanhoPagina=50",
+            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=3&tamanhoPagina=50",
             "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-            "dataColeta": "2027-01-01T07:28:32-03:00"
+            "dataColeta": "2027-01-02T07:14:17-03:00"
           },
           {
             "prefeitura": "Prefeitura Municipal de Maringá",
@@ -11988,9 +11988,9 @@
             "valor": 8489725.34,
             "data": "2026-12-01",
             "numeroControlePNCP": "76282656000106-2-000782/2026",
-            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=4&tamanhoPagina=50",
+            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=4&tamanhoPagina=50",
             "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-            "dataColeta": "2027-01-01T07:28:32-03:00"
+            "dataColeta": "2027-01-02T07:14:17-03:00"
           },
           {
             "prefeitura": "Prefeitura Municipal de Maringá",
@@ -12000,9 +12000,9 @@
             "valor": 7484400.0,
             "data": "2026-10-08",
             "numeroControlePNCP": "76282656000106-2-000629/2026",
-            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=1&tamanhoPagina=50",
+            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=1&tamanhoPagina=50",
             "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-            "dataColeta": "2027-01-01T07:28:32-03:00"
+            "dataColeta": "2027-01-02T07:14:17-03:00"
           },
           {
             "prefeitura": "Prefeitura Municipal de Maringá",
@@ -12012,9 +12012,9 @@
             "valor": 7400000.0,
             "data": "2026-12-08",
             "numeroControlePNCP": "76282656000106-2-000856/2026",
-            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
             "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-            "dataColeta": "2027-01-01T07:28:32-03:00"
+            "dataColeta": "2027-01-02T07:14:17-03:00"
           },
           {
             "prefeitura": "Prefeitura Municipal de Maringá",
@@ -12024,9 +12024,9 @@
             "valor": 6830000.0,
             "data": "2026-12-07",
             "numeroControlePNCP": "76282656000106-2-000854/2026",
-            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
             "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-            "dataColeta": "2027-01-01T07:28:32-03:00"
+            "dataColeta": "2027-01-02T07:14:17-03:00"
           },
           {
             "prefeitura": "Prefeitura Municipal de Maringá",
@@ -12036,9 +12036,9 @@
             "valor": 5983000.0,
             "data": "2026-12-07",
             "numeroControlePNCP": "76282656000106-2-000853/2026",
-            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
             "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-            "dataColeta": "2027-01-01T07:28:32-03:00"
+            "dataColeta": "2027-01-02T07:14:17-03:00"
           }
         ],
         "maioresFornecedores": [
@@ -12202,9 +12202,9 @@
             "valor": 0.0,
             "data": "2026-10-09",
             "numeroControlePNCP": "76282664000152-2-000039/2026",
-            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
             "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-            "dataColeta": "2027-01-01T07:28:32-03:00"
+            "dataColeta": "2027-01-02T07:14:17-03:00"
           },
           {
             "prefeitura": "Prefeitura Municipal de Paiçandu",
@@ -12214,9 +12214,9 @@
             "valor": 0.0,
             "data": "2026-02-12",
             "numeroControlePNCP": "76282664000152-2-000038/2026",
-            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
             "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-            "dataColeta": "2027-01-01T07:28:32-03:00"
+            "dataColeta": "2027-01-02T07:14:17-03:00"
           },
           {
             "prefeitura": "Prefeitura Municipal de Paiçandu",
@@ -12226,9 +12226,9 @@
             "valor": 0.0,
             "data": "2026-10-09",
             "numeroControlePNCP": "76282664000152-2-000037/2026",
-            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
             "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-            "dataColeta": "2027-01-01T07:28:32-03:00"
+            "dataColeta": "2027-01-02T07:14:17-03:00"
           },
           {
             "prefeitura": "Prefeitura Municipal de Paiçandu",
@@ -12238,9 +12238,9 @@
             "valor": 0.0,
             "data": "2026-10-13",
             "numeroControlePNCP": "76282664000152-2-000036/2026",
-            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
             "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-            "dataColeta": "2027-01-01T07:28:32-03:00"
+            "dataColeta": "2027-01-02T07:14:17-03:00"
           },
           {
             "prefeitura": "Prefeitura Municipal de Paiçandu",
@@ -12250,9 +12250,9 @@
             "valor": 0.0,
             "data": "2026-10-13",
             "numeroControlePNCP": "76282664000152-2-000035/2026",
-            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
             "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-            "dataColeta": "2027-01-01T07:28:32-03:00"
+            "dataColeta": "2027-01-02T07:14:17-03:00"
           },
           {
             "prefeitura": "Prefeitura Municipal de Paiçandu",
@@ -12262,9 +12262,9 @@
             "valor": 0.0,
             "data": "2026-10-09",
             "numeroControlePNCP": "76282664000152-2-000034/2026",
-            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+            "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
             "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-            "dataColeta": "2027-01-01T07:28:32-03:00"
+            "dataColeta": "2027-01-02T07:14:17-03:00"
           }
         ],
         "maioresFornecedores": [
@@ -12342,9 +12342,9 @@
           "numeroControlePNCP": "76282664000152-2-000039/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "66.095.953 MURILO MARIOTO PAPA",
           "fornecedorDocumento": "66095953000199",
@@ -12363,8 +12363,8 @@
           "numeroContratoEmpenho": "82"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -12379,9 +12379,9 @@
           "numeroControlePNCP": "76282664000152-2-000038/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "W'DME MATERIAIS ELÉTRICOS EIRELI",
           "fornecedorDocumento": "09106791000103",
@@ -12400,8 +12400,8 @@
           "numeroContratoEmpenho": "14"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -12416,9 +12416,9 @@
           "numeroControlePNCP": "76282664000152-2-000037/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "FABBRO IT IND COM E DISTRIBUICAO DE EQUIPAMENTOS EIRELI",
           "fornecedorDocumento": "39304546000171",
@@ -12437,8 +12437,8 @@
           "numeroContratoEmpenho": "83"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -12453,9 +12453,9 @@
           "numeroControlePNCP": "76282664000152-2-000036/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "VL - LOJA DE VARIEDADES",
           "fornecedorDocumento": "35569716000199",
@@ -12474,8 +12474,8 @@
           "numeroContratoEmpenho": "81"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -12490,9 +12490,9 @@
           "numeroControlePNCP": "76282664000152-2-000035/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "TIAGO CHRISTIANO DI JORGE SANTOS",
           "fornecedorDocumento": "11138213000109",
@@ -12511,8 +12511,8 @@
           "numeroContratoEmpenho": "80"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -12527,9 +12527,9 @@
           "numeroControlePNCP": "76282664000152-2-000034/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "B2G PARTICIPAÇÕES LTDA",
           "fornecedorDocumento": "58959886000185",
@@ -12548,8 +12548,8 @@
           "numeroContratoEmpenho": "79"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282664000152&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -12564,9 +12564,9 @@
           "numeroControlePNCP": "76282656000106-2-000856/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "RSA ENGENHARIA LTDA",
           "fornecedorDocumento": "04407640000171",
@@ -12585,8 +12585,8 @@
           "numeroContratoEmpenho": "1113"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -12601,9 +12601,9 @@
           "numeroControlePNCP": "76282656000106-2-000855/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "MARGUI MÁQUINAS LTDA",
           "fornecedorDocumento": "13991890000192",
@@ -12622,8 +12622,8 @@
           "numeroContratoEmpenho": "1122"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -12638,9 +12638,9 @@
           "numeroControlePNCP": "76282656000106-2-000854/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "PROEC ENGENHARIA CIVIL LTDA",
           "fornecedorDocumento": "79124442000108",
@@ -12659,8 +12659,8 @@
           "numeroContratoEmpenho": "1168"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -12675,9 +12675,9 @@
           "numeroControlePNCP": "76282656000106-2-000853/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "PROEC ENGENHARIA CIVIL LTDA",
           "fornecedorDocumento": "79124442000108",
@@ -12696,8 +12696,8 @@
           "numeroContratoEmpenho": "1167"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -12712,9 +12712,9 @@
           "numeroControlePNCP": "76282656000106-2-000852/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "PARETO  CURSOS E SERVICOS LTDA",
           "fornecedorDocumento": "34673196000105",
@@ -12733,8 +12733,8 @@
           "numeroContratoEmpenho": "1162"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -12749,9 +12749,9 @@
           "numeroControlePNCP": "76282656000106-2-000851/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "DANIEL PALHA SIMOES",
           "fornecedorDocumento": "57539283000161",
@@ -12770,8 +12770,8 @@
           "numeroContratoEmpenho": "1105"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -12786,9 +12786,9 @@
           "numeroControlePNCP": "76282656000106-2-000850/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "ENIO CAMPOS MELLO MONTEIRO DE LIMA",
           "fornecedorDocumento": "04569195970",
@@ -12807,8 +12807,8 @@
           "numeroContratoEmpenho": "1104"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -12823,9 +12823,9 @@
           "numeroControlePNCP": "76282656000106-2-000849/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "BRUNO ARNOLD PESCH",
           "fornecedorDocumento": "35938303000134",
@@ -12844,8 +12844,8 @@
           "numeroContratoEmpenho": "1103"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -12860,9 +12860,9 @@
           "numeroControlePNCP": "76282656000106-2-000848/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "RACHEL DE OLIVEIRA COELHO PRODUCOES CULTURAIS",
           "fornecedorDocumento": "21306920000102",
@@ -12881,8 +12881,8 @@
           "numeroContratoEmpenho": "1102"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -12897,9 +12897,9 @@
           "numeroControlePNCP": "76282656000106-2-000847/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "KENIA BRITO BERGO",
           "fornecedorDocumento": "36132664000151",
@@ -12918,8 +12918,8 @@
           "numeroContratoEmpenho": "1101"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -12934,9 +12934,9 @@
           "numeroControlePNCP": "76282656000106-2-000846/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "MARIA FERNANDA DALE VEDOVE GOBETI",
           "fornecedorDocumento": "11429424907",
@@ -12955,8 +12955,8 @@
           "numeroContratoEmpenho": "1100"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -12971,9 +12971,9 @@
           "numeroControlePNCP": "76282656000106-2-000845/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "ELISA RIEMER DO NASCIMENTO",
           "fornecedorDocumento": "31936039000149",
@@ -12992,8 +12992,8 @@
           "numeroContratoEmpenho": "1099"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13008,9 +13008,9 @@
           "numeroControlePNCP": "76282656000106-2-000844/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "ISABELA NINA MIYAMOTO",
           "fornecedorDocumento": "07672744909",
@@ -13029,8 +13029,8 @@
           "numeroContratoEmpenho": "1098"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13045,9 +13045,9 @@
           "numeroControlePNCP": "76282656000106-2-000843/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "contrato",
           "fornecedor": "RAFAELY PARMA DOS REIS",
           "fornecedorDocumento": "44138453000154",
@@ -13066,8 +13066,8 @@
           "numeroContratoEmpenho": "1097"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261003&dataFinal=20270101&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratos?dataInicial=20261004&dataFinal=20270102&cnpjOrgao=76282656000106&pagina=5&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       }
     ],
     "licitacoesRecentes": [
@@ -13085,8 +13085,8 @@
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
           "linkOficial": "https://bnccompras.com/Process/ProcessView?param1=[gkz]NuZkM/oW3qJw0_8mOktuhJh57nloSRopUQYJiKugQDQ7Hx216qSlwBpBLOklwWg/WD6N4_qa/fjWZRjO1j/0pRkU5d5Sw_NYnSMOkJO3FuQ=",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=6&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=6&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13102,8 +13102,8 @@
           "dataAberturaProposta": "2026-12-21T09:30:00"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=6&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=6&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13119,8 +13119,8 @@
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
           "linkOficial": "https://bnccompras.com/Process/ProcessView?param1=[gkz]ZUsLui_BTntmpBD7_gWlTfn6URhpec1sapDtWwp2IjTdX11uXQatArK1YPQPMh/lFcR1dZrotazsxZ/Pvf9wy4Gh4cy9GyFm7G7v/T6xC34=",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13136,8 +13136,8 @@
           "dataAberturaProposta": "2026-11-27T10:30:00"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13152,9 +13152,9 @@
           "numeroControlePNCP": "76282664000152-1-000106/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13170,8 +13170,8 @@
           "dataAberturaProposta": "2026-11-18T00:00:00"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13187,8 +13187,8 @@
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
           "linkOficial": "https://bnccompras.com/Process/ProcessView?param1=[gkz]dTtndDb9TGeDpR6JlE6FBvhaZPInY2/H7fy/zBtWJdL9lIVGkA52YJEM/IYjUZT5XBFUbzHz3v8zvssas0TXys6U4vlcEk23gW/mB_TAU_w=",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=6&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=6&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13204,8 +13204,8 @@
           "dataAberturaProposta": "2026-11-18T14:40:00"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=6&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=6&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13220,9 +13220,9 @@
           "numeroControlePNCP": "76282664000152-1-000104/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=9&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=9&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=9&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=9&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13238,8 +13238,8 @@
           "dataAberturaProposta": null
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=9&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=9&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13254,9 +13254,9 @@
           "numeroControlePNCP": "76282664000152-1-000103/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13272,8 +13272,8 @@
           "dataAberturaProposta": "2026-10-15T00:00:00"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13288,9 +13288,9 @@
           "numeroControlePNCP": "76282664000152-1-000102/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=9&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=9&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=9&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=9&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13306,8 +13306,8 @@
           "dataAberturaProposta": null
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=9&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=9&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13323,8 +13323,8 @@
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
           "linkOficial": "https://bnccompras.com/Process/ProcessView?param1=[gkz]bbSuIyUEeMtkBFE09ZZlVtqK2AxqHBDa4xXtgqkwNaws4RCbyEUtlBmtRc9Sn_aHv9sIXTtAU8BssW_1DYW7rUN8tJ8cI4lERyKLy9off9w=",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=6&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=6&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13340,8 +13340,8 @@
           "dataAberturaProposta": "2026-10-07T11:10:00"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=6&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=6&cnpj=76282664000152&uf=PR&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13356,9 +13356,9 @@
           "numeroControlePNCP": "76282656000106-1-001117/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=6&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=6&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=6&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=6&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13374,8 +13374,8 @@
           "dataAberturaProposta": "2026-09-15T08:00:00"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=6&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=6&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13390,9 +13390,9 @@
           "numeroControlePNCP": "76282656000106-1-001115/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=6&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=6&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=6&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=6&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13408,8 +13408,8 @@
           "dataAberturaProposta": "2026-09-25T08:00:00"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=6&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=6&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13424,9 +13424,9 @@
           "numeroControlePNCP": "76282656000106-1-001112/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13442,8 +13442,8 @@
           "dataAberturaProposta": null
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13458,9 +13458,9 @@
           "numeroControlePNCP": "76282656000106-1-001111/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13476,8 +13476,8 @@
           "dataAberturaProposta": null
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13492,9 +13492,9 @@
           "numeroControlePNCP": "76282656000106-1-001110/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13510,8 +13510,8 @@
           "dataAberturaProposta": null
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13526,9 +13526,9 @@
           "numeroControlePNCP": "76282656000106-1-001104/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13544,8 +13544,8 @@
           "dataAberturaProposta": null
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13560,9 +13560,9 @@
           "numeroControlePNCP": "76282656000106-1-001103/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13578,8 +13578,8 @@
           "dataAberturaProposta": null
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13594,9 +13594,9 @@
           "numeroControlePNCP": "76282656000106-1-001102/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13612,8 +13612,8 @@
           "dataAberturaProposta": null
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13629,8 +13629,8 @@
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
           "linkOficial": "https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=98769105004562026",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=6&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=6&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13646,8 +13646,8 @@
           "dataAberturaProposta": "2026-12-18T08:00:00"
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=6&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=6&cnpj=76282656000106&uf=PR&pagina=2&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13662,9 +13662,9 @@
           "numeroControlePNCP": "76282656000106-1-001099/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13680,8 +13680,8 @@
           "dataAberturaProposta": null
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13696,9 +13696,9 @@
           "numeroControlePNCP": "76282656000106-1-001095/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13714,8 +13714,8 @@
           "dataAberturaProposta": null
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       },
       {
         "dados": {
@@ -13730,9 +13730,9 @@
           "numeroControlePNCP": "76282656000106-1-001094/2026",
           "filtro": "cnpj",
           "fonte": "PNCP — Portal Nacional de Contratações Públicas (api/consulta)",
-          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-          "dataColeta": "2027-01-01T07:28:32-03:00",
+          "linkOficial": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+          "urlConsultada": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+          "dataColeta": "2027-01-02T07:14:17-03:00",
           "tipoDocumento": "licitacao",
           "fornecedor": null,
           "fornecedorDocumento": null,
@@ -13748,8 +13748,8 @@
           "dataAberturaProposta": null
         },
         "fonte": "observatorio",
-        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261003&dataFinal=20270101&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
-        "coletadoEm": "2027-01-01T07:36:07-03:00"
+        "url": "https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao?dataInicial=20261004&dataFinal=20270102&codigoModalidadeContratacao=8&cnpj=76282656000106&uf=PR&pagina=1&tamanhoPagina=50",
+        "coletadoEm": "2027-01-02T07:18:40-03:00"
       }
     ],
     "limitacoes": [
